@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3a8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>Fransız dili müəllimi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: patient teacher, clear and warm, never childish
+   IDEA: a French school exercise book (cahier) with the tricolore as its cover band
+   PICTURE: the lesson itself: big tappable French lines with a speaker, transcription under each
+   COLOUR and TYPE: French blue field, white paper, red accent; Noto Serif Display titles, Noto Sans body (full Azerbaijani glyphs)
+   LAYOUT: one column for phones, sticky top bar, bottom tab bar, cards that read like notebook pages */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7fb,#0b1022);--paper:light-dark(#ffffff,#141b33);--ink:light-dark(#121a33,#e9ecf6);--mute:light-dark(#5b6481,#9aa3c0);
+--blue:light-dark(#0f3a8a,#7fa6ff);--blueF:#0f3a8a;--red:light-dark(#d62839,#ff6b78);--line:light-dark(#e2e6f0,#263055);--tint:light-dark(#eaf0ff,#1a2447);--ok:light-dark(#0b7a4b,#4fd69a);--okT:light-dark(#e3f6ec,#123528);--bad:light-dark(#c62828,#ff7b7b);--badT:light-dark(#fdeaea,#3a1820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:"Noto Serif Display",Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,7vw,40px)}h2{font-size:24px}h3{font-size:19px}
+.top{position:sticky;top:0;z-index:20;background:var(--blueF);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 0 #fff,0 5px 0 #d62839}
+.top b{font-family:"Noto Serif Display",serif;font-size:19px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;flex:none}
+.ib svg{width:22px;height:22px}.ib[hidden]{display:none}.btn svg{width:20px;height:20px;flex:none}a.btn{text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:16px 14px 24px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px}
+.hero{background:var(--blueF);color:#fff;border:0;position:relative;overflow:hidden;padding:20px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,#0f3a8a 33.3%,#fff 33.3% 66.6%,#d62839 66.6%)}
+.hero>*{position:relative;z-index:1}
+.hero p{color:#dbe5ff;margin:6px 0 14px;max-width:30ch}
+.btn{min-height:46px;border-radius:14px;border:0;padding:10px 16px;background:var(--blue);color:light-dark(#fff,#0b1022);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.red{background:#d62839;color:#fff}.btn.ghost{background:var(--tint);color:var(--blue)}.btn.w{width:100%}
+.hero .btn{background:#fff;color:#0f3a8a}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:92px}
+.tile b{font-size:16px}.tile small{color:var(--mute);font-size:13px;line-height:1.35}
+.tile .ic{width:34px;height:34px;border-radius:10px;background:var(--tint);color:var(--blue);display:grid;place-items:center;margin-bottom:4px}
+.tile .ic svg{width:20px;height:20px}
+.muted{color:var(--mute)}.sm{font-size:13px}
+.path{list-style:none;margin:0;padding:0}
+.path li{display:flex;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px dashed var(--line)}
+.path li:last-child{border:0}
+.dot{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:14px;border:2px solid var(--line);color:var(--mute)}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}.dot.now{border-color:#d62839;color:#d62839}
+.path a{color:inherit;text-decoration:none;flex:1}
+.bar{height:8px;background:var(--tint);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#d62839;border-radius:9px}
+.hero .bar{background:rgba(255,255,255,.2)}.hero .bar i{background:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:0 0 12px;scrollbar-width:none}
+.tabs button,.chip{flex:none;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--paper);padding:6px 14px;font-size:14px;font-weight:500}
+.tabs button.on,.chip.on{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0b1022)}
+.rule h3{color:var(--blue)}
+.formula{font-weight:600;background:var(--tint);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15px}
+.teach{display:flex;gap:10px;margin:10px 0;font-size:15px}
+.teach .av{width:34px;height:34px;border-radius:50%;background:#d62839;color:#fff;display:grid;place-items:center;font-weight:700;flex:none;font-size:13px}
+.teach p{margin:0;background:light-dark(#fff7f7,#2a1a22);border:1px solid light-dark(#f5d0d4,#4a2633);border-radius:4px 14px 14px 14px;padding:10px 12px}
+.ex{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left}
+.ex .fr{font-weight:600;font-size:17px;color:var(--ink)}.ex .tr{color:var(--red);font-size:14px}.ex .az{color:var(--mute);font-size:14px}
+.ex.playing{background:var(--tint);border-radius:10px}
+.spk{width:40px;height:40px;border-radius:50%;background:var(--tint);color:var(--blue);display:grid;place-items:center;flex:none;border:0}
+.spk svg{width:20px;height:20px}
+.word{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.word .t{flex:1}.word .fr{font-weight:600}.word .tr{color:var(--red);font-size:14px}.word .az{color:var(--mute);font-size:14px}
+.star{width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:22px;flex:none}.star.on{color:#e6a700}
+input[type=search],input[type=text],input[type=number],textarea,select{width:100%;font-size:16px;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid #d62839;outline-offset:2px}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.letter{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}
+.letter b{display:block;font-family:"Noto Serif Display",serif;font-size:30px;color:var(--blue);line-height:1.1}
+.letter span{font-size:13px;color:var(--red)}
+.q{font-size:20px;font-weight:600;margin:8px 0 14px;line-height:1.35}
+.opt{display:block;width:100%;text-align:left;min-height:52px;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;margin:0 0 8px;font-size:17px}
+.opt.ok{border-color:var(--ok);background:var(--okT)}.opt.bad{border-color:var(--bad);background:var(--badT)}
+.fb{border-radius:14px;padding:12px 14px;margin:6px 0 12px;font-size:15px}
+.fb.ok{background:var(--okT);color:var(--ok)}.fb.bad{background:var(--badT);color:var(--bad)}
+.fb b{display:block}
+.flash{perspective:900px;height:250px;margin:6px 0 14px}
+.flash .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flash.flip .in{transform:rotateY(180deg)}
+.flash .f,.flash .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;border:1px solid var(--line)}
+.flash .f{background:var(--paper)}.flash .b{background:var(--blueF);color:#fff;transform:rotateY(180deg)}
+.flash .f b{font-size:28px;font-family:"Noto Serif Display",serif}.flash .b b{font-size:24px}
+.flash .tr{color:var(--red);margin-top:6px}.flash .b .tr{color:#ffd0d5}
+table{border-collapse:collapse;width:100%}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:15px;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.cj td:first-child{color:var(--mute);width:5.5em}.cj .f{font-weight:600}.cj .tr{color:var(--red);font-size:13px;display:block}
+.cj tr{cursor:pointer}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mute);text-decoration:none;padding:6px 0;min-height:52px;border-radius:12px}
+.nav a svg{width:24px;height:24px}.nav a.on{color:var(--blue);font-weight:600}.nav a.on svg{stroke-width:2.4}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#121a33;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:50;max-width:90vw;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.warn{background:light-dark(#fff4d6,#3a300f);border:1px solid light-dark(#f0d48a,#6b5a1d);border-radius:14px;padding:12px;font-size:14px;margin-bottom:14px}
+.big{font-family:"Noto Serif Display",serif;font-size:clamp(40px,12vw,64px);color:var(--blue);line-height:1}
+.score{font-family:"Noto Serif Display",serif;font-size:56px;color:var(--blue);line-height:1}
+.kbd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.kbd button{min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+details summary{cursor:pointer;font-weight:600;padding:6px 0}
+.sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:22px 2px 10px}
+.sec-t h2{font-size:21px}
+.badge{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--tint);color:var(--blue);white-space:nowrap}
+.badge.ok{background:var(--okT);color:var(--ok)}
+.unit{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}
+.unit .n{width:46px;height:46px;border-radius:14px;background:var(--blueF);color:#fff;display:grid;place-items:center;font-family:"Noto Serif Display",serif;font-size:21px;flex:none}
+.unit .n.done{background:var(--ok)}
+.tr-out{font-size:20px;color:var(--red);line-height:1.6;margin:10px 0}
+.tr-out button{border:0;background:var(--tint);border-radius:8px;padding:2px 6px;margin:2px;color:var(--ink);font-size:17px}
+.tr-out button small{display:block;color:var(--red);font-size:14px}
+input[type=range]{width:100%;accent-color:#d62839}
+@media(prefers-reduced-motion:reduce){.flash .in{transition:none}}
+@media(min-width:700px){.grid2.w3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top">
+<button class="ib" id="back" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<b id="ttl">Fransız dili müəllimi</b>
+<button class="ib" id="stopb" aria-label="Səsi dayandır" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+<a class="ib" href="#translate" aria-label="Tərcüməçi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h8M8 3v2M6 5c0 4 2 7 6 8M10 5c0 4-3 7-6 8"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg></a>
+<a class="ib" href="#settings" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
+</header>
+<main id="main"></main>
+<nav class="nav" id="nav">
+<a href="#home" data-n="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Yol</a>
+<a href="#lessons" data-n="lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h7"/></svg>Dərslər</a>
+<a href="#dict" data-n="dict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Lüğət</a>
+<a href="#verbs" data-n="verbs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Fellər</a>
+<a href="#practice" data-n="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Məşq</a>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+{
+const UNITS_TXT=`@U 1|Əşyalar, artikllar, rənglər|Dərs 1–4 · orijinal səh. 2–11|Sinifdəki əşyaları adlandırmağı, "Bu nədir?" soruşmağı və cavab verməyi, artiklları və rəngləri öyrənəcəksiniz.
+#R Qeyri-müəyyən artikl|un (kişi cinsi) · une (qadın cinsi) · des (cəm)
+T Fransız dilində hər ismin cinsi var: kişi və ya qadın. Cins məntiqlə tapılmır, ona görə sözü həmişə artikli ilə birlikdə əzbərləyin: un livre, une chaise. Cəmdə iki cins üçün də des işlənir. un sözü "bir" mənasını da verir.
+E un livre=bir kitab
+E une chaise=bir stul
+E des livres=kitablar
+E un crayon et une gomme=karandaş və pozan
+#R Müəyyən artikl|le · la · l' (sait və lal h qarşısında) · les
+T Söhbət konkret, artıq məlum olan əşyadan gedirsə le (k.c.) və la (q.c.) işlənir. Söz sait və ya lal h ilə başlayırsa, artikl qısalır və apostrof qoyulur: l'homme, l'école. Cəmdə les. les sözünün s hərfi oxunmur, saitdən əvvəl isə z kimi bağlanır: les amis [le zami].
+E le crayon=karandaş (məlum olan)
+E la porte=qapı
+E l'homme=kişi
+E les murs=divarlar
+E les enfants=uşaqlar
+#R Sual və inkar|Qu'est-ce que c'est ? → C'est… / Ce sont… · ne … pas
+T "Bu nədir?" sualı fransızca Qu'est-ce que c'est ? olur. Tək əşya üçün C'est…, cəm üçün Ce sont… ilə cavab verin. İnkar üçün feli iki hissədən ibarət ne … pas arasına alın. Saitdən əvvəl ne qısalır: ce n'est pas.
+E Qu'est-ce que c'est ?=Bu nədir?
+E C'est une clé.=Bu açardır.
+E Ce sont des chaises.=Bunlar stullardır.
+E Ce n'est pas un banc, c'est une table.=Bu skamya deyil, masadır.
+#R Sifətin qadın cinsi|kişi cinsi + e → qadın cinsi
+T Sifət aid olduğu isimlə cinsdə və sayda uzlaşır. Qadın cinsi üçün çox vaxt sonuna -e artırılır. Bu -e özü oxunmur, amma özündən əvvəlki səssiz samiti səsləndirir: vert [ver] → verte [vert], gris [qri] → grise [qriz].
+E Le livre est vert.=Kitab yaşıldır.
+E La porte est verte.=Qapı yaşıldır.
+E Le mur est gris.=Divar bozdur.
+E La table est grise.=Masa bozdur.
+#R Yer bildirən sözönləri|sur · sous · dans · devant · derrière
+T Əşyanın harada olduğunu sözönləri bildirir: sur (üstündə), sous (altında), dans (içində), devant (qabağında), derrière (arxasında). Azərbaycan dilində bunlar sözün sonuna şəkilçi kimi qoşulur, fransızca isə isimdən əvvəl gəlir.
+E Le livre est sur la table.=Kitab masanın üstündədir.
+E Le sac est sous la chaise.=Çanta stulun altındadır.
+E La craie est dans la boîte.=Təbaşir qutunun içindədir.
+E Le professeur est devant le tableau.=Müəllim lövhənin qabağındadır.
+#P Voici la classe. Il y a des tables et des chaises.=Bu sinifdir. Masalar və stullar var.
+#P Le tableau est noir, la craie est blanche.=Lövhə qaradır, təbaşir ağdır.
+#P Qu'est-ce que c'est ? C'est un stylo bleu.=Bu nədir? Bu göy qələmdir.
+#P La porte est fermée, la fenêtre est ouverte.=Qapı bağlıdır, pəncərə açıqdır.
+#W le livre;kitab;lö livr
+#W le cahier;dəftər;lö kaye
+#W le stylo;qələm;lö stilo
+#W la gomme;pozan;la qom
+#W la règle;xətkeş;la reql
+#W la fenêtre;pəncərə;la fönetr
+#W la porte;qapı;la port
+#W le mur;divar;lö mür
+#W la montre;qol saatı;la moⁿtr
+#W la clé;açar;la kle
+#W la chaise;stul;la şez
+#W l'horloge (f);divar saatı;lorloj
+#Q C'est ___ cahier.|un|des|les|une|A|cahier kişi cinsidir: un cahier.
+#Q C'est ___ gomme.|une|le|des|un|A|gomme qadın cinsidir.
+#Q Ce sont ___ livres.|des|le|une|un|A|Cəmdə qeyri-müəyyən artikl des olur.
+#Q Est-ce un banc ? — Non, ___ un banc, c'est une table.|ce n'est|ce n'est pas|c'est pas ne|ne c'est pas|B|İnkar ne … pas felin iki tərəfində durur.
+#Q ___ homme est grand.|Le|La|Les|L'|D|Lal h qarşısında le → l'.
+#Q Le livre est ___ la table.|sous|sur|à|dans|B|Kitab masanın üstündədir: sur.
+#Q La porte est ___. (vert)|vertes|vert|verte|verts|C|Qadın cinsi tək: vert + e.
+#Q Qu'est-ce que c'est ?|C'est une clé.|C'est clé.|Il est une clé.|Oui, c'est.|A|Cavab C'est + artikl + isim formasındadır.
+#Q Ce ___ des chaises.|suis|sont|es|est|B|Cəmdə ce sont işlənir.
+#Q « sept » rəqəmi neçədir?|17|6|7|9|C|sept = 7 (p oxunmur).
+#Q Les murs sont ___. (gris)|grises|gris|grise|grisx|B|-s ilə bitən sifət kişi cəmində dəyişmir.
+#Q ___ fenêtres sont grandes.|Les|Le|L'|La|A|Müəyyən artiklın cəmi les-dir.
+
+@U 2|ÊTRE feli və sifətlər|Dərs 5–7 · orijinal səh. 12–19|"Olmaq" felini, sifətlərin uzlaşmasını, "var / varmı" quruluşunu və sual verməyin üç yolunu öyrənəcəksiniz.
+#R ÊTRE · indiki zaman|je suis · tu es · il/elle est · nous sommes · vous êtes · ils/elles sont
+T être (olmaq) dilin ən vacib felidir və nizamsızdır, formaları əzbərlənir. Azərbaycan dilində "mən tələbəyəm" bir sözdür, fransızca mübtəda və fel ayrıca yazılır: je suis étudiant. vous həm cəm "siz", həm də nəzakətli "Siz" üçün işlənir.
+E Je suis grand.=Mən hündürəm.
+E Tu es petit.=Sən balacasan.
+E Il est professeur.=O, müəllimdir.
+E Nous sommes contents.=Biz razıyıq.
+E Vous êtes français ?=Siz fransızsınız?
+E Ils sont ici.=Onlar buradadır.
+#R Sifət isimlə uzlaşır|qadın cinsi +e · cəm +s
+T Sifət ismin cinsini və sayını götürür. Qadın cinsi üçün -e, cəm üçün -s artırılır. Cəmin -s hərfi oxunmur, ona görə petit və petits eyni səslənir. Fərqi yazıda görürük.
+E Il est petit.=O (kişi) balacadır.
+E Elle est petite.=O (qadın) balacadır.
+E Ils sont petits.=Onlar balacadır.
+E Elles sont petites.=Onlar (qadınlar) balacadır.
+#R -eau → -eaux|-eau ilə bitən isimlər cəmdə -x alır
+T -eau ilə bitən isimlərin cəmi -s ilə yox, -x ilə düzəlir. Tələffüz dəyişmir: chapeau və chapeaux eyni oxunur [şapo].
+E un chapeau → des chapeaux=şlyapa → şlyapalar
+E un couteau → des couteaux=bıçaq → bıçaqlar
+E un oiseau → des oiseaux=quş → quşlar
+E un tableau → des tableaux=lövhə → lövhələr
+#R Var / Varmı?|il y a · y a-t-il ? · il n'y a pas de
+T il y a "var" deməkdir və dəyişmir, ardınca tək və cəm isim gələ bilər. Sual forması y a-t-il ?, inkarda isə il n'y a pas de. Diqqət: inkarda un, une, des artiklları de olur.
+E Il y a un tableau dans la classe.=Sinifdə lövhə var.
+E Y a-t-il une horloge ?=Divar saatı varmı?
+E Oui, il y a une horloge.=Bəli, divar saatı var.
+E Il n'y a pas de fenêtre.=Pəncərə yoxdur.
+#R Sual vermənin üç yolu|intonasiya · Est-ce que … ? · inversiya
+T Danışıqda ən çox intonasiya işlənir: cümləni olduğu kimi deyib səsi sonda qaldırın. Est-ce que hər cümləni neytral suala çevirir. İnversiya rəsmi dildir: fel ilə əvəzlik yer dəyişir, aralarına tire qoyulur. il və elle ilə fel saitlə bitirsə, -t- artırılır: A-t-il ?
+E Vous êtes grand ?=Siz hündürsünüz? (intonasiya)
+E Est-ce que vous êtes grand ?=Siz hündürsünüz? (est-ce que)
+E Êtes-vous grand ?=Siz hündürsünüz? (inversiya)
+E Comment est le mur ? Il est haut.=Divar necədir? Hündürdür.
+#P Je suis étudiant. Mon ami est étudiant aussi.=Mən tələbəyəm. Dostum da tələbədir.
+#P La règle est longue et mince.=Xətkeş uzun və nazikdir.
+#P Y a-t-il des oiseaux dans le jardin ? Oui, il y a deux oiseaux.=Bağda quş varmı? Bəli, iki quş var.
+#P Le calendrier est rectangulaire, la table est carrée.=Təqvim düzbucaqlıdır, masa kvadratdır.
+#W haut ≠ bas;hündür ≠ alçaq;o ≠ ba
+#W long ≠ court;uzun ≠ qısa;loⁿ ≠ kur
+#W large ≠ étroit;enli ≠ dar;larj ≠ etrua
+#W épais ≠ mince;qalın ≠ nazik;epe ≠ meⁿs
+#W rond;dəyirmi;roⁿ
+#W carré;kvadrat;kare
+#W pointu;iti uclu;pueⁿtü
+#W le chapeau;şlyapa;lö şapo
+#W le couteau;bıçaq;lö kuto
+#W l'oiseau (m);quş;luazo
+#Q Nous ___ étudiants.|êtes|sont|suis|sommes|D|nous ilə ÊTRE: sommes.
+#Q Vous ___ grand, monsieur.|sommes|es|est|êtes|D|vous → êtes.
+#Q Elles ___ petites.|sont|est|sommes|êtes|A|ils/elles → sont.
+#Q La règle est ___.|longs|long|longe|longue|D|long → longue (qadın cinsi).
+#Q Le livre est épais, le cahier est ___.|large|haut|mince|carré|C|épais sözünün ziddi mince-dir.
+#Q un oiseau → des ___|oiseau|oiseaux|oiseaus|oiseauxs|B|-eau ilə bitən isim cəmdə -x alır.
+#Q ___ un tableau dans la classe ?|Est-il|Il y a-t-il|A-t-il y|Y a-t-il|D|Sual forması: Y a-t-il … ?
+#Q Il n'y a pas ___ horloge.|des|d'|l'|une|B|İnkarda un/une/des → de (d').
+#Q Est-ce que tu ___ content ?|est|es|suis|êtes|B|tu → es.
+#Q Inversiya ilə: « Il est grand. »|Est il grand ?|Il est-il grand ?|Est-ce il grand ?|Est-il grand ?|D|İnversiyada fel + tire + əvəzlik.
+#Q Comment ___ les murs ? — Ils sont hauts.|a|est|sont|ont|C|Cəm mübtəda: sont.
+#Q Le calendrier est ___ (formaca).|pointu|rectangulaire|étroite|mince|B|Kitabda: le calendrier est rectangulaire / carré.
+
+@U 3|AVOIR, yiyəlik sifətləri, I qrup fellər|Dərs 8–10 · orijinal səh. 20–27|"Malik olmaq" felini, "mənim, sənin, onun" sözlərini, ən böyük fel qrupunu (-er) və sıra saylarını öyrənəcəksiniz.
+#R AVOIR · indiki zaman|j'ai · tu as · il a · nous avons · vous avez · ils ont
+T avoir "malik olmaq" deməkdir. Azərbaycanca "Mənim qardaşım var" fransızca J'ai un frère olur. je saitdən əvvəl j' olur. Yaşı da avoir ilə deyirik: J'ai vingt ans (20 yaşım var). İnkarda un, une, des → de: Je n'ai pas de frère.
+E J'ai un frère.=Mənim qardaşım var.
+E Tu as un stylo ?=Sənin qələmin var?
+E Il a deux enfants.=Onun iki uşağı var.
+E Nous avons un professeur.=Bizim müəllimimiz var.
+E Vous avez une voiture.=Sizin maşınınız var.
+E Ils ont des livres.=Onların kitabları var.
+#R Yiyəlik sifətləri|mon/ma/mes · ton/ta/tes · son/sa/ses · notre/nos · votre/vos · leur/leurs
+T Yiyəlik sifəti yiyənin cinsinə baxmır, əşyanın cinsinə və sayına uyğunlaşır. sa mère kişinin də, qadının da anası ola bilər, çünki mère qadın cinsidir. Yiyə çox olanda notre, votre, leur işlənir.
+E mon père, ma mère, mes frères=atam, anam, qardaşlarım
+E son livre=onun kitabı
+E sa maison=onun evi
+E notre classe=bizim sinfimiz
+E leurs enfants=onların uşaqları
+#R Sait qarşısında mon|saitlə başlayan qadın cinsli isimdə ma → mon
+T İki sait yan-yana gəlməsin deyə, sait və ya lal h ilə başlayan qadın cinsli isimdən əvvəl ma, ta, sa yerinə mon, ton, son işlənir. Söz qadın cinsi olaraq qalır.
+E mon école=mənim məktəbim
+E mon amie=mənim rəfiqəm
+E ton histoire=sənin hekayən
+E son adresse=onun ünvanı
+#R I qrup: -ER felləri|-e · -es · -e · -ons · -ez · -ent
+T Fellərin böyük hissəsi bu qrupa aiddir. Məsdərdən -er atılır, sonluq artırılır. -e, -es, -ent sonluqları oxunmur: je parle, tu parles, ils parlent eyni səslənir [parl]. Yalnız -ons [oⁿ] və -ez [e] eşidilir.
+E Je parle français.=Mən fransızca danışıram.
+E Tu regardes la télévision.=Sən televizora baxırsan.
+E Nous écoutons la radio.=Biz radioya qulaq asırıq.
+E Vous donnez un livre.=Siz kitab verirsiniz.
+E Ils parlent azerbaïdjanais.=Onlar azərbaycanca danışırlar.
+#R Sıra sayları|say + -ième · istisna: premier / première
+T Sıra sayı miqdar sayına -ième artırmaqla düzəlir. Son -e düşür (quatre → quatrième), cinq-ə u artırılır (cinquième), neuf-da f → v olur (neuvième). "Birinci" xüsusidir: premier (k.c.), première (q.c.).
+E premier, première=birinci
+E deuxième=ikinci
+E troisième=üçüncü
+E cinquième=beşinci
+E neuvième=doqquzuncu
+#P Voici ma famille. J'ai un père, une mère et une sœur.=Bu mənim ailəmdir. Atam, anam və bacım var.
+#P Mon père parle français, ma mère parle anglais.=Atam fransızca, anam ingiliscə danışır.
+#P Ma sœur a dix ans. Elle est en troisième classe.=Bacımın on yaşı var. O, üçüncü sinifdədir.
+#P Le soir, nous regardons la télévision.=Axşam televizora baxırıq.
+#W le père;ata;lö per
+#W la mère;ana;la mer
+#W le frère;qardaş;lö frer
+#W la sœur;bacı;la sör
+#W l'enfant;uşaq;laⁿfaⁿ
+#W parler;danışmaq;parle
+#W regarder;baxmaq;röqarde
+#W écouter;qulaq asmaq;ekute
+#W donner;vermək;done
+#W premier;birinci;prömye
+#Q Ils ___ deux enfants.|a|ont|sont|avons|B|ils ilə AVOIR: ont.
+#Q Nous ___ un professeur.|avons|avez|ont|sommes|A|nous → avons.
+#Q Tu n'___ pas de stylo ?|es|as|a|ai|B|tu → as; inkarda n'as pas.
+#Q C'est le livre de Pierre : c'est ___ livre.|sa|ses|leur|son|D|Yiyə bir nəfər, isim kişi cinsi: son.
+#Q Marie et Paul ont une maison : c'est ___ maison.|sa|son|leur|leurs|C|Yiyə çox, əşya tək: leur.
+#Q ___ amie s'appelle Hélène.|Mon|Me|Mes|Ma|A|Sait qarşısında ma → mon.
+#Q Vous ___ français ?|parlons|parlez|parlent|parles|B|vous → -ez.
+#Q Ils ___ la radio.|écoutent|écoutez|écoute|écoutons|A|ils → -ent (oxunmur).
+#Q 1-ci sıra sayı (qadın cinsi):|premièr|une|première|unième|C|premier → première.
+#Q 9 → sıra sayı:|nevième|neuvèime|neufième|neuvième|D|neuf → neuvième (f → v).
+#Q Nous ___ un cahier au professeur.|donnent|donnez|donne|donnons|D|nous → -ons.
+#Q C'est le cahier de toi : c'est ___ cahier.|votre|ton|ta|tes|B|tu forması: ton.
+
+@U 4|du/des, au/aux, II qrup, işarə sifətləri|Dərs 11–14 · orijinal səh. 28–39|Birləşmiş artiklları, -ir fellərini, "bu, həmin" sözlərini, havanı və fəsilləri öyrənəcəksiniz.
+#R de + artikl|de + le = du · de + les = des · de la, de l' dəyişmir
+T de sözönü yiyəlik bildirir, Azərbaycan dilindəki "-ın, -in" şəkilçisinə uyğundur. Ardıcıllıq tərsdir: əvvəl sahib olunan, sonra sahib gəlir. de + le birləşib du, de + les birləşib des olur.
+E le livre du professeur=müəllimin kitabı
+E la porte de la classe=sinfin qapısı
+E les bras des filles=qızların qolları
+E la couleur de l'arbre=ağacın rəngi
+#R à + artikl|à + le = au · à + les = aux · à la, à l' dəyişmir
+T à sözönü istiqamət və ünvan bildirir ("-a, -ə"). à + le birləşib au, à + les birləşib aux olur.
+E Je donne un cahier au garçon.=Oğlana dəftər verirəm.
+E Il parle aux enfants.=O, uşaqlarla danışır.
+E Je vais à la gare.=Vağzala gedirəm.
+E Nous allons à l'école.=Məktəbə gedirik.
+#R II qrup: -IR (finir)|-is · -is · -it · -issons · -issez · -issent
+T -ir ilə bitən və nous formasında -issons alan fellər II qrupa aiddir. Məsdərdən -ir atılır, sonluq artırılır. Cəm formalarında -iss- görünür.
+E Je finis la leçon.=Dərsi bitirirəm.
+E Nous finissons le travail.=İşi bitiririk.
+E Ils choisissent un livre.=Onlar kitab seçirlər.
+E Tu obéis à ton père.=Sən atana itaət edirsən.
+#R İşarə sifətləri|ce (k.c.) · cet (sait/h qarşısında) · cette (q.c.) · ces (cəm)
+T "Bu, həmin" mənasını verir. Saitlə başlayan kişi cinsli isimdən əvvəl ce yerinə cet işlənir: cet homme. Cəmdə iki cins üçün də ces.
+E ce livre=bu kitab
+E cet homme=bu kişi
+E cette femme=bu qadın
+E ces murs=bu divarlar
+#R Hava və fəsillər|il fait beau / froid / chaud · il pleut · il neige
+T Hava haqqında faire feli ilə danışırıq: il fait beau (hava gözəldir). Fəsillər kişi cinsidir. "Yazda" au printemps, qalanları en ilə: en été, en automne, en hiver.
+E Il fait beau.=Hava gözəldir.
+E Il pleut.=Yağış yağır.
+E En hiver, il neige.=Qışda qar yağır.
+E Au printemps, les arbres ont des fleurs.=Yazda ağaclar çiçək açır.
+#P Aujourd'hui, il fait froid. Il neige.=Bu gün hava soyuqdur. Qar yağır.
+#P Les enfants finissent la leçon et sortent.=Uşaqlar dərsi bitirib çıxırlar.
+#P Cette fille donne un livre au professeur.=Bu qız müəllimə kitab verir.
+#P En été, il fait chaud et nous allons à la mer.=Yayda hava isti olur və dənizə gedirik.
+#W le bras;qol;lö bra
+#W la tête;baş;la tet
+#W finir;bitirmək;finir
+#W choisir;seçmək;şuazir
+#W obéir;itaət etmək;obeir
+#W le printemps;yaz;lö preⁿtaⁿ
+#W l'été (m);yay;lete
+#W l'automne (m);payız;loton
+#W l'hiver (m);qış;liver
+#W il pleut;yağış yağır;il plö
+#Q La porte ___ jardin.|du|de le|de la|des|A|de + le = du.
+#Q Les cahiers ___ étudiants.|du|de les|des|aux|C|de + les = des.
+#Q Je donne le livre ___ professeur.|aux|à le|au|du|C|à + le = au.
+#Q Il parle ___ enfants.|aux|des|au|à les|A|à + les = aux.
+#Q Nous ___ la leçon.|finisons|finissez|finons|finissons|D|II qrup: -issons.
+#Q Ils ___ un livre.|choisit|choisent|choisissez|choisissent|D|ils → -issent.
+#Q ___ homme est mon père.|Cet|Cette|Ce|Ces|A|Saitli/lal h-li kişi cinsi: cet.
+#Q ___ fenêtre est ouverte.|Ces|Ce|Cet|Cette|D|Qadın cinsi: cette.
+#Q En hiver, il fait ___.|beau et chaud|froid|chaud|soleil|B|Qışda hava soyuqdur.
+#Q ___ printemps, les arbres ont des fleurs.|À|En|Au|Le|C|au printemps; qalan fəsillər en ilə.
+#Q La couleur ___ la robe.|de la|des|de le|du|A|de la dəyişmir.
+#Q Tu ___ à ton père.|obéissez|obéisses|obéis|obéit|C|tu → -is.
+
+@U 5|Passé composé, partitiv artikl|Dərs 15–19 · orijinal səh. 41–55|Keçmiş zamanda danışmağı (passé composé) və yemək-içmək haqqında "bir az" mənasını verən partitiv artiklı öyrənəcəksiniz.
+#R Üç fel qrupu|I: -er · II: -ir (-issons) · III: qalanları
+T I qrup -er (parler), II qrup -ir və nous -issons (finir). Qalan bütün fellər, o cümlədən -re, -oir ilə bitənlər və nizamsız aller, III qrupa aiddir. III qrupun formalarını ayrıca öyrənmək lazımdır, onlar "Fellər" bölməsində cədvəl şəklində verilib.
+E parler, regarder=I qrup
+E finir, choisir=II qrup
+E prendre, voir, aller, faire=III qrup
+#R Passé composé (avoir ilə)|avoir (indiki zaman) + participe passé
+T Keçmişdə bitmiş, bir dəfəlik hərəkət üçün işlənir, Azərbaycan dilindəki "-dı" keçmişinə uyğundur. Participe passé: -er → -é (parlé), -ir → -i (fini), III qrupda nizamsız: pris, vu, fait, eu, été, lu, écrit.
+E J'ai parlé avec le professeur.=Müəllimlə danışdım.
+E Nous avons fini.=Biz bitirdik.
+E Il a pris le train.=O, qatara mindi.
+E Tu as vu le film ?=Filmə baxdın?
+#R İnkar və sual|ne + köməkçi fel + pas + participe
+T Mürəkkəb zamanda ne … pas yalnız köməkçi feli əhatə edir, participe sonda qalır. İnversiyada da köməkçi fel ilə əvəzlik yer dəyişir.
+E Je n'ai pas commencé.=Başlamadım.
+E Avez-vous fini ?=Bitirdinizmi?
+E Il n'a pas mangé.=O, yemədi.
+#R Passé composé (être ilə)|hərəkət felləri être ilə · participe mübtəda ilə uzlaşır
+T Yer dəyişməni bildirən təxminən 14 fel être ilə işlənir: aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner, passer. Bu halda participe mübtədanın cinsini və sayını götürür: elle est arrivée, ils sont partis.
+E Elle est arrivée hier.=O (qadın) dünən gəldi.
+E Ils sont partis à huit heures.=Onlar saat səkkizdə getdilər.
+E Nous sommes entrés dans la classe.=Sinfə daxil olduq.
+E Je suis allé à Paris.=Parisə getdim.
+#R Partitiv artikl|du · de la · de l' · des · inkarda və miqdarda de
+T Sayılmayan, miqdarı bilinməyən şeylər üçün işlənir: du pain (bir az çörək). Azərbaycan dilinə adətən tərcümə edilmir. İnkardan sonra və beaucoup, peu, un peu kimi miqdar sözlərindən sonra yalnız de qalır.
+E Je mange du pain.=Çörək yeyirəm.
+E Il boit de l'eau.=O, su içir.
+E Je ne mange pas de viande.=Ət yemirəm.
+E Un peu de sel, s'il vous plaît.=Bir az duz, zəhmət olmasa.
+E Beaucoup de lait.=Çoxlu süd.
+#P Hier, je suis allé au marché.=Dünən bazara getdim.
+#P J'ai acheté du pain, du beurre et de la viande.=Çörək, kərə yağı və ət aldım.
+#P Je n'ai pas acheté de lait.=Süd almadım.
+#P Le soir, ma sœur est arrivée et nous avons dîné.=Axşam bacım gəldi və şam etdik.
+#W le pain;çörək;lö peⁿ
+#W la viande;ət;la vyaⁿd
+#W le beurre;kərə yağı;lö bör
+#W le lait;süd;lö le
+#W l'eau (f);su;lo
+#W le sel;duz;lö sel
+#W prendre;götürmək;praⁿdr
+#W arriver;gəlib çatmaq;arive
+#W partir;yola düşmək;partir
+#W hier;dünən;yer
+#Q Hier, j'___ la leçon 16.|ai commencé|suis commencé|ai commencer|commençais|A|commencer avoir ilə: j'ai commencé.
+#Q Elle ___ hier soir.|est arrivée|a arrivé|a arrivée|est arrivé|A|arriver être ilə; qadın cinsi: arrivée.
+#Q Ils ___ à huit heures.|ont parti|ont partis|sont partis|sont parti|C|partir être ilə; cəm: partis.
+#Q İnkar: « Nous avons fini. »|Nous n'avons fini pas.|Nous ne avons pas fini.|Nous n'avons pas fini.|Nous avons pas fini.|C|ne … pas köməkçi feli əhatə edir.
+#Q Sual: « Vous avez parlé. »|Avez-vous parlé ?|Parlé-vous avez ?|Avez parlé-vous ?|Vous-avez parlé ?|A|İnversiya köməkçi fellə olur.
+#Q Je mange ___ pain.|du|le|un peu|de|A|Qeyri-müəyyən miqdar: du pain.
+#Q Il boit ___ eau.|de l'|de la|du|des|A|Saitlə: de l'eau.
+#Q Je ne mange pas ___ viande.|de la|de|du|la|B|İnkarda partitiv → de.
+#Q Un peu ___ sel, s'il vous plaît.|de le|de|du|des|B|Miqdar sözündən sonra de.
+#Q « prendre » hansı qrupdandır?|I qrup|II qrup|III qrup|qrupsuz|C|-re ilə bitir, nizamsızdır.
+#Q Nous ___ entrés dans la classe.|sommes|êtes|avons|sont|A|entrer être ilə: nous sommes entrés.
+#Q Elle a pris ___ lait.|de la|des|de|du|D|lait kişi cinsi: du lait.
+
+@U 6|Gələcək zaman, yaxın keçmiş, qayıdış felləri|Dərs 20–25 · orijinal səh. 56–71|Gələcək zamanı, "bir azdan" və "indicə" formalarını, gündəlik rejimi təsvir edən qayıdış fellərini öyrənəcəksiniz.
+#R Futur simple|məsdər + -ai · -as · -a · -ons · -ez · -ont
+T Gələcək zaman məsdərin üzərinə avoir felinin formalarına bənzəyən sonluqlar artırmaqla düzəlir. Hər formada r eşidilir: parlerai [parlöre]. -re ilə bitən fellər son -e hərfini itirir: prendre → prendrai.
+E Je parlerai avec lui.=Onunla danışacağam.
+E Nous finirons demain.=Sabah bitirəcəyik.
+E Tu seras content.=Sən razı qalacaqsan.
+E Il fera beau demain.=Sabah hava gözəl olacaq.
+#R III qrupda nizamsız köklər|être → ser- · avoir → aur- · aller → ir- · faire → fer- · venir → viendr- · voir → verr-
+T Ən çox işlənən nizamsız fellərin futur kökləri xüsusidir, onları əzbərləyin. Sonluqlar dəyişmir. Eyni köklər şərt formasında (conditionnel) da işlənəcək.
+E être → je serai=olacağam
+E avoir → j'aurai=malik olacağam
+E aller → j'irai=gedəcəyəm
+E faire → je ferai=edəcəyəm
+E venir → je viendrai=gələcəyəm
+E voir → je verrai=görəcəyəm
+#R Futur proche (yaxın gələcək)|aller + məsdər
+T "Bir azdan, indi edəcəyəm" mənasını verir və danışıq dilində çox işlənir. aller indiki zamanda təsriflənir, əsas fel məsdərdə qalır.
+E Je vais sortir dans une minute.=Bir dəqiqədən sonra çıxacağam.
+E Nous allons manger.=Yemək yeyəcəyik.
+E Il va pleuvoir.=Yağış yağacaq.
+#R Passé récent (yaxın keçmiş)|venir de + məsdər
+T "İndicə etdim" mənasını verir. venir indiki zamanda təsriflənir. Saitdən əvvəl de → d'.
+E Je viens de sortir.=İndicə çıxdım.
+E Il vient d'arriver.=O, indicə gəldi.
+E Nous venons de finir.=İndicə bitirdik.
+#R Qayıdış felləri|je me · tu te · il se · nous nous · vous vous · ils se · keçmişdə être
+T Hərəkət icraçının özünə qayıdır: se laver (yuyunmaq), se lever (qalxmaq). Əvəzlik feldən əvvəl gəlir. Passé composé həmişə être ilə düzəlir və participe uzlaşır: elle s'est levée.
+E Je me lave.=Yuyunuram.
+E Tu te lèves à sept heures.=Saat yeddidə qalxırsan.
+E Nous nous promenons.=Gəzirik.
+E Elle s'est levée tôt.=O, tez qalxdı.
+E Ils se sont couchés tard.=Onlar gec yatdılar.
+#P Demain, je me lèverai à six heures.=Sabah saat altıda qalxacağam.
+#P Je vais prendre le train pour Paris.=Parisə qatarla gedəcəyəm.
+#P Mon ami vient d'arriver à la gare.=Dostum indicə vağzala gəlib.
+#P Le soir, nous nous promènerons dans la ville.=Axşam şəhərdə gəzəcəyik.
+#W demain;sabah;dömeⁿ
+#W se laver;yuyunmaq;sö lave
+#W se lever;qalxmaq;sö löve
+#W se coucher;yatmaq;sö kuşe
+#W s'habiller;geyinmək;sabiye
+#W se promener;gəzmək;sö promne
+#W le matin;səhər;lö mateⁿ
+#W le soir;axşam;lö suar
+#W la gare;vağzal;la qar
+#W le train;qatar;lö treⁿ
+#Q Demain, je ___ la leçon 21.|commencerai|commence-rai|commençais|commencerais|A|Futur: məsdər + -ai.
+#Q Nous ___ à Paris l'année prochaine.|allons aller|irons|irions|allerons|B|aller-in futur kökü ir-.
+#Q Tu ___ content demain.|étais|es|seras|sera|C|être → ser-; tu → -as.
+#Q Ils ___ un livre.|prendront|prennent-ront|prendrons|prenderont|A|prendre → prendr- + ont.
+#Q Il ___ beau demain.|fait|faira|ferait|fera|D|faire → fer-.
+#Q « Bir dəqiqədən sonra çıxacağam. »|Je vais sortir dans une minute.|Je sortais.|Je suis sorti.|Je viens de sortir.|A|Yaxın gələcək: aller + məsdər.
+#Q « Mən indicə gəldim. »|Je viens arriver.|J'arriverai.|Je vais arriver.|Je viens d'arriver.|D|Yaxın keçmiş: venir de + məsdər.
+#Q Nous ___ levons à sept heures.|se|vous|me|nous|D|nous ilə qayıdış əvəzliyi nous.
+#Q Elle ___ lavée.|est se|s'est|s'a|a|B|Qayıdış feli keçmişdə être ilə.
+#Q Ils ___ couchés tard.|se ont|s'ont|se sont|sont se|C|se + être (sont) + participe.
+#Q Vous ___ voir la tour Eiffel.|allez|vont|vas|allons|A|vous → allez.
+#Q J'___ vingt ans l'année prochaine.|avrai|aurai|ai|aurais|B|avoir → aur-.
+
+@U 7|İsim və sifətin cəmi, əmr, müqayisə|Dərs 26–31 · orijinal səh. 72–89|Cəmin xüsusi hallarını, əmr formasını, "daha, ən" ilə müqayisəni öyrənəcəksiniz.
+#R İsmin cəmi|+s · -s/-x/-z dəyişmir · -al → -aux · -eu, -eau → +x
+T Ümumi qayda +s, və bu s oxunmur. -s, -x, -z ilə bitən isimlər cəmdə dəyişmir. -al ilə bitənlər -aux olur [o], -eu və -eau ilə bitənlər -x alır.
+E un journal → des journaux=qəzet → qəzetlər
+E un cheveu → des cheveux=saç teli → saçlar
+E le bras → les bras=qol → qollar
+E le nez → les nez=burun → burunlar
+E un cheval → des chevaux=at → atlar
+#R Sifətin cəmi|+s · -s/-x dəyişmir · -al → -aux
+T Sifətlərdə də eyni qaydalar işləyir. -s və -x ilə bitən sifətlər kişi cəmində dəyişmir: gris, heureux.
+E des cheveux gris=ağarmış saçlar
+E des cheveux roux=kürən saçlar
+E des amis loyaux=sadiq dostlar
+#R Əmr şəkli|tu · nous · vous formaları, əvəzliksiz
+T Əmr indiki zamanın tu, nous, vous formalarından əvəzliyi atmaqla düzəlir. -er fellərində tu formasında -s yazılmır: Parle ! İnkarda ne … pas felin ətrafına qoyulur. être və avoir xüsusidir: sois, soyons, soyez · aie, ayons, ayez.
+E Parle ! Parlons ! Parlez !=Danış! Danışaq! Danışın!
+E Finis ton travail !=İşini bitir!
+E Ne parle pas !=Danışma!
+E Soyez sages !=Ağıllı olun!
+#R Müqayisə dərəcəsi|plus … que (>) · aussi … que (=) · moins … que (<)
+T İki şeyi müqayisə edərkən sifət plus, aussi və ya moins ilə que arasına alınır. Azərbaycan dilindəki "-dan daha" quruluşunun qarşılığıdır.
+E Pierre est plus grand que Jean.=Pyer Jandan hündürdür.
+E Marie est aussi grande que Paul.=Mari Pol qədər hündürdür.
+E Le train est moins rapide que l'avion.=Qatar təyyarədən yavaşdır.
+#R Üstünlük dərəcəsi|le/la/les plus … de · bon → meilleur
+T "Ən" mənası üçün le, la, les plus işlənir, qrup isə de ilə verilir: le plus grand de la classe. bon sifəti nizamsızdır: meilleur (daha yaxşı), le meilleur (ən yaxşı). plus bon demək səhvdir.
+E Marc est le plus grand de la classe.=Mark sinifdə ən hündürdür.
+E C'est la plus belle ville.=Bu ən gözəl şəhərdir.
+E Ce gâteau est meilleur.=Bu tort daha dadlıdır.
+#P Dans le train, il y a beaucoup de wagons.=Qatarda çoxlu vaqon var.
+#P Mon frère est plus grand que moi.=Qardaşım məndən hündürdür.
+#P Il a les cheveux blonds, et moi, j'ai les cheveux bruns.=Onun saçları sarı, mənim saçlarım qaradır.
+#P Lisez les journaux et écoutez la radio !=Qəzet oxuyun və radioya qulaq asın!
+#W le journal;qəzet;lö jurnal
+#W le cheveu;saç (bir tel);lö şövö
+#W le signal;siqnal;lö sinyal
+#W le wagon;vaqon;lö vaqoⁿ
+#W le rail;rels;lö ray
+#W le couloir;dəhliz;lö kuluar
+#W roux;kürən;ru
+#W blond;sarışın;bloⁿ
+#W brun;qarasaçlı;bröⁿ
+#W meilleur;daha yaxşı;meyör
+#Q un journal → des ___|journales|journal|journaux|journals|C|-al → -aux.
+#Q un cheveu → des ___|cheveu|cheveux|cheveus|chevaux|B|-eu → +x.
+#Q le bras → les ___|brass|braux|brases|bras|D|-s ilə bitən isim dəyişmir.
+#Q Des cheveux ___. (gris)|grisx|grisses|grises|gris|D|-s ilə bitən sifət cəmdə dəyişmir.
+#Q « Danış! » (tu)|Parle !|Parles !|Parlez-tu !|Tu parles !|A|-er felində tu əmrində -s yoxdur.
+#Q « Bitirək! » (nous)|Finis !|Finissez !|Finissons !|Nous finissons !|C|nous əmri: -ons.
+#Q İnkar əmr: « Ne ___ pas ! » (vous, parler)|parlez|parle|parler|parlons|A|vous əmri: Ne parlez pas !
+#Q Pierre est ___ grand ___ Jean. (=)|autant … que|plus … de|si … comme|aussi … que|D|Bərabərlik: aussi … que.
+#Q Marc est ___ petit ___ Pierre. (<)|aussi … de|moins … de|plus … que|moins … que|D|Azlıq: moins … que.
+#Q C'est le plus grand ___ la classe.|que|à|de|dans|C|Üstünlükdə de.
+#Q Ce gâteau est ___ que l'autre. (bon)|meilleur|plus bon|mieux|bonner|A|bon → meilleur.
+#Q un signal → des ___|signaux|signales|signals|signaus|A|-al → -aux.
+
+@U 8|Sifətin qadın cinsi, mübtəda və tamamlıq|Dərs 32–35 · orijinal səh. 90–101|Sifətlərin qadın cinsinin bütün modellərini, cümlədə mübtəda və tamamlığı tapmağı öyrənəcəksiniz.
+#R -e ilə bitən sifət|dəyişmir
+T Sifət kişi cinsində artıq -e ilə bitirsə, qadın cinsində dəyişmir: un mur rouge, une porte rouge.
+E un livre rouge, une robe rouge=qırmızı kitab, qırmızı don
+E un homme jeune, une femme jeune=cavan kişi, cavan qadın
+E un exercice facile=asan tapşırıq
+#R Əsas modellər|-er → -ère · -eux → -euse · -f → -ve · -el → -elle · -en → -enne · -on → -onne
+T Bu modelləri cüt-cüt əzbərləyin. Burun saiti olan -en, -on sonluqları qadın cinsində n qoşalaşdığı üçün adi saitə çevrilir: bon [boⁿ] → bonne [bon].
+E cher → chère=əziz
+E heureux → heureuse=xoşbəxt
+E neuf → neuve=təzə
+E cruel → cruelle=qəddar
+E ancien → ancienne=qədim
+E bon → bonne=yaxşı
+#R Nizamsız sifətlər|beau/bel → belle · nouveau/nouvel → nouvelle · vieux/vieil → vieille · blanc → blanche · long → longue · doux → douce
+T beau, nouveau, vieux sifətlərinin saitlə başlayan kişi cinsli isimdən əvvəl işlənən ikinci forması var: bel, nouvel, vieil. Bu formalar qadın cinsinə bənzəyir, amma kişi cinsidir: un bel arbre.
+E un vieil homme, une vieille femme=qoca kişi, qoca qadın
+E un bel arbre, une belle maison=gözəl ağac, gözəl ev
+E un nouvel appartement=yeni mənzil
+E une robe blanche=ağ don
+E une voix douce=zərif səs
+#R Mübtəda|feldən əvvəl gəlir · Kim? Nə?
+T Mübtəda hərəkəti edəndir və adətən feldən əvvəl durur. Onu tapmaq üçün felə "Kim?" və ya "Nə?" sualını verin.
+E La bonne ouvre la porte.=Qulluqçu qapını açır. (Kim açır? la bonne)
+E Le chat mange la souris.=Pişik siçanı yeyir.
+#R Vasitəsiz tamamlıq|feldən sonra gəlir · Kimi? Nəyi?
+T Vasitəsiz tamamlıq feldən sonra sözönüsüz gəlir və "Kimi? Nəyi?" sualına cavab verir. Fransızca söz sırası sabitdir: mübtəda, fel, tamamlıq.
+E Pierre lit un livre.=Pyer kitab oxuyur. (Nəyi? un livre)
+E Je regarde la télévision.=Televizora baxıram.
+#P Ma grand-mère est vieille mais elle est heureuse.=Nənəm qocadır, amma xoşbəxtdir.
+#P Elle a une robe blanche et un chapeau neuf.=Onun ağ donu və təzə şlyapası var.
+#P Nous habitons dans un bel appartement.=Gözəl bir mənzildə yaşayırıq.
+#P La bonne ouvre la fenêtre.=Qulluqçu pəncərəni açır.
+#W heureux;xoşbəxt;örö
+#W cher;əziz, baha;şer
+#W neuf;təzə;nöf
+#W vieux;qoca, köhnə;vyö
+#W beau;gözəl;bo
+#W blanc;ağ;blaⁿ
+#W doux;yumşaq, şirin;du
+#W actif;fəal;aktif
+#W ancien;qədim, keçmiş;aⁿsyeⁿ
+#W bon;yaxşı;boⁿ
+#Q heureux → ___|heureuxe|heureuse|heureuze|heureusse|B|-eux → -euse.
+#Q Une ___ maison. (beau)|bel|beau|beaue|belle|D|beau → belle.
+#Q Un ___ homme. (vieux)|vieil|vieu|vieille|vieux|A|Sait qarşısında kişi cinsi: vieil.
+#Q Une robe ___. (blanc)|blanque|blance|blanc|blanche|D|blanc → blanche.
+#Q Une voiture ___. (neuf)|neuve|neufe|neuffe|neuf|A|-f → -ve.
+#Q Ma ___ amie. (cher)|chere|chèr|chère|cher|C|-er → -ère.
+#Q Une ___ histoire. (ancien)|ancien|anciene|ancienne|ancienn|C|-en → -enne.
+#Q Une ___ rue. (long)|longe|longue|longgue|long|B|long → longue.
+#Q Une ___ voix. (doux)|douce|douxse|douse|douxe|A|doux → douce.
+#Q Un ___ appartement. (nouveau)|nouvelle|nouveaux|nouveau|nouvel|D|Sait qarşısında nouvel.
+#Q « Le chat mange la souris. » Mübtəda:|mange|la souris|le chat|la|C|Kim yeyir? le chat.
+#Q « Pierre lit un livre. » Vasitəsiz tamamlıq:|lit|Pierre|un|un livre|D|Nəyi oxuyur? un livre.
+
+@U 9|Yiyəlik və şəxs əvəzlikləri|Dərs 36–39 · orijinal səh. 102–111|"Mənimki, səninki" əvəzliklərini, "onu, ona" kimi tamamlıq əvəzliklərini və vurğulu əvəzlikləri öyrənəcəksiniz.
+#R Yiyəlik əvəzlikləri|le mien / la mienne · le tien · le sien · le nôtre · le vôtre · le leur
+T İsmi təkrar etməmək üçün "mənimki, səninki" deyirik. Əvəzlik əvəz etdiyi ismin cinsini və sayını götürür: mon stylo → le mien, ma montre → la mienne, mes livres → les miens.
+E Voici mon livre, où est le tien ?=Budur mənim kitabım, səninki haradadır?
+E C'est ta montre ? Oui, c'est la mienne.=Bu sənin saatındır? Bəli, mənimkidir.
+E Ce sont leurs enfants : ce sont les leurs.=Bunlar onların uşaqlarıdır: onlarındır.
+#R Vasitəsiz tamamlıq əvəzlikləri|me · te · le / la / l' · nous · vous · les · feldən əvvəl
+T "Onu, onları" mənasını verir və Azərbaycan dilindəki kimi feldən əvvəl gəlir. Saitdən əvvəl le, la → l'.
+E Je regarde Pierre → Je le regarde.=Pyerə baxıram → Ona baxıram.
+E Tu vois Marie ? Oui, je la vois.=Marini görürsən? Bəli, onu görürəm.
+E Je prends les livres → Je les prends.=Kitabları götürürəm → Onları götürürəm.
+#R Vasitəli tamamlıq əvəzlikləri (à qui ?)|me · te · lui · nous · vous · leur
+T à + şəxs yerinə işlənir, "ona, onlara" mənasını verir. lui kişi də, qadın da ola bilər. leur burada əvəzlikdir və heç vaxt -s almır.
+E Je parle à M. Legrand → Je lui parle.=Cənab Legranla danışıram → Onunla danışıram.
+E Il écrit à ses parents → Il leur écrit.=Valideynlərinə yazır → Onlara yazır.
+E Je lui ai répondu.=Ona cavab verdim.
+#R Mürəkkəb zamanda|əvəzlik köməkçi feldən əvvəl
+T Passé composé-də əvəzlik köməkçi felin (avoir, être) qabağına keçir. İnkarda ne əvəzlikdən əvvəl gəlir.
+E Je l'ai vu.=Onu gördüm.
+E Je lui ai parlé.=Onunla danışdım.
+E Je ne l'ai pas vu.=Onu görmədim.
+#R Vurğulu əvəzliklər|moi · toi · lui · elle · nous · vous · eux · elles
+T Sözönündən sonra (avec moi, chez eux), vurğulamaq üçün (Moi, je…) və qısa cavablarda (Qui ? Moi !) işlənir.
+E Paul est avec moi.=Pol mənimlədir.
+E Lui, il est blond.=O ki, sarışındır.
+E Ils partent sans eux.=Onlarsız gedirlər.
+#P Mon père travaille dans son cabinet de travail.=Atam iş otağında işləyir.
+#P Le dictionnaire est dans le tiroir. Je le prends.=Lüğət siyirmədədir. Onu götürürəm.
+#P Mon ami me demande mon stylo. Je lui prête le mien.=Dostum qələmimi istəyir. Ona özümkünü borc verirəm.
+#P C'est pour toi ? Non, c'est pour eux.=Bu sənin üçündür? Yox, onlar üçündür.
+#W le cabinet de travail;iş otağı;lö kabine dö travay
+#W le bureau;yazı masası;lö büro
+#W le tiroir;siyirmə;lö tiruar
+#W la bibliothèque;kitab şkafı, kitabxana;la bibliotek
+#W le dictionnaire;lüğət;lö diksyoner
+#W la machine à écrire;yazı makinası;la maşin a ekrir
+#W le radiateur;radiator;lö radyatör
+#W silencieux;səssiz;silaⁿsyö
+#W prêter;borc vermək;prete
+#W répondre;cavab vermək;repoⁿdr
+#Q C'est mon stylo. C'est ___.|les miens|le mien|mien|la mienne|B|stylo kişi cinsi tək: le mien.
+#Q C'est ta montre ? Oui, c'est ___.|la mienne|le mien|la tienne|ma|A|montre qadın cinsi: la mienne.
+#Q Ce sont leurs enfants. Ce sont ___.|les leurs|les leur|le leur|leurs|A|Cəm: les leurs.
+#Q Je regarde la télévision → Je ___ regarde.|le|les|lui|la|D|Vasitəsiz, qadın cinsi: la.
+#Q Je parle à Pierre → Je ___ parle.|lui|le|leur|la|A|à + şəxs (tək): lui.
+#Q Il écrit à ses parents → Il ___ écrit.|leur|leurs|les|lui|A|à + şəxslər (cəm): leur.
+#Q J'ai vu Marie → Je ___ ai vue.|le|lui|la|l'|D|Sait qarşısında la → l'.
+#Q Paul est avec ___. (mən)|me|je|moi|mon|C|Sözönündən sonra vurğulu: moi.
+#Q Ils partent sans ___. (onlar, k.c.)|leur|les|ils|eux|D|Vurğulu forma: eux.
+#Q Je ___ ai répondu. (ona)|lui|leur|la|le|A|répondre à qn → lui.
+#Q Tu prends les livres ? Oui, je ___ prends.|leur|les|lui|le|B|Vasitəsiz, cəm: les.
+#Q ___, tu es brun. (sən)|Toi|Tu|Te|Ton|A|Vurğulamaq üçün: Toi, tu…
+
+@U 10|Yazılış xüsusiyyəti olan fellər, ismin qadın cinsi|Dərs 40–43 · orijinal səh. 112–123|Tələffüz üçün yazılışı dəyişən -er fellərini və peşə adlarının qadın cinsini öyrənəcəksiniz.
+#R mener, lever, acheter, peser|səssiz hecadan əvvəl e → è
+T Bu fellərdə kökdəki e, sonra oxunmayan heca gələndə açıq [e] olur və è yazılır: j'achète. nous və vous formalarında sonluq eşidildiyi üçün dəyişiklik olmur: nous achetons.
+E J'achète du pain.=Çörək alıram.
+E Nous achetons des fruits.=Meyvə alırıq.
+E Je lèverai la main.=Əlimi qaldıracağam.
+#R appeler, jeter|samit qoşalaşır: ll, tt
+T Bu iki fel eyni məqsədlə samiti qoşalaşdırır: j'appelle, je jette. nous və vous-da yenə tək samit qalır.
+E J'appelle mon chien.=İtimi çağırıram.
+E Nous appelons le médecin.=Həkimi çağırırıq.
+E Ils jettent les papiers.=Onlar kağızları atırlar.
+#R -cer və -ger felləri|a, o qarşısında ç və ge
+T c hərfi a, o qarşısında [k] oxunardı, [s] saxlamaq üçün ç yazılır: nous commençons. g hərfi a, o qarşısında [q] oxunardı, [j] saxlamaq üçün e artırılır: nous mangeons.
+E Nous commençons la leçon.=Dərsə başlayırıq.
+E Nous mangeons du fromage.=Pendir yeyirik.
+E Il commençait à pleuvoir.=Yağış yağmağa başlayırdı.
+#R -ayer, -oyer, -uyer|səssiz e qarşısında y → i
+T Oxunmayan sonluqlardan əvvəl y hərfi i olur: je nettoie, j'essuie. -ayer fellərində iki forma da düzgündür: je paie / je paye.
+E Je nettoie la chambre.=Otağı təmizləyirəm.
+E Tu essuies la vaisselle.=Qabları silirsən.
+E Je paie / je paye.=Ödəyirəm.
+#R İsmin qadın cinsi|+e · -er → -ère · -ien → -ienne · -eur → -euse · -teur → -trice
+T Peşə və şəxs adlarının qadın cinsi sifətlərdəki modellərə bənzəyir. Bəzi cütlər tamam fərqli sözlərdir: le père / la mère, le roi / la reine.
+E un client → une cliente=müştəri
+E un boulanger → une boulangère=çörəkçi
+E un musicien → une musicienne=musiqiçi
+E un vendeur → une vendeuse=satıcı
+E un acteur → une actrice=aktyor → aktrisa
+#P Le matin, ma mère achète du pain chez la boulangère.=Səhər anam çörəkçidən çörək alır.
+#P Nous commençons le ménage : je balaie, tu essuies.=Ev işinə başlayırıq: mən süpürürəm, sən silirsən.
+#P La vendeuse appelle le client.=Satıcı qadın müştərini çağırır.
+#P Ne jetez pas les papiers dans la rue !=Kağızları küçəyə atmayın!
+#W acheter;almaq (alış-veriş);aşte
+#W appeler;çağırmaq;aple
+#W jeter;atmaq;jöte
+#W commencer;başlamaq;komaⁿse
+#W manger;yemək;maⁿje
+#W balayer;süpürmək;baleye
+#W nettoyer;təmizləmək;netuaye
+#W essuyer;silmək;esüiye
+#W le vendeur;satıcı;lö vaⁿdör
+#W la boulangère;çörəkçi (qadın);la bulaⁿjer
+#Q J'___ du pain.|achete|achète|achette|achéte|B|Səssiz heca qarşısında è.
+#Q Nous ___ du pain.|achètons|achettons|achetonz|achetons|D|-ons tələffüzlüdür, è olmur.
+#Q Il ___ son chien.|appele|appèle|appelle|apelle|C|appeler → ll.
+#Q Nous ___ la leçon.|commençons|commencons|commenceons|commençons-nous|A|o qarşısında c → ç.
+#Q Nous ___ du fromage.|mangons|mangéons|mangeons|manjons|C|o qarşısında ge.
+#Q Je ___ la chambre. (nettoyer)|nettoie|nettoies|nettoye|nettoit|A|-oyer: y → i.
+#Q Tu ___ la vaisselle. (essuyer)|essuyes|essuie|essuies|essuis|C|-uyer: y → i; tu → -es.
+#Q Ils ___ les papiers. (jeter)|jetent|jetent-ils|jètent|jettent|D|jeter → tt.
+#Q un client → une ___|clientesse|cliente|clientte|clienne|B|Ümumi qayda: +e.
+#Q un boulanger → une ___|boulangerre|boulangeresse|boulangère|boulangeuse|C|-er → -ère.
+#Q un vendeur → une ___|vendeuze|vendeuse|vendeure|vendrice|B|-eur → -euse.
+#Q un acteur → une ___|actresse|actrice|acteuse|acteure|B|-teur → -trice.
+
+@U 11|İmparfait, zərf, nisbi və işarə əvəzlikləri|Dərs 44–49 · orijinal səh. 124–139|Keçmişi təsvir edən imparfait zamanını, -ment zərflərini, qui, que, dont, où nisbi əvəzliklərini öyrənəcəksiniz.
+#R İmparfait düzəlişi|nous formasının kökü + -ais · -ais · -ait · -ions · -iez · -aient
+T İndiki zamanın nous formasından -ons atılır, qalan kökə sonluq artırılır: nous parlons → je parlais. Yeganə istisna être: j'étais. -ais, -ait, -aient eyni oxunur [e].
+E nous parlons → je parlais=danışırdım
+E nous finissons → je finissais=bitirirdim
+E nous faisons → je faisais=edirdim
+E être → j'étais=idim
+#R İmparfait nə vaxt işlənir|keçmişdə davam, fon, vərdiş
+T İmparfait keçmişdəki vəziyyəti, fonu və təkrarlanan vərdişi təsvir edir (Azərbaycan dilindəki "-ırdı"). Passé composé isə bitmiş bir hadisəni bildirir. Bir cümlədə ikisi birlikdə gələ bilər: Il pleuvait quand je suis sorti.
+E Il pleuvait quand je suis sorti.=Çıxanda yağış yağırdı.
+E Chaque jour, je me levais à sept heures.=Hər gün saat yeddidə qalxırdım.
+E Quand j'étais petit, j'habitais à Bakou.=Uşaq olanda Bakıda yaşayırdım.
+#R Zərf (-ment)|qadın cinsli sifət + -ment · -ant/-ent → -amment/-emment
+T Zərf sifətin qadın cinsinə -ment artırmaqla düzəlir (Az: "-casına, -ca"). -ant və -ent ilə bitən sifətlər -amment, -emment olur, ikisi də [aman] oxunur.
+E lent → lentement=yavaş-yavaş
+E heureux → heureusement=xoşbəxtlikdən
+E vrai → vraiment=həqiqətən
+E constant → constamment=daim
+#R Nisbi əvəzliklər|qui (mübtəda) · que (tamamlıq) · dont (de …) · où (yer, zaman)
+T Bunlar iki cümləni birləşdirir. Ardınca fel gəlirsə və əvəzlik mübtədadırsa qui, ardınca başqa mübtəda gəlirsə que. dont "de" ilə bağlanan sözü əvəz edir, où yer və zaman bildirir.
+E Le couteau qui brille est à moi.=Parıldayan bıçaq mənimdir.
+E Le livre que je lis est à toi.=Oxuduğum kitab sənindir.
+E L'ami dont le père est journaliste.=Atası jurnalist olan dost.
+E La maison où j'habite est grande.=Yaşadığım ev böyükdür.
+#R Mürəkkəb işarə əvəzlikləri|celui-ci/-là · celle-ci/-là · ceux-ci/-là · celles-ci/-là
+T İsmi təkrar etməmək üçün "bu, o" deyirik. -ci yaxında olanı, -là uzaqda olanı göstərir. Cins və say ismə uyğun seçilir.
+E Quel livre ? Celui-ci.=Hansı kitab? Bu.
+E Quelle robe ? Celle-là.=Hansı don? O.
+E Ces livres-là ou ceux-ci ?=O kitablar, yoxsa bunlar?
+#P Autrefois, nous habitions dans un petit village.=Vaxtilə kiçik bir kənddə yaşayırdıq.
+#P Chaque matin, mon grand-père se levait tôt.=Hər səhər babam tez qalxardı.
+#P Il marchait lentement dans le jardin où il y avait des fleurs.=O, çiçəklər olan bağda yavaş-yavaş gəzərdi.
+#P C'est le journaliste dont je t'ai parlé.=Bu, haqqında sənə danışdığım jurnalistdir.
+#W autrefois;vaxtilə;otröfua
+#W chaque jour;hər gün;şak jur
+#W souvent;tez-tez;suvaⁿ
+#W toujours;həmişə;tujur
+#W lentement;yavaş-yavaş;laⁿtmaⁿ
+#W bien ≠ mal;yaxşı ≠ pis;byeⁿ ≠ mal
+#W ici ≠ là;burada ≠ orada;isi ≠ la
+#W briller;parıldamaq;briye
+#W le journaliste;jurnalist;lö jurnalist
+#W habiter;yaşamaq (məskən);abite
+#Q Quand j'étais petit, je ___ à Bakou.|ai habité|habitait|habiterai|habitais|D|Keçmişdə davam: imparfait.
+#Q Nous ___ chaque dimanche. (sortir)|sortions|sortiions|sortons|sortirons|A|Təkrar: imparfait, nous → -ions.
+#Q Il ___ quand je suis sorti. (pleuvoir)|pleuvrait|a plu|pleuvait|pleut|C|Fon hadisəsi: imparfait.
+#Q être → imparfait (je)|j'étais|j'êtais|je suisais|j'étai|A|İstisna kök ét-.
+#Q Ils ___ (finir) leur travail à 6 h.|finissaient|finisaient|finaient|finissient|A|nous finissons → finiss-aient.
+#Q lent → zərf|lentemment|lentment|lentamment|lentement|D|Qadın cinsi lente + -ment.
+#Q Le couteau ___ brille est à moi.|qui|dont|que|où|A|Mübtəda funksiyası: qui.
+#Q Le livre ___ je prends est à toi.|que|dont|où|qui|A|Tamamlıq funksiyası: que.
+#Q Voici mon ami ___ le père est journaliste.|dont|où|qui|que|A|le père de mon ami → dont.
+#Q La maison ___ j'habite est grande.|qui|que|où|dont|C|Yer bildirir: où.
+#Q Quelle robe préfères-tu ? ___-ci.|Celui|Ceux|Celle|Cette|C|robe qadın cinsi tək: celle-ci.
+#Q Ces livres-là ou ___-ci ?|celui|ces|ceux|celles|C|livres kişi cinsi cəm: ceux-ci.
+
+@U 12|Sual sözləri, participe uzlaşması, qrammatik təhlil|Dərs 50–55 · orijinal səh. 140–155|"Hansı, kim, nə" sual sözlərini, participe passé-nin uzlaşma qaydalarını və cümlənin qrammatik təhlilini öyrənəcəksiniz.
+#R Sual sifəti|quel · quelle · quels · quelles
+T "Hansı, nə" mənasını verir və aid olduğu ismin cinsi ilə uzlaşır. Dörd forma eyni oxunur [kel].
+E Quelle heure est-il ?=Saat neçədir?
+E Quels livres avez-vous ?=Hansı kitablarınız var?
+E Quel temps fait-il ?=Hava necədir?
+#R Sual əvəzlikləri|şəxs: qui ? · əşya (mübtəda): qu'est-ce qui ? · əşya (tamamlıq): que / qu'est-ce que ?
+T Şəxs haqqında soruşanda qui. Əşya mübtədadırsa qu'est-ce qui, tamamlıqdırsa que (inversiya ilə) və ya qu'est-ce que.
+E Qui a sonné ? Mon ami.=Zəngi kim çaldı? Dostum.
+E Qu'est-ce qui tombe ? Le livre.=Nə düşür? Kitab.
+E Que fais-tu ? Je lis.=Nə edirsən? Oxuyuram.
+E Qu'est-ce que tu manges ?=Nə yeyirsən?
+#R lequel|lequel · laquelle · lesquels · lesquelles
+T Bir neçə şeydən seçim edərkən "hansı(sı)?" mənasında. Seçilən ismin cinsi və sayı ilə uzlaşır.
+E Voici deux livres : lequel veux-tu ?=Budur iki kitab: hansını istəyirsən?
+E Voici deux robes : laquelle préfères-tu ?=Budur iki don: hansını üstün tutursan?
+#R Participe passé-nin uzlaşması|être ilə: mübtəda ilə · avoir ilə: yalnız vasitəsiz tamamlıq feldən əvvəl olduqda
+T être ilə işlənən participe həmişə mübtədaya uyğunlaşır. avoir ilə işlənən participe adətən dəyişmir. Yalnız vasitəsiz tamamlıq feldən əvvəl gələndə (que, la, les əvəzliyi kimi) onun cinsini və sayını götürür.
+E Elles sont sorties.=Onlar (qadınlar) çıxdılar.
+E J'ai écrit une lettre.=Məktub yazdım.
+E La lettre que j'ai écrite.=Yazdığım məktub.
+E Je l'ai écrite.=Onu (məktubu) yazdım.
+#R Qrammatik təhlil|söz nədir (nature) · nə vəzifə daşıyır (fonction)
+T Hər söz üçün iki sual verilir: hansı nitq hissəsidir (isim, fel, sifət) və cümlədə hansı vəzifəni daşıyır (mübtəda, tamamlıq). Məsələn, Pierre lit un livre cümləsində livre: isim, vasitəsiz tamamlıq.
+E Pierre lit un livre.=Pyer kitab oxuyur.
+E livre : nom, complément d'objet direct=livre: isim, vasitəsiz tamamlıq
+#P Mon cher petit-fils, j'ai reçu ta lettre.=Əziz nəvəm, məktubunu aldım.
+#P Les photos que tu as envoyées sont belles.=Göndərdiyin şəkillər gözəldir.
+#P Quand viendras-tu nous voir ?=Bizi görməyə nə vaxt gələcəksən?
+#P N'oublie pas de mettre un timbre sur l'enveloppe. Je t'embrasse.=Zərfə marka yapışdırmağı unutma. Səni öpürəm.
+#W la lettre;məktub;la letr
+#W l'enveloppe (f);zərf;laⁿvlop
+#W le timbre;marka;lö teⁿbr
+#W envoyer;göndərmək;aⁿvuaye
+#W recevoir;almaq (qəbul);rösövuar
+#W vivre;yaşamaq;vivr
+#W mourir;ölmək;murir
+#W le petit-fils;nəvə (oğlan);lö pöti fis
+#W embrasser;öpmək;aⁿbrase
+#W oublier;unutmaq;ubliye
+#Q ___ heure est-il ?|Quelle|Quel|Qu'est-ce|Quels|A|heure qadın cinsi: quelle.
+#Q ___ livres avez-vous lus ?|Quelles|Lequel|Quels|Quel|C|Kişi cinsi cəm: quels.
+#Q ___ tombe ? — Le livre tombe.|Qu'est-ce qui|Que|Qui|Qu'est-ce que|A|Əşya, mübtəda: qu'est-ce qui.
+#Q ___ fais-tu ? — Je lis.|Quel|Que|Qu'est-ce qui|Qui|B|Əşya, tamamlıq (inversiya ilə): que.
+#Q ___ a sonné ? — Mon ami.|Qui|Que|Quoi|Quel|A|Şəxs, mübtəda: qui.
+#Q Voici deux robes : ___ préfères-tu ?|laquelle|lequel|quelle|lesquelles|A|robe qadın cinsi tək: laquelle.
+#Q Elles sont ___. (sortir)|sorties|sortie|sorti|sortis|A|être ilə mübtəda (q.c. cəm) ilə uzlaşır.
+#Q La lettre que j'ai ___. (écrire)|écrits|écrit|écrites|écrite|D|Vasitəsiz tamamlıq (que = la lettre) feldən əvvəldir.
+#Q J'ai ___ une lettre. (écrire)|écrits|écrite|écrire|écrit|D|Tamamlıq feldən sonradır: uzlaşma yoxdur.
+#Q vivre → passé composé (je)|j'ai vit|j'ai vivu|je suis vécu|j'ai vécu|D|vivre: participe vécu, avoir ilə.
+#Q mourir → passé composé (il)|il a mort|il a mouru|il est mouru|il est mort|D|mourir être ilə; participe mort.
+#Q J'écris une lettre, je ___ mets dans l'enveloppe.|la|lui|les|le|A|la lettre → la.
+
+@U 13|Futur antérieur, plus-que-parfait, inkar sözləri|Dərs 56–60 · orijinal səh. 156–169|Başqa hərəkətdən əvvəl baş verən hərəkəti bildirən iki mürəkkəb zamanı və "heç kim, heç nə" kimi inkar sözlərini öyrənəcəksiniz.
+#R Futur antérieur|avoir / être (futur) + participe
+T Gələcəkdə başqa bir hərəkətdən əvvəl bitəcək hərəkəti bildirir. Adətən quand, dès que ilə başlayan cümlədə gəlir, əsas cümlə isə futur simple-dədir.
+E Quand j'aurai déjeuné, je travaillerai.=Nahar edəndən sonra işləyəcəyəm.
+E Quand il sera arrivé, nous partirons.=O gələndən sonra yola düşəcəyik.
+#R Plus-que-parfait|avoir / être (imparfait) + participe
+T Keçmişdə başqa bir hərəkətdən əvvəl artıq bitmiş hərəkəti bildirir (Az: "etmişdi"). Çox vaxt déjà (artıq) ilə işlənir.
+E J'avais déjà fini quand tu as téléphoné.=Sən zəng edəndə mən artıq bitirmişdim.
+E Elle était sortie avant midi.=O, günortadan əvvəl çıxmışdı.
+#R Qayıdış felləri mürəkkəb zamanlarda|hər iki zamanda être ilə
+T Qayıdış felləri bütün mürəkkəb zamanlarda être ilə düzəlir və participe uzlaşır.
+E Quand je me serai promené, je rentrerai.=Gəzəndən sonra evə qayıdacağam.
+E Il s'était levé tôt.=O, tez qalxmışdı.
+#R İnkar sözləri|ne … rien · ne … personne · ne … jamais · ne … plus
+T pas yerinə başqa sözlər qoyaraq inkarın mənasını dəqiqləşdiririk: rien (heç nə), personne (heç kim), jamais (heç vaxt), plus (artıq … yox). Ziddi: tout (hər şey), tout le monde (hamı), beaucoup de (çoxlu). tout le monde tək hesab olunur.
+E Je ne vois personne.=Heç kimi görmürəm.
+E Il ne dit rien.=O, heç nə demir.
+E Je ne fume jamais.=Heç vaxt siqaret çəkmirəm.
+E Il n'habite plus ici.=O, artıq burada yaşamır.
+E Tout le monde est venu.=Hamı gəldi.
+#R Xüsusi fellər|cueillir: je cueille, je cueillerai · aboyer: il aboie
+T cueillir -ir ilə bitsə də, indiki zamanda I qrup kimi təsriflənir: je cueille, nous cueillons. aboyer -oyer qaydasına tabedir: il aboie.
+E Je cueille des fleurs.=Çiçək dərirəm.
+E Le chien aboie.=İt hürür.
+#P À la ferme, il y a des vaches, des moutons et des chevaux.=Fermada inəklər, qoyunlar və atlar var.
+#P Quand les paysans auront fini la moisson, ils feront les vendanges.=Kəndlilər biçini bitirəndən sonra üzüm yığımına başlayacaqlar.
+#P Hier soir, quand je suis rentré, tout le monde était déjà parti.=Dünən axşam qayıdanda hamı artıq getmişdi.
+#P Il n'y avait personne dans la maison.=Evdə heç kim yox idi.
+#W la ferme;ferma;la ferm
+#W le champ;tarla;lö şaⁿ
+#W la vigne;üzüm bağı;la viny
+#W la moisson;biçin;la muasoⁿ
+#W les vendanges;üzüm yığımı;le vaⁿdaⁿj
+#W le raisin;üzüm;lö rezeⁿ
+#W le mouton;qoyun;lö mutoⁿ
+#W la vache;inək;la vaş
+#W le cheval;at;lö şöval
+#W la poule;toyuq;la pul
+#Q Quand j'___ déjeuné, je travaillerai.|aurai|aurais|avais|ai|A|Gələcəkdə əvvəlki hərəkət: futur antérieur.
+#Q Quand il ___ arrivé, nous partirons.|sera|est|était|serait|A|arriver être ilə; futur: sera.
+#Q Hier, j'___ déjà fini quand tu as téléphoné.|ai|aurai|avais|aurais|C|Keçmişdən əvvəl: plus-que-parfait.
+#Q Elle ___ sortie avant midi.|était|est été|avait|sera|A|sortir être ilə; imparfait: était.
+#Q Quand nous nous ___ promenés, nous rentrerons.|sommes|serons|aurons|étions|B|Qayıdış feli, futur antérieur: serons.
+#Q Je ne vois ___. (heç kəsi)|personne|tout|aucun|rien|A|Şəxs üçün inkar: ne … personne.
+#Q Il ne dit ___. (heç nə)|personne|rien|aucun|tout|B|Əşya üçün inkar: ne … rien.
+#Q ___ est venu à la fête. (hamı)|Tout le monde|Toute le monde|Personne|Tous le monde|A|tout le monde tək hesab olunur.
+#Q Il a beaucoup ___ vignes.|des|de|du|les|B|beaucoup de + isim.
+#Q Le chien ___.|aboie|aboit|aboye|aboyent|A|aboyer: y → i.
+#Q Nous ___ le raisin. (cueillir, indiki)|cueillons|cueillirons|cueilons|cueillissons|A|cueillir I qrup kimi təsriflənir.
+#Q un cheval → des ___|chevaux|cheveux|chevales|chevals|A|-al → -aux.
+
+@U 14|Feli sifət, gérondif, şərt forması, vurğulama|Dərs 61–65 · orijinal səh. 170–189|-ant formalarını, "edərək" mənalı gérondif-i, şərt formasını (conditionnel) və cümlədə sözü vurğulamağı öyrənəcəksiniz.
+#R Participe présent|nous kökü + -ant · dəyişmir
+T İndiki zamanın nous formasından -ons atılır, -ant artırılır: nous courons → courant. Feli sifət kimi qui + fel mənasını verir və dəyişmir. İstisnalar: ayant (avoir), étant (être), sachant (savoir).
+E nous courons → courant=qaçan
+E nous finissons → finissant=bitirən
+E un chien courant=qaçan it
+E avoir → ayant, être → étant=malik olan, olan
+#R Gérondif|en + participe présent · eyni vaxtda / üsul
+T Bir hərəkətin başqa hərəkətlə eyni vaxtda baş verdiyini və ya üsulunu bildirir (Az: "edərək, edə-edə"). Mübtəda hər iki hərəkət üçün eyni olmalıdır.
+E Je suis tombé en courant.=Qaçarkən yıxıldım.
+E Il lit en mangeant.=O, yemək yeyə-yeyə oxuyur.
+E C'est en travaillant qu'on réussit.=Uğura işləyərək çatılır.
+#R Conditionnel présent|futur kökü + imparfait sonluqları (-ais, -ait, -ions…)
+T Şərt forması futur kökünü (parler-, ser-, aur-, ir-) imparfait sonluqları ilə birləşdirir. Arzu, nəzakətli xahiş və şərtin nəticəsi üçün işlənir (Az: "edərdim").
+E je serais, j'aurais=olardım, malik olardım
+E nous irions=gedərdik
+E Je voudrais un café.=Bir qəhvə istərdim.
+E Vous pourriez m'aider ?=Mənə kömək edə bilərdinizmi?
+#R Şərt cümləsi|si + imparfait → conditionnel
+T Real olmayan şərt üçün si hissəsində imparfait, nəticə hissəsində conditionnel işlənir. si hissəsində heç vaxt conditionnel qoyulmur. si il → s'il.
+E Si j'avais de l'argent, j'achèterais une voiture.=Pulum olsaydı, maşın alardım.
+E S'il faisait beau, nous irions au parc.=Hava gözəl olsaydı, parka gedərdik.
+E Si tu venais, nous serions contents.=Gəlsəydin, sevinərdik.
+#R Vurğulama|C'est … qui (mübtəda) · C'est … que (digər hissələr)
+T Cümlənin bir hissəsini önə çəkmək üçün onu c'est … qui / que arasına alırıq. Mübtəda vurğulananda qui, qalan hallarda que. Sözönü saxlanılır: C'est à Paris que j'habite.
+E C'est mon ami qui a sonné.=Zəngi çalan dostum idi.
+E C'est à Paris que j'habite.=Mən məhz Parisdə yaşayıram.
+E C'est du Canada que je viens.=Mən məhz Kanadadan gəlirəm.
+#P C'est la fête du village. Les enfants courent en criant.=Kəndin bayramıdır. Uşaqlar qışqıra-qışqıra qaçırlar.
+#P Le soir, il y aura un feu d'artifice.=Axşam fişəngatma olacaq.
+#P Si j'étais riche, je voyagerais en France.=Varlı olsaydım, Fransaya səyahət edərdim.
+#P C'est au lycée que j'ai appris le français.=Fransız dilini məhz liseydə öyrəndim.
+#W la fête;bayram;la fet
+#W le village;kənd;lö vilaj
+#W le feu d'artifice;fişəng;lö fö dartifis
+#W la balançoire;yelləncək;la balaⁿsuar
+#W le lycée;lisey;lö lise
+#W l'histoire (f);tarix, hekayə;listuar
+#W les mathématiques;riyaziyyat;le matematik
+#W pauvre ≠ riche;kasıb ≠ varlı;povr ≠ riş
+#W l'argent (m);pul;larjaⁿ
+#W courir;qaçmaq;kurir
+#Q finir → participe présent|finissant|finiant|finisant|finant|A|nous finissons → finiss-ant.
+#Q Je suis tombé ___. (courir)|courant en|en courir|en courant|à courant|C|Gérondif: en + -ant.
+#Q avoir → participe présent|avant|avoyant|aiant|ayant|D|İstisna: ayant.
+#Q Si j'avais de l'argent, j'___ une maison.|achète|achèterais|achèterai|achetais|B|si + imparfait → conditionnel.
+#Q Si tu venais, nous ___ contents.|serons|étions|sommes|serions|D|être → ser- + -ions.
+#Q S'il faisait beau, ils ___ au parc.|iront|allaient|iraient|iraient-ils|C|aller → ir- + -aient.
+#Q Je ___ voir ce film. (vouloir, nəzakət)|voudrais|veux-rais|voulais|voudrai|A|Nəzakətli istək: conditionnel.
+#Q Mon ami a sonné → C'est mon ami ___ a sonné.|où|que|dont|qui|D|Mübtəda vurğulanır: c'est … qui.
+#Q J'habite à Paris → C'est à Paris ___ j'habite.|où|que|qui|dont|B|Zərflik vurğulanır: c'est … que.
+#Q Je viens du Canada → C'est ___ que je viens.|le Canada|au Canada|Canada|du Canada|D|Sözönü saxlanılır.
+#Q Un chien ___ dans le jardin. (= qui court)|courant|courrant|courir|couru|A|Participe présent: courant.
+#Q pouvoir → conditionnel (vous)|vous pouviez|vous pouvriez|vous pourrez|vous pourriez|D|Kök pourr- + -iez.
+
+@F
+#Q Ce sont ___ chaises.|une|des|les une|un|B|Qeyri-müəyyən cəm: des.
+#Q Vous ___ professeur ?|sont|es|est|êtes|D|vous → êtes.
+#Q ___ sœur est grande. (mənim)|Ma|Mon|Me|Mes|A|sœur qadın cinsidir, samitlə başlayır.
+#Q Il parle ___ enfants.|des|à les|au|aux|D|à + les = aux.
+#Q Nous ___ notre travail. (finir)|finissons|finissez|finons|finissent|A|II qrup: -issons.
+#Q Elle ___ venue hier.|avait|est|a|était été|B|venir être ilə.
+#Q Je ne bois pas ___ café.|des|le|du|de|D|İnkarda partitiv → de.
+#Q Demain, nous ___ au cinéma.|allons-rons|irions|irons|allerons|C|aller → ir-.
+#Q Je viens ___ arriver.|d'|pour|à|en|A|venir de + məsdər.
+#Q Ils se ___ levés tôt.|sommes|ont|sont|est|C|Qayıdış feli keçmişdə être.
+#Q un journal → des ___|journals|journeaux|journales|journaux|D|-al → -aux.
+#Q Paul est ___ grand que Marc. (>)|plus|le plus|aussi|moins|A|Üstünlük müqayisəsi: plus.
+#Q Une ___ voiture. (nouveau)|nouvelle|nouveau|nouvele|nouvel|A|Qadın cinsi: nouvelle.
+#Q Un ___ arbre. (beau)|bel|beau|beaux|belle|A|Sait qarşısında bel.
+#Q Je parle à Marie → Je ___ parle.|lui|la|leur|le|A|à + şəxs (tək): lui.
+#Q C'est ta clé ? Oui, c'est ___.|ma|la mien|le mien|la mienne|D|clé qadın cinsidir.
+#Q Il ___ un journal. (acheter)|achette|achete|achète|achèt|C|e → è.
+#Q Nous ___ à huit heures. (commencer)|commenceons|commençons|commençions|commencons|B|o qarşısında ç.
+#Q Autrefois, il ___ à la campagne. (vivre)|vivait|vivrait|a vécu|vivra|A|Keçmişdə davamlı hal: imparfait.
+#Q L'homme ___ tu regardes est mon oncle.|qui|dont|que|où|C|Tamamlıq: que.
+#Q ___ voiture préférez-vous ?|Qu'est-ce que|Quel|Quelle|Laquelle|C|Sual sifəti, qadın cinsi.
+#Q Les fleurs que j'ai ___. (cueillir)|cueillis|cueilli|cueillie|cueillies|D|COD (fleurs, q.c. cəm) feldən əvvəldir.
+#Q Quand tu ___ fini, tu sortiras.|auras|as|aurais|avais|A|Futur antérieur.
+#Q Il ___ déjà parti quand je suis arrivé.|est|avait|sera|était|D|Plus-que-parfait, être ilə.
+#Q Je n'ai vu ___. (heç kəsi)|rien|nul|tout|personne|D|ne … personne.
+#Q Il lit ___ mangeant.|pour|par|en|à|C|Gérondif: en + -ant.
+#Q Si j'étais riche, je ___ en France.|voyagerais|voyage|voyagerai|voyageais|A|si + imparfait → conditionnel.
+#Q C'est Pierre ___ a gagné.|qui|que|lequel|dont|A|Mübtəda vurğulanır: qui.
+`;
+const DICT_TXT=`@C Sinif və məktəb
+le livre;kitab;lö livr
+le cahier;dəftər;lö kaye
+le stylo;qələm;lö stilo
+le crayon;karandaş;lö kreyoⁿ
+la gomme;pozan;la qom
+la règle;xətkeş;la reql
+la clé;açar;la kle
+la table;masa;la tabl
+la chaise;stul;la şez
+le banc;skamya;lö baⁿ
+la porte;qapı;la port
+la fenêtre;pəncərə;la fönetr
+le mur;divar;lö mür
+le tableau;lövhə, şəkil;lö tablo
+la craie;təbaşir;la kre
+le plafond;tavan;lö plafoⁿ
+le plancher;döşəmə;lö plaⁿşe
+la montre;qol saatı;la moⁿtr
+l'horloge (f);divar saatı;lorloj
+le professeur;müəllim;lö profesör
+l'étudiant (m);tələbə;letüdyaⁿ
+l'élève;şagird;lelev
+la classe;sinif;la klas
+la leçon;dərs;la lösoⁿ
+l'exercice (m);tapşırıq;leqzersis
+le sac;çanta;lö sak
+le dictionnaire;lüğət;lö diksyoner
+l'école (f);məktəb;lekol
+@C Rənglər
+rouge;qırmızı;ruj
+bleu / bleue;göy, mavi;blö
+vert / verte;yaşıl;ver / vert
+jaune;sarı;jon
+noir / noire;qara;nuar
+blanc / blanche;ağ;blaⁿ / blaⁿş
+gris / grise;boz;qri / qriz
+brun / brune;qəhvəyi;bröⁿ / brün
+rose;çəhrayı;roz
+orange;narıncı;oraⁿj
+violet / violette;bənövşəyi;vyole / vyolet
+marron;şabalıdı;maroⁿ
+la couleur;rəng;la kulör
+@C Ailə və insanlar
+le père;ata;lö per
+la mère;ana;la mer
+les parents;valideynlər;le paraⁿ
+le frère;qardaş;lö frer
+la sœur;bacı;la sör
+le fils;oğul;lö fis
+la fille;qız;la fiy
+l'enfant;uşaq;laⁿfaⁿ
+le grand-père;baba;lö qraⁿ per
+la grand-mère;nənə;la qraⁿ mer
+le petit-fils;nəvə (oğlan);lö pöti fis
+la petite-fille;nəvə (qız);la pötit fiy
+l'oncle (m);əmi, dayı;loⁿkl
+la tante;bibi, xala;la taⁿt
+le cousin / la cousine;əmi (dayı) uşağı;lö kuzeⁿ / la kuzin
+le mari;ər;lö mari
+la femme;qadın, arvad;la fam
+l'homme (m);kişi, insan;lom
+le garçon;oğlan;lö qarsoⁿ
+l'ami / l'amie;dost / rəfiqə;lami
+la famille;ailə;la famiy
+monsieur;cənab;mösyö
+madame;xanım;madam
+mademoiselle;xanım (subay);madmuazel
+@C Bədən
+le corps;bədən;lö kor
+la tête;baş;la tet
+les cheveux;saçlar;le şövö
+le visage;üz;lö vizaj
+l'œil / les yeux;göz / gözlər;löy / le zyö
+le nez;burun;lö ne
+la bouche;ağız;la buş
+l'oreille (f);qulaq;lorey
+la dent;diş;la daⁿ
+le cou;boyun;lö ku
+l'épaule (f);çiyin;lepol
+le bras;qol;lö bra
+la main;əl;la meⁿ
+le doigt;barmaq;lö dua
+le dos;kürək, arxa;lö do
+la jambe;ayaq;la jaⁿb
+le genou;diz;lö jönu
+le pied;ayaq (pəncə);lö pye
+@C Ev və əşyalar
+la maison;ev;la mezoⁿ
+l'appartement (m);mənzil;lapartömaⁿ
+la chambre;yataq otağı;la şaⁿbr
+la cuisine;mətbəx;la küizin
+la salle à manger;yemək otağı;la sal a maⁿje
+le salon;qonaq otağı;lö saloⁿ
+la salle de bains;vanna otağı;la sal dö beⁿ
+le lit;çarpayı;lö li
+l'armoire (f);paltar şkafı;larmuar
+le bureau;yazı masası, ofis;lö büro
+le tiroir;siyirmə;lö tiruar
+la bibliothèque;kitab şkafı, kitabxana;la bibliotek
+le fauteuil;kreslo;lö fotöy
+la lampe;lampa;la laⁿp
+l'escalier (m);pilləkən;leskalye
+le jardin;bağ;lö jardeⁿ
+la télévision;televizor;la televizyoⁿ
+le téléphone;telefon;lö telefon
+la boîte;qutu;la buat
+la robe;don;la rob
+le chapeau;şlyapa;lö şapo
+@C Yemək və içmək
+le pain;çörək;lö peⁿ
+la viande;ət;la vyaⁿd
+le poisson;balıq;lö puasoⁿ
+le beurre;kərə yağı;lö bör
+le lait;süd;lö le
+l'eau (f);su;lo
+le sel;duz;lö sel
+le sucre;şəkər;lö sükr
+le fromage;pendir;lö fromaj
+l'œuf (m);yumurta;löf
+le café;qəhvə;lö kafe
+le thé;çay;lö te
+le vin;şərab;lö veⁿ
+la soupe;şorba;la sup
+le fruit;meyvə;lö früi
+la pomme;alma;la pom
+la poire;armud;la puar
+le raisin;üzüm;lö rezeⁿ
+la pomme de terre;kartof;la pom dö ter
+la salade;salat;la salad
+le gâteau;tort, şirniyyat;lö qato
+le petit déjeuner;səhər yeməyi;lö pöti dejöne
+le déjeuner;nahar;lö dejöne
+le dîner;şam yeməyi;lö dine
+le verre;stəkan;lö ver
+l'assiette (f);boşqab;lasyet
+la fourchette;çəngəl;la furşet
+le couteau;bıçaq;lö kuto
+la cuillère;qaşıq;la küiyer
+@C Hava və fəsillər
+le printemps;yaz;lö preⁿtaⁿ
+l'été (m);yay;lete
+l'automne (m);payız;loton
+l'hiver (m);qış;liver
+il fait beau;hava gözəldir;il fe bo
+il fait froid;hava soyuqdur;il fe frua
+il fait chaud;hava istidir;il fe şo
+il pleut;yağış yağır;il plö
+il neige;qar yağır;il nej
+le soleil;günəş;lö soley
+la pluie;yağış;la plüi
+la neige;qar;la nej
+le vent;külək;lö vaⁿ
+le ciel;səma;lö syel
+le nuage;bulud;lö nüaj
+la mer;dəniz;la mer
+l'arbre (m);ağac;larbr
+la fleur;çiçək;la flör
+@C Zaman, günlər, aylar
+lundi;bazar ertəsi;löⁿdi
+mardi;çərşənbə axşamı;mardi
+mercredi;çərşənbə;merkrödi
+jeudi;cümə axşamı;jödi
+vendredi;cümə;vaⁿdrödi
+samedi;şənbə;samdi
+dimanche;bazar;dimaⁿş
+janvier;yanvar;jaⁿvye
+février;fevral;fevriye
+mars;mart;mars
+avril;aprel;avril
+mai;may;me
+juin;iyun;jüeⁿ
+juillet;iyul;jüiye
+août;avqust;ut
+septembre;sentyabr;septaⁿbr
+octobre;oktyabr;oktobr
+novembre;noyabr;novaⁿbr
+décembre;dekabr;desaⁿbr
+aujourd'hui;bu gün;ojurdüi
+hier;dünən;yer
+demain;sabah;dömeⁿ
+le matin;səhər;lö mateⁿ
+l'après-midi;günortadan sonra;lapremidi
+le soir;axşam;lö suar
+la nuit;gecə;la nüi
+le jour;gün;lö jur
+la semaine;həftə;la sömen
+le mois;ay;lö mua
+l'année (f);il;lane
+l'heure (f);saat;lör
+la minute;dəqiqə;la minüt
+maintenant;indi;meⁿtnaⁿ
+toujours;həmişə;tujur
+souvent;tez-tez;suvaⁿ
+jamais;heç vaxt;jame
+déjà;artıq;deja
+tôt ≠ tard;tez ≠ gec;to ≠ tar
+@C Şəhər və nəqliyyat
+la ville;şəhər;la vil
+la rue;küçə;la rü
+la gare;vağzal;la qar
+le train;qatar;lö treⁿ
+le wagon;vaqon;lö vaqoⁿ
+la voiture;maşın;la vuatür
+l'autobus (m);avtobus;lotobüs
+le métro;metro;lö metro
+l'avion (m);təyyarə;lavyoⁿ
+le magasin;mağaza;lö maqazeⁿ
+le marché;bazar;lö marşe
+la poste;poçt;la post
+le cinéma;kinoteatr;lö sinema
+le parc;park;lö park
+le village;kənd;lö vilaj
+la campagne;kənd yeri;la kaⁿpany
+le lycée;lisey;lö lise
+la lettre;məktub;la letr
+le timbre;marka;lö teⁿbr
+l'enveloppe (f);zərf;laⁿvlop
+le journal;qəzet;lö jurnal
+@C Peşələr
+le médecin;həkim;lö medseⁿ
+l'ingénieur (m);mühəndis;leⁿjenyör
+le journaliste;jurnalist;lö jurnalist
+le vendeur / la vendeuse;satıcı;lö vaⁿdör / la vaⁿdöz
+le boulanger / la boulangère;çörəkçi;lö bulaⁿje / la bulaⁿjer
+l'acteur / l'actrice;aktyor / aktrisa;laktör / laktris
+le musicien / la musicienne;musiqiçi;lö müzisyeⁿ / la müzisyen
+l'ouvrier (m);fəhlə;luvriye
+le paysan;kəndli;lö peizaⁿ
+l'avocat (m);vəkil;lavoka
+le facteur;poçtalyon;lö faktör
+le chauffeur;sürücü;lö şoför
+le client / la cliente;müştəri;lö kliyaⁿ / la kliyaⁿt
+la bonne;qulluqçu;la bon
+@C Ferma və heyvanlar
+la ferme;ferma;la ferm
+le champ;tarla;lö şaⁿ
+la vigne;üzüm bağı;la viny
+la moisson;biçin;la muasoⁿ
+les vendanges;üzüm yığımı;le vaⁿdaⁿj
+le mouton;qoyun;lö mutoⁿ
+la vache;inək;la vaş
+le cheval / les chevaux;at / atlar;lö şöval / le şövo
+la poule;toyuq;la pul
+le chien;it;lö şyeⁿ
+le chat;pişik;lö şa
+la souris;siçan;la suri
+l'oiseau / les oiseaux;quş / quşlar;luazo / le zuazo
+@C Sifətlər
+grand ≠ petit;böyük, hündür ≠ kiçik;qraⁿ ≠ pöti
+haut ≠ bas;hündür ≠ alçaq;o ≠ ba
+long ≠ court;uzun ≠ qısa;loⁿ ≠ kur
+large ≠ étroit;enli ≠ dar;larj ≠ etrua
+épais ≠ mince;qalın ≠ nazik;epe ≠ meⁿs
+gros ≠ maigre;kök ≠ arıq;qro ≠ meqr
+rond;dəyirmi;roⁿ
+carré;kvadrat;kare
+pointu;iti uclu;pueⁿtü
+beau / belle;gözəl;bo / bel
+vieux / vieille;qoca, köhnə;vyö / vyey
+jeune;cavan;jön
+neuf / neuve;təzə;nöf / növ
+nouveau / nouvelle;yeni;nuvo / nuvel
+bon / bonne;yaxşı;boⁿ / bon
+mauvais;pis;move
+heureux / heureuse;xoşbəxt;örö / öröz
+cher / chère;əziz, baha;şer
+doux / douce;yumşaq, şirin;du / dus
+riche ≠ pauvre;varlı ≠ kasıb;riş ≠ povr
+content;razı, şad;koⁿtaⁿ
+facile ≠ difficile;asan ≠ çətin;fasil ≠ difisil
+chaud ≠ froid;isti ≠ soyuq;şo ≠ frua
+ouvert ≠ fermé;açıq ≠ bağlı;uver ≠ ferme
+blond;sarışın;bloⁿ
+roux;kürən;ru
+rapide ≠ lent;sürətli ≠ yavaş;rapid ≠ laⁿ
+@C Fellər
+être;olmaq;etr
+avoir;malik olmaq;avuar
+parler;danışmaq;parle
+regarder;baxmaq;röqarde
+écouter;qulaq asmaq;ekute
+donner;vermək;done
+aimer;sevmək;eme
+habiter;yaşamaq (məskən);abite
+travailler;işləmək;travaye
+finir;bitirmək;finir
+choisir;seçmək;şuazir
+obéir;itaət etmək;obeir
+aller;getmək;ale
+venir;gəlmək;vönir
+faire;etmək;fer
+prendre;götürmək;praⁿdr
+voir;görmək;vuar
+dire;demək;dir
+lire;oxumaq;lir
+écrire;yazmaq;ekrir
+manger;yemək;maⁿje
+boire;içmək;buar
+arriver;gəlib çatmaq;arive
+partir;yola düşmək;partir
+entrer;daxil olmaq;aⁿtre
+sortir;çıxmaq;sortir
+acheter;almaq;aşte
+appeler;çağırmaq;aple
+commencer;başlamaq;komaⁿse
+pouvoir;bacarmaq;puvuar
+vouloir;istəmək;vuluar
+savoir;bilmək;savuar
+mettre;qoymaq;metr
+se lever;qalxmaq;sö löve
+se laver;yuyunmaq;sö lave
+se coucher;yatmaq;sö kuşe
+s'habiller;geyinmək;sabiye
+se promener;gəzmək;sö promne
+courir;qaçmaq;kurir
+vivre;yaşamaq;vivr
+mourir;ölmək;murir
+envoyer;göndərmək;aⁿvuaye
+recevoir;almaq (qəbul);rösövuar
+oublier;unutmaq;ubliye
+répondre;cavab vermək;repoⁿdr
+apprendre;öyrənmək;apraⁿdr
+comprendre;başa düşmək;koⁿpraⁿdr
+@C Sual sözləri
+qui ?;kim?;ki
+que ? / quoi ?;nə?;kö / kua
+où ?;harada? hara?;u
+quand ?;nə vaxt?;kaⁿ
+comment ?;necə?;komaⁿ
+pourquoi ?;niyə?;purkua
+combien ?;neçə? nə qədər?;koⁿbyeⁿ
+quel / quelle ?;hansı?;kel
+lequel / laquelle ?;hansı(sı)?;lökel / lakel
+@P Salamlaşma
+Bonjour !;Salam! (gündüz);boⁿjur
+Bonsoir !;Axşamınız xeyir!;boⁿsuar
+Salut !;Salam! (səmimi);salü
+Au revoir !;Sağ olun! (vidalaşanda);o rövuar
+À demain !;Sabaha qədər!;a dömeⁿ
+À bientôt !;Görüşənədək!;a byeⁿto
+Comment allez-vous ?;Necəsiniz?;komaⁿ tale vu
+Ça va ? Ça va bien.;Necəsən? Yaxşıyam.;sa va / sa va byeⁿ
+Enchanté.;Tanış olmağıma şadam.;aⁿşaⁿte
+@P Tanışlıq
+Je m'appelle Salam.;Mənim adım Salamdır.;jö mapel salam
+Comment vous appelez-vous ?;Adınız nədir?;komaⁿ vu zaple vu
+Je suis azerbaïdjanais.;Mən azərbaycanlıyam.;jö süi zazerbaycane
+J'habite à Bakou.;Bakıda yaşayıram.;jabit a baku
+Je suis professeur.;Mən müəlliməm.;jö süi profesör
+J'ai trente ans.;Otuz yaşım var.;je traⁿt aⁿ
+Je parle un peu français.;Bir az fransızca danışıram.;jö parl öⁿ pö fraⁿse
+@P Nəzakət
+Merci beaucoup.;Çox sağ olun.;mersi boku
+De rien.;Dəyməz.;dö ryeⁿ
+S'il vous plaît.;Zəhmət olmasa.;sil vu ple
+Excusez-moi.;Bağışlayın.;eksküze mua
+Pardon.;Bağışlayın.;pardoⁿ
+Oui. / Non.;Bəli. / Xeyr.;ui / noⁿ
+D'accord.;Razıyam. Oldu.;dakor
+Bon appétit !;Nuş olsun!;bo napeti
+@P Sinifdə
+Je ne comprends pas.;Başa düşmürəm.;jö nö koⁿpraⁿ pa
+Répétez, s'il vous plaît.;Təkrar edin, zəhmət olmasa.;repete sil vu ple
+Parlez plus lentement.;Daha yavaş danışın.;parle plü laⁿtmaⁿ
+Comment dit-on « kitab » en français ?;Fransızca "kitab" necədir?;komaⁿ di toⁿ … aⁿ fraⁿse
+Qu'est-ce que c'est ?;Bu nədir?;kes kö se
+Qu'est-ce que ça veut dire ?;Bu nə deməkdir?;kes kö sa vö dir
+Ouvrez vos livres.;Kitablarınızı açın.;uvre vo livr
+Écoutez et répétez.;Qulaq asın və təkrar edin.;ekute e repete
+@P Gündəlik
+Quelle heure est-il ?;Saat neçədir?;kel ör e til
+Il est huit heures.;Saat səkkizdir.;i le üi tör
+Quel temps fait-il ?;Hava necədir?;kel taⁿ fe til
+Où est la gare ?;Vağzal haradadır?;u e la qar
+C'est combien ?;Bu neçəyədir?;se koⁿbyeⁿ
+Je voudrais un café.;Bir qəhvə istərdim.;jö vudre öⁿ kafe
+L'addition, s'il vous plaît.;Hesabı gətirin, zəhmət olmasa.;ladisyoⁿ sil vu ple
+`;
+
+/* ---------- data parsing ---------- */
+const UNITS=[];let FINAL=[];
+(function(){let u=null,r=null,inF=false;
+for(const raw of UNITS_TXT.split('\n')){const l=raw.trim();if(!l)continue;
+if(l.startsWith('@U ')){const p=l.slice(3).split('|');u={n:+p[0],title:p[1],src:p[2],intro:p[3],rules:[],words:[],qs:[],text:[]};UNITS.push(u);inF=false;continue}
+if(l==='@F'){inF=true;continue}
+if(l.startsWith('#R ')){const p=l.slice(3).split('|');r={h:p[0],f:p[1],t:'',ex:[]};u.rules.push(r);continue}
+if(l.startsWith('T ')){r.t=l.slice(2);continue}
+if(l.startsWith('E ')){const i=l.indexOf('=');r.ex.push([l.slice(2,i).trim(),l.slice(i+1).trim()]);continue}
+if(l.startsWith('#P ')){const i=l.indexOf('=');u.text.push([l.slice(3,i).trim(),l.slice(i+1).trim()]);continue}
+if(l.startsWith('#W ')){const p=l.slice(3).split(';');u.words.push({fr:p[0],az:p[1],tr:p[2],cat:'Bölmə '+u.n});continue}
+if(l.startsWith('#Q ')){const p=l.slice(3).split('|');const q={q:p[0],o:p.slice(1,5),a:'ABCD'.indexOf(p[5]),e:p[6]};(inF?FINAL:u.qs).push(q)}}})();
+const DICT=[],CATS=[],PHR=[],PCATS=[];
+(function(){let c=null,ph=false;for(const raw of DICT_TXT.split('\n')){const l=raw.trim();if(!l)continue;
+if(l.startsWith('@C ')){c=l.slice(3);ph=false;CATS.push(c);continue}
+if(l.startsWith('@P ')){c=l.slice(3);ph=true;PCATS.push(c);continue}
+const p=l.split(';');const o={fr:p[0],az:p[1],tr:p[2],cat:c};(ph?PHR:DICT).push(o)}})();
+
+const ALPHA=[['A','a','ami','dost'],['B','be','bonjour','salam'],['C','se','café','qəhvə'],['D','de','dame','xanım'],['E','ö','le','artikl (k.c.)'],['F','ef','femme','qadın'],['G','je','gare','vağzal'],['H','aş','homme','kişi (h oxunmur)'],['I','i','île','ada'],['J','ji','jardin','bağ'],['K','ka','kilo','kiloqram'],['L','el','livre','kitab'],['M','em','mère','ana'],['N','en','nez','burun'],['O','o','orange','narıncı'],['P','pe','père','ata'],['Q','kü','quatre','dörd'],['R','er','rouge','qırmızı'],['S','es','sel','duz'],['T','te','table','masa'],['U','ü','rue','küçə'],['V','ve','vache','inək'],['W','dubl ve','wagon','vaqon'],['X','iks','taxi','taksi'],['Y','i qrek','stylo','qələm'],['Z','zed','zéro','sıfır']];
+const ACC=[['é','accent aigu','qapalı [e]','été','yay'],['è','accent grave','açıq [e]','mère','ana'],['ê','accent circonflexe','açıq [e]','tête','baş'],['à','accent grave','tələffüz dəyişmir','à Paris','Parisdə'],['ù','accent grave','yalnız où sözündə','où','harada'],['â î ô û','circonflexe','tələffüz demək olar dəyişmir','château, île','qəsr, ada'],['ë ï','tréma','sait ayrıca oxunur','Noël, naïf','Milad, sadəlövh'],['ç','cédille','a, o, u qarşısında [s]','garçon','oğlan'],['œ','ligature','[ö]','sœur','bacı']];
+const SOUNDS=[
+['Saitlər',[['ou','u','vous, rouge, nous','siz, qırmızı, biz'],['u','ü','rue, mur, tu','küçə, divar, sən'],['eu, œu','ö','bleu, sœur, deux','göy, bacı, iki'],['oi','ua','moi, trois, noir','mən, üç, qara'],['au, eau','o','jaune, beau, eau','sarı, gözəl, su'],['ai, ei','e','lait, neige, mai','süd, qar, may'],['é, -er, -ez','e (qapalı)','été, parler, nez','yay, danışmaq, burun'],['è, ê','e (açıq)','mère, tête','ana, baş'],['e (hecanın sonunda)','ö (qısa)','le, petit, demain','artikl, kiçik, sabah'],['y','i','stylo, cycle','qələm, dövr']]],
+['Burun saitləri',[['an, am, en, em','aⁿ','enfant, chambre, temps','uşaq, otaq, vaxt'],['in, im, ain, ein','eⁿ','vin, pain, plein','şərab, çörək, dolu'],['on, om','oⁿ','bon, nom, maison','yaxşı, ad, ev'],['un, um','öⁿ','un, brun, lundi','bir, qəhvəyi, bazar ertəsi']]],
+['Samitlər',[['ch','ş','chat, chaise','pişik, stul'],['j, g (e, i önündə)','j','jour, rouge, page','gün, qırmızı, səhifə'],['g (a, o, u önündə)','q','gare, gomme','vağzal, pozan'],['gn','ny','montagne, vigne','dağ, üzüm bağı'],['qu','k','qui, quatre','kim, dörd'],['c (e, i önündə), ç','s','ceci, garçon','bu, oğlan'],['s (iki sait arasında)','z','rose, maison','qızılgül, ev'],['ss','s','poisson','balıq'],['ill','y','fille, famille','qız, ailə'],['h','oxunmur','homme, hôtel','kişi, otel'],['r','boğaz r','rouge, Paris','qırmızı, Paris'],['th / ph','t / f','thé, photo','çay, şəkil']]]];
+const SRULES=[['Son samitlər','Söz sonundakı d, t, s, x, z, p adətən oxunmur: petit [pöti], vous [vu], grand [qraⁿ]. c, r, f, l çox vaxt oxunur: sac, pour, neuf, sel.','petit, vous, grand, sac, neuf'],['Son -e','Sözün sonundakı -e oxunmur, amma əvvəlki samiti səsləndirir: porte [port].','porte, table, livre'],['Vurğu','Fransız dilində vurğu həmişə sözün (və ya ifadənin) son hecasına düşür.','Bakou, professeur, université'],['Liaison (bağlama)','Oxunmayan son samit, ardınca saitlə başlayan söz gələndə növbəti sözə bağlanır: les amis [le zami], vous avez [vu zave].','les amis, vous avez, un enfant'],['Élision (qısalma)','le, la, je, ne, de, que saitdən əvvəl son saitini itirir: l\'homme, j\'ai, c\'est.','l\'homme, j\'ai, c\'est'],['-ent fel sonluğu','ils/elles ilə fel sonluğu -ent oxunmur: ils parlent [il parl].','ils parlent, elles chantent']];
+
+/* verbs */
+const P=['je','tu','il/elle','nous','vous','ils/elles'];
+const VERBS=[
+{v:'être',az:'olmaq',pr:'suis es est sommes êtes sont',pp:'été',im:'ét',fu:'ser',ip:'sois soyons soyez',ppr:'étant'},
+{v:'avoir',az:'malik olmaq',pr:'ai as a avons avez ont',pp:'eu',im:'av',fu:'aur',ip:'aie ayons ayez',ppr:'ayant'},
+{v:'parler',az:'danışmaq (I qrup)',pr:'parle parles parle parlons parlez parlent',pp:'parlé',im:'parl',fu:'parler',ip:'parle parlons parlez'},
+{v:'finir',az:'bitirmək (II qrup)',pr:'finis finis finit finissons finissez finissent',pp:'fini',im:'finiss',fu:'finir',ip:'finis finissons finissez'},
+{v:'aller',az:'getmək',pr:'vais vas va allons allez vont',pp:'allé',ex:1,im:'all',fu:'ir',ip:'va allons allez'},
+{v:'venir',az:'gəlmək',pr:'viens viens vient venons venez viennent',pp:'venu',ex:1,im:'ven',fu:'viendr',ip:'viens venons venez'},
+{v:'faire',az:'etmək',pr:'fais fais fait faisons faites font',pp:'fait',im:'fais',fu:'fer',ip:'fais faisons faites'},
+{v:'prendre',az:'götürmək',pr:'prends prends prend prenons prenez prennent',pp:'pris',im:'pren',fu:'prendr',ip:'prends prenons prenez'},
+{v:'voir',az:'görmək',pr:'vois vois voit voyons voyez voient',pp:'vu',im:'voy',fu:'verr',ip:'vois voyons voyez'},
+{v:'pouvoir',az:'bacarmaq',pr:'peux peux peut pouvons pouvez peuvent',pp:'pu',im:'pouv',fu:'pourr'},
+{v:'vouloir',az:'istəmək',pr:'veux veux veut voulons voulez veulent',pp:'voulu',im:'voul',fu:'voudr',ip:'veuille veuillons veuillez'},
+{v:'savoir',az:'bilmək',pr:'sais sais sait savons savez savent',pp:'su',im:'sav',fu:'saur',ip:'sache sachons sachez',ppr:'sachant'},
+{v:'dire',az:'demək',pr:'dis dis dit disons dites disent',pp:'dit',im:'dis',fu:'dir',ip:'dis disons dites'},
+{v:'lire',az:'oxumaq',pr:'lis lis lit lisons lisez lisent',pp:'lu',im:'lis',fu:'lir',ip:'lis lisons lisez'},
+{v:'écrire',az:'yazmaq',pr:'écris écris écrit écrivons écrivez écrivent',pp:'écrit',im:'écriv',fu:'écrir',ip:'écris écrivons écrivez'},
+{v:'mettre',az:'qoymaq',pr:'mets mets met mettons mettez mettent',pp:'mis',im:'mett',fu:'mettr',ip:'mets mettons mettez'},
+{v:'boire',az:'içmək',pr:'bois bois boit buvons buvez boivent',pp:'bu',im:'buv',fu:'boir',ip:'bois buvons buvez'},
+{v:'partir',az:'yola düşmək',pr:'pars pars part partons partez partent',pp:'parti',ex:1,im:'part',fu:'partir',ip:'pars partons partez'},
+{v:'sortir',az:'çıxmaq',pr:'sors sors sort sortons sortez sortent',pp:'sorti',ex:1,im:'sort',fu:'sortir',ip:'sors sortons sortez'},
+{v:'arriver',az:'gəlib çatmaq',pr:'arrive arrives arrive arrivons arrivez arrivent',pp:'arrivé',ex:1,im:'arriv',fu:'arriver',ip:'arrive arrivons arrivez'},
+{v:'manger',az:'yemək',pr:'mange manges mange mangeons mangez mangent',pp:'mangé',im:'mange',imN:'mang',fu:'manger',ip:'mange mangeons mangez'},
+{v:'commencer',az:'başlamaq',pr:'commence commences commence commençons commencez commencent',pp:'commencé',im:'commenç',imN:'commenc',fu:'commencer',ip:'commence commençons commencez'},
+{v:'acheter',az:'almaq',pr:'achète achètes achète achetons achetez achètent',pp:'acheté',im:'achet',fu:'achèter',ip:'achète achetons achetez'},
+{v:'appeler',az:'çağırmaq',pr:'appelle appelles appelle appelons appelez appellent',pp:'appelé',im:'appel',fu:'appeller',ip:'appelle appelons appelez'},
+{v:'se lever',az:'qalxmaq (qayıdış)',pr:'lève lèves lève levons levez lèvent',pp:'levé',ex:1,refl:1,im:'lev',fu:'lèver',ip:'lève-toi levons-nous levez-vous'},
+{v:'courir',az:'qaçmaq',pr:'cours cours court courons courez courent',pp:'couru',im:'cour',fu:'courr',ip:'cours courons courez'},
+{v:'vivre',az:'yaşamaq',pr:'vis vis vit vivons vivez vivent',pp:'vécu',im:'viv',fu:'vivr',ip:'vis vivons vivez'},
+{v:'mourir',az:'ölmək',pr:'meurs meurs meurt mourons mourez meurent',pp:'mort',ex:1,im:'mour',fu:'mourr'},
+{v:'recevoir',az:'almaq (qəbul)',pr:'reçois reçois reçoit recevons recevez reçoivent',pp:'reçu',im:'recev',fu:'recevr',ip:'reçois recevons recevez'},
+{v:'envoyer',az:'göndərmək',pr:'envoie envoies envoie envoyons envoyez envoient',pp:'envoyé',im:'envoy',fu:'enverr',ip:'envoie envoyons envoyez'}];
+
+/* ---------- storage ---------- */
+let S={done:{},best:{},box:{},fav:{},rate:.85,voice:'',xp:0,day:'',streak:0,my:[],hist:[],mcats:[]};
+try{const s=JSON.parse(localStorage.getItem('fr-mauger-1')||'null');if(s)S=Object.assign(S,s)}catch(e){}
+function save(){try{localStorage.setItem('fr-mauger-1',JSON.stringify(S))}catch(e){}}
+function addXP(n){S.xp+=n;const d=new Date().toISOString().slice(0,10);if(S.day!==d){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.day===y?S.streak+1:1;S.day=d}save()}
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const SLOW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 15c0-4 3-7 8-7s7 3 7 6v1H3z"/><path d="M18 14h2a1 1 0 0 0 1-1v-1M7 18v2M14 18v2"/></svg>';
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+const speakable=s=>String(s).replace(/\((?:f|m|k\.c\.|q\.c\.)\)/g,'').replace(/\([^)]*[əğıöüşç][^)]*\)/gi,'').replace(/≠|→|\//g,', ').replace(/___|…/g,' ').replace(/«|»/g,'').replace(/\s+/g,' ').trim();
+
+/* ---------- speech ---------- */
+const hasTTS='speechSynthesis' in window;let frV=null,frList=[];
+function loadVoices(){if(!hasTTS)return;const all=speechSynthesis.getVoices();frList=all.filter(v=>/^fr/i.test(v.lang));
+const pref=frList.find(v=>v.voiceURI===S.voice)||frList.find(v=>/fr[-_]FR/i.test(v.lang)&&/google|amélie|amelie|thomas|audrey|marie|denise|julie|henri|aurélie/i.test(v.name))||frList.find(v=>/fr[-_]FR/i.test(v.lang))||frList[0]||null;frV=pref}
+if(hasTTS){loadVoices();speechSynthesis.onvoiceschanged=()=>{const had=frList.length;loadVoices();if(location.hash==='#settings'||(!had&&frList.length&&['','#home'].includes(location.hash)))route()}}
+let queue=[],qOn=false;
+function say(text,rate,onend){if(!hasTTS){toast('Bu brauzerdə səs funksiyası yoxdur');return}
+const u=new SpeechSynthesisUtterance(speakable(text));u.lang=frV?frV.lang:'fr-FR';if(frV)u.voice=frV;u.rate=rate||S.rate;u.pitch=1;if(onend){u.onend=onend;u.onerror=onend}speechSynthesis.speak(u)}
+function speak(text,rate){stopAll();say(text,rate)}
+function stopAll(){queue=[];qOn=false;if(hasTTS)speechSynthesis.cancel();document.querySelectorAll('.playing').forEach(e=>e.classList.remove('playing'));$('#stopb').hidden=true}
+function playList(items,once){stopAll();queue=items.slice();qOn=true;$('#stopb').hidden=false;next();
+function next(){if(!qOn)return;const it=queue.shift();document.querySelectorAll('.playing').forEach(e=>e.classList.remove('playing'));
+if(!it){stopAll();toast('Səsli dərs bitdi');return}
+if(it.el){it.el.classList.add('playing');it.el.scrollIntoView({block:'center',behavior:'smooth'})}
+if(once){say(it.t,S.rate,()=>setTimeout(next,350));return}say(it.t,S.rate*.8,()=>setTimeout(()=>{if(!qOn)return;say(it.t,S.rate,()=>setTimeout(next,900))},700))}}
+
+/* ---------- French → Azerbaijani-letter transcription (approximate) ---------- */
+const VW='aeiouyéèêëàâîïôûùœ';const isV=c=>!!c&&VW.includes(c);
+const EXC={est:'e',es:'e',et:'e',les:'le',des:'de',mes:'me',tes:'te',ses:'se',ces:'se',le:'lö',je:'jö',me:'mö',te:'tö',se:'sö',ce:'sö',de:'dö',ne:'nö',que:'kö',un:'öⁿ',une:'ün',il:'il',ils:'il',elle:'el',elles:'el',nous:'nu',vous:'vu',tu:'tü',en:'aⁿ',on:'oⁿ',a:'a',y:'i',eu:'ü',
+monsieur:'mösyö',messieurs:'mesyö',femme:'fam',femmes:'fam',fils:'fis',ville:'vil',villes:'vil',village:'vilaj',mille:'mil',million:'milyoⁿ',tranquille:'trankil',hier:'yer',hiver:'iver',fier:'fyer',mer:'mer',fer:'fer',cher:'şer',sept:'set',huit:'üit',six:'sis',dix:'dis',cinq:'seⁿk',neuf:'nöf',œuf:'öf',bœuf:'böf',août:'ut',automne:'oton',second:'söqoⁿ',question:'kestyoⁿ',pays:'pei',paysan:'peizaⁿ',oignon:'onyoⁿ',plus:'plü',tous:'tu',mars:'mars',bus:'büs',autobus:'otobüs',ours:'urs',tennis:'tenis',sens:'saⁿs',os:'os',yeux:'yö',œil:'öy',sœur:'sör',cœur:'kör',vingt:'veⁿ',cent:'saⁿ',doigt:'dua',sud:'süd',ouest:'uest','est-ce':'es',aujourd:'ojurd',hui:'üi',examen:'eqzameⁿ',album:'albom',parfum:'parföⁿ',clef:'kle',pied:'pye',fais:'fe',fait:'fe',faisons:'fözoⁿ',faisait:'föze',faisais:'föze',faisaient:'föze',chez:'şe',très:'tre',avec:'avek',mais:'me',lycée:'lise',ici:'isi',oui:'ui',bakou:'baku',paris:'pari',ont:'oⁿ',sont:'soⁿ',font:'foⁿ',vont:'voⁿ',eux:'ö',client:'kliyaⁿ',clients:'kliyaⁿ',ciel:'syel',gens:'jaⁿ',temps:'taⁿ',fils:'fis',moi:'mua',toi:'tua',blanc:'blaⁿ',banc:'baⁿ',franc:'fraⁿ',porc:'por',estomac:'estoma',tabac:'taba',gentil:'jaⁿti',outil:'uti',fusil:'füzi',sourcil:'sursi',persil:'persi',femmes:'fam',heure:'ör',heures:'ör',professeur:'profesör',beaucoup:'boku'};
+const KEEP_S=/^(fils|mars|bus|autobus|ours|tennis|sens|os|plus|tous|hélas|jadis|vis|lis|dis|six|dix|prix)$/;
+function g2p(w){if(EXC[w]!==undefined)return EXC[w];
+if(w.length>2&&/[sx]$/.test(w)&&!KEEP_S.test(w))w=w.slice(0,-1);if(EXC[w]!==undefined)return EXC[w];
+let o='',i=0;const n=w.length;const at=s=>w.startsWith(s,i);const nx=k=>w[i+k]||'';
+const nas=len=>{const a=w[i+len];if(a!=='n'&&a!=='m')return false;const b=w[i+len+1];return !(isV(b)||b==='n'||b==='m'||b==='h')};
+while(i<n){const rest=w.slice(i);
+if(i===n-1&&n>1&&'dtspxzg'.includes(w[i])){i++;continue}
+if(rest==='e'&&n>2){i++;continue}
+if(rest==='aient'){o+='e';break}
+if(rest==='issent'){o+='is';break}
+if(rest==='er'&&n>4){o+='e';break}
+if((rest==='ez'||rest==='et')&&n>2){o+='e';break}
+if(at('eaux')||at('eau')){o+='o';i+=at('eaux')?4:3;continue}
+if(at('au')){o+='o';i+=2;continue}
+if(at('ouill')){o+='uy';i+=5;continue}
+if(at('aill')){o+='ay';i+=4;continue}
+if(at('eill')){o+='ey';i+=4;continue}
+if(at('euill')||at('œill')){o+='öy';i+=5;continue}
+if(rest==='ail'){o+='ay';break}if(rest==='eil'){o+='ey';break}if(rest==='euil'){o+='öy';break}
+if(at('ill')&&i>0){o+=isV(w[i-1])?'y':'iy';i+=3;continue}
+if(at('oin')&&nas(2)){o+='ueⁿ';i+=3;continue}
+if(at('ien')&&nas(2)){o+=(i>0&&!isV(w[i-1])?'y':'i')+'eⁿ';i+=3;continue}
+if((at('ain')||at('aim')||at('ein'))&&nas(2)){o+='eⁿ';i+=3;continue}
+if(at('tion')){o+='syoⁿ';i+=4;continue}
+if(at('oi')||at('oî')){o+='ua';i+=2;continue}
+if(at('oy')&&isV(nx(2))){o+='uay';i+=2;continue}
+if(at('ou')||at('où')||at('oû')){o+='u';i+=2;continue}
+if(at('eu')||at('œu')){o+='ö';i+=2;continue}
+if(at('œ')){o+='ö';i++;continue}
+if(at('ai')||at('ei')||at('aî')){o+='e';i+=2;continue}
+if(at('ay')&&isV(nx(2))){o+='ey';i+=2;continue}
+if((w[i]==='a'||w[i]==='e')&&nas(1)){o+='aⁿ';i+=2;continue}
+if((w[i]==='i'||w[i]==='y')&&nas(1)){o+='eⁿ';i+=2;continue}
+if(w[i]==='o'&&nas(1)){o+='oⁿ';i+=2;continue}
+if(w[i]==='u'&&nas(1)){o+='öⁿ';i+=2;continue}
+if(at('ch')){o+='ş';i+=2;continue}
+if(at('ph')){o+='f';i+=2;continue}
+if(at('th')){o+='t';i+=2;continue}
+if(at('gn')){o+='ny';i+=2;continue}
+if(at('qu')){o+='k';i+=2;continue}
+if(at('gu')&&'eiéèêy'.includes(nx(2))){o+='q';i+=2;continue}
+if(at('ge')&&'aoâôu'.includes(nx(2))){o+='j';i+=2;continue}
+if(at('ss')){o+='s';i+=2;continue}
+const ch=w[i];
+if(ch===w[i+1]&&!isV(ch)){i++;continue}
+switch(ch){
+case 'c':o+='eiéèêëîy'.includes(nx(1))?'s':'k';break;
+case 'ç':o+='s';break;
+case 'g':o+='eiéèêëîy'.includes(nx(1))?'j':'q';break;
+case 's':o+=(i>0&&isV(w[i-1])&&isV(nx(1)))?'z':'s';break;
+case 'x':o+=(i===1&&w[0]==='e'&&isV(nx(1)))?'qz':'ks';break;
+case 'h':break;case 'w':o+='v';break;
+case 'y':o+=isV(nx(1))?'y':'i';break;
+case 'é':case 'è':case 'ê':case 'ë':o+='e';break;
+case 'e':{const a=nx(1),b=nx(2);if(!a){o+='ö';break}
+if(a==='x'){o+='e';break}
+if(!isV(a)&&(!b||(!isV(b)&&!('rl'.includes(b)&&'bcdfgptv'.includes(a)))))o+='e';else o+='ö';break}
+case 'i':case 'î':case 'ï':o+=(i>0&&!isV(w[i-1])&&isV(nx(1))&&ch==='i')?'y':'i';break;
+case 'u':case 'û':o+='ü';break;case 'ù':o+='u';break;
+case 'à':case 'â':o+='a';break;case 'ô':o+='o';break;
+default:o+=ch}
+i++}
+return o}
+const LZ=/^(les|des|mes|tes|ses|ces|nous|vous|ils|elles|deux|trois|six|dix|aux|chez|très|quels|quelles|leurs|nos|vos|tous|plus|dans|sans|petits|grands|beaux|bons)$/,LN=/^(un|on|mon|ton|son|en|aucun|bien|rien)$/,LT=/^(est|sont|c'est|petit|grand|quand|tout|font|ont|vont|était)$/;
+const EXW={"qu'est-ce":'kes',"est-ce":'es',"aujourd'hui":'ojurdüi',"s'il":'sil',"c'est-à-dire":'se ta dir',"peut-être":'pö tetr',"grand-père":'qraⁿ per',"grand-mère":'qraⁿ mer',"petit-fils":'pöti fis'};
+function trWord(tok,prev){let w=tok.toLowerCase().replace(/[’]/g,"'");if(EXW[w])return EXW[w];
+const parts=w.split('-').filter(Boolean);let out='',glue=false;
+for(const p of parts){let x=p;let pre='';
+const m=x.match(/^(jusqu|lorsqu|puisqu|qu|[ldjcnsmt])'(.+)$/);
+if(m){pre={qu:'k',jusqu:'jüsk',lorsqu:'lorsk',puisqu:'püisk',l:'l',d:'d',j:'j',c:'s',n:'n',s:'s',m:'m',t:'t'}[m[1]];x=m[2]}
+if(x==='t'&&parts.length>1){out+=(out?' ':'')+'t';glue=true;continue}
+out+=(out&&!glue?' ':'')+pre+g2p(x);glue=false}
+return out}
+function transcribe(text){const toks=String(text).replace(/[«»"“”]/g,' ').split(/\s+/).filter(Boolean);const out=[];let prev='';
+for(let k=0;k<toks.length;k++){const raw=toks[k];const m=raw.match(/^([^\p{L}']*)([\p{L}'’-]*)([^\p{L}]*)$/u);
+if(!m||!m[2]){out.push(raw);prev='';continue}
+let w=m[2].toLowerCase();let t;
+if((/^(ils|elles|qui|qu'ils|qu'elles)$/.test(prev)||(/[sx]$/.test(prev)&&!/^(les|des|mes|tes|ses|ces|nos|vos|leurs|aux|dans|sans|vous|nous|très|plus|pas|mais|trois|deux)$/.test(prev)))&&/[^aeiouy]ent$/.test(w)&&!/ment$/.test(w)&&w.length>4){t=g2p(w.slice(0,-3)+'e')}else t=trWord(w,prev);
+const vstart=/^[aeiouyéèêàâîôûœh]/.test(w);
+if(vstart&&prev&&!/^(et|oui|onze|huit|haut|héros)$/.test(w)){if(LZ.test(prev))t='z'+t;else if(LN.test(prev))t='n'+t;else if(LT.test(prev))t='t'+t}
+out.push((m[1]||'').replace(/[¿¡]/g,'')+t+(m[3]||''));prev=/[.,;:!?]$/.test(raw)?'':w}
+return out.join(' ').replace(/\s+([?!:;])/g,' $1')}
+
+/* ---------- numbers ---------- */
+const N0=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
+const T0=['zero','öⁿ','dö','trua','katr','seⁿk','sis','set','üit','nöf','dis','oⁿz','duz','trez','katorz','keⁿz','sez','di set','di züit','diz nöf'];
+const TEN={2:['vingt','veⁿ'],3:['trente','traⁿt'],4:['quarante','karaⁿt'],5:['cinquante','seⁿkaⁿt'],6:['soixante','suasaⁿt']};
+const U2=['','öⁿ','dö','trua','katr','seⁿk','sis','set','üit','nöf'];
+function num(n){if(n<20)return[N0[n],T0[n]];if(n===100)return['cent','saⁿ'];const t=Math.floor(n/10),u=n%10;
+if(t<=6){const[b,bt]=TEN[t];if(!u)return[b,bt];if(u===1)return[b+' et un',(t===2?'veⁿ':bt)+' te öⁿ'];return[b+'-'+N0[u],(t===2?'veⁿt':bt)+' '+U2[u]]}
+if(t===7){if(u===1)return['soixante et onze','suasaⁿ te oⁿz'];return['soixante-'+N0[10+u],'suasaⁿt '+T0[10+u]]}
+if(t===8){if(!u)return['quatre-vingts','katrö veⁿ'];return['quatre-vingt-'+N0[u],'katrö veⁿ '+U2[u]]}
+return['quatre-vingt-'+N0[10+u],'katrö veⁿ '+T0[10+u]]}
+
+/* ---------- conjugation ---------- */
+const PRS=['je','tu','il','nous','vous','ils'];
+const elide=(p,f)=>(p==='je'&&/^[aeiouhéèêâ]/i.test(f))?"j'"+f:p+' '+f;
+const R=['me','te','se','nous','vous','se'];
+const reflx=(i,f)=>(i<3||i===5)&&/^[aeiouhéèê]/i.test(f)?R[i][0]+"'"+f:R[i]+' '+f;
+const PR_E='suis es est sommes êtes sont'.split(' '),PR_A='ai as a avons avez ont'.split(' '),IM_E='étais étais était étions étiez étaient'.split(' '),IM_A='avais avais avait avions aviez avaient'.split(' '),FU_E='serai seras sera serons serez seront'.split(' '),FU_A='aurai auras aura aurons aurez auront'.split(' ');
+const EF='ai as a ons ez ont'.split(' '),EI='ais ais ait ions iez aient'.split(' '),AGR=['(e)','(e)','(e)','(e)s','(e)(s)','(e)s'];
+function conj(V){const pr=V.pr.split(' ');const out={};
+const pers=(i,f)=>V.refl?elide(PRS[i],reflx(i,f)):elide(PRS[i],f);
+out['Présent · indiki zaman']=pr.map((f,i)=>pers(i,f));
+const comp=(auxE,auxA)=>[0,1,2,3,4,5].map(i=>{const aux=(V.ex?auxE:auxA)[i];const pp=V.pp+(V.ex?AGR[i]:'');return pers(i,aux+' '+pp)});
+out['Passé composé · keçmiş (bitmiş)']=comp(PR_E,PR_A);
+out['Imparfait · keçmiş (davamlı)']=EI.map((e,i)=>pers(i,((i===3||i===4)&&V.imN?V.imN:V.im)+e));
+out['Plus-que-parfait · uzaq keçmiş']=comp(IM_E,IM_A);
+out['Futur simple · gələcək']=EF.map((e,i)=>pers(i,V.fu+e));
+out['Futur antérieur · gələcəkdən əvvəl']=comp(FU_E,FU_A);
+out['Conditionnel · şərt forması']=EI.map((e,i)=>pers(i,V.fu+e));
+return out}
+const ppres=V=>V.ppr||(V.pr.split(' ')[3].replace(/ons$/,'')+'ant');
+
+/* ---------- steps (teacher's path) ---------- */
+const STEPS=[{id:'alphabet',t:'Əlifba və hərflər',s:'26 hərf, vurğu işarələri'},{id:'sounds',t:'Tələffüz və səslər',s:'saitlər, burun saitləri, liaison'},{id:'numbers',t:'Rəqəmlər 0–100',s:'saymağı öyrənin'},{id:'phrases',t:'İlk ifadələr',s:'salamlaşma, tanışlıq, sinifdə'}].concat(UNITS.map(u=>({id:'unit-'+u.n,t:'Bölmə '+u.n+': '+u.title,s:u.src}))).concat([{id:'final',t:'Yekun test',s:'28 sual, bütün kitab'}]);
+const isDone=id=>!!S.done[id];
+function nextStep(){return STEPS.find(s=>!isDone(s.id))||STEPS[STEPS.length-1]}
+
+/* ---------- views ---------- */
+const V={};
+const exRow=(fr,az,tr)=>`<button class="ex" data-say="${esc(fr)}"><span class="spk">${SPK}</span><span><span class="fr">${esc(fr)}</span><br><span class="tr">[${esc(tr||transcribe(speakable(fr)))}]</span><br><span class="az">${esc(az)}</span></span></button>`;
+const wordRow=w=>{const k=w.fr;return `<div class="word"><button class="spk" data-say="${esc(w.fr)}" aria-label="Dinlə">${SPK}</button><div class="t"><div class="fr">${esc(w.fr)}</div><div class="tr">[${esc(w.tr)}]</div><div class="az">${esc(w.az)}</div></div><button class="star ${S.fav[k]?'on':''}" data-fav="${esc(k)}" aria-label="Seçilmişlərə əlavə et">★</button></div>`};
+
+V.home=()=>{const ns=nextStep();const done=STEPS.filter(s=>isDone(s.id)).length;const pct=Math.round(done/STEPS.length*100);
+const all=DICT;const d=new Date();const wd=all[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%all.length];
+return `<section class="card hero"><h1>Bonjour !</h1><p>Mauger kitabı üzrə fransız dilini əlifbadan başlayaraq addım-addım öyrənin.</p>
+<div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="sm">${done} / ${STEPS.length} addım · ${S.xp} xal${S.streak?' · '+S.streak+' gün ardıcıl':''}</span><span class="sm">${pct}%</span></div>
+<div class="bar"><i style="width:${pct}%"></i></div><div style="margin-top:14px"><a class="btn" href="#${ns.id}">Davam et: ${esc(ns.t.length>34?ns.t.slice(0,32)+'…':ns.t)}</a></div></section>
+${!hasTTS||!frList.length?`<div class="warn"><b>Fransız səsi tapılmadı.</b> Telefonunuzda fransız dilinin danışma paketi qurulmalıdır. <a href="#settings">Necə qurmalı</a></div>`:''}
+<section class="card"><div class="row" style="justify-content:space-between"><span class="badge">Günün sözü</span><span class="sm muted">${esc(wd.cat)}</span></div>
+<div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="spk" data-say="${esc(wd.fr)}" style="width:52px;height:52px">${SPK}</button><div><div style="font-size:24px;font-weight:700">${esc(wd.fr)}</div><div class="tr" style="color:var(--red)">[${esc(wd.tr)}]</div><div class="muted">${esc(wd.az)}</div></div></div></section>
+<div class="grid2 w3" style="margin-bottom:14px">
+<a class="tile" href="#translate" style="text-decoration:none;color:inherit"><span class="ic">${MIC}</span><b>Səsli tərcüməçi</b><small>Özünüz soruşun: azərbaycanca yazın, fransızca eşidin</small></a>
+<a class="tile" href="#library" style="text-decoration:none;color:inherit"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h6v16H4zM14 4l5 1-3 15-5-1z"/></svg></span><b>Mənim materiallarım</b><small>PDF, xəbər, məqalə əlavə edin, dərsə çevrilsin</small></a>
+<a class="tile" href="#tool" style="text-decoration:none;color:inherit"><span class="ic">${SPK}</span><b>Tələffüz aləti</b><small>İstənilən mətni yazın, dinləyin və oxunuşunu görün</small></a>
+<a class="tile" href="#cards" style="text-decoration:none;color:inherit"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg></span><b>Kartlar</b><small>Sözləri təkrar sistemi ilə əzbərləyin</small></a>
+<a class="tile" href="#install" style="text-decoration:none;color:inherit"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3"/></svg></span><b>Telefona yüklə</b><small>Ana ekrana əlavə edin və paylaşın</small></a></div>
+<button class="btn red w" data-install="1" hidden style="margin-bottom:14px">Tətbiq kimi quraşdır</button>
+<div class="sec-t"><h2>Müəllimin yolu</h2><span class="sm muted">ardıcıllıqla gedin</span></div>
+<section class="card"><ol class="path">${STEPS.map((s,i)=>`<li><span class="dot ${isDone(s.id)?'ok':s===ns?'now':''}">${isDone(s.id)?'✓':i+1}</span><a href="#${s.id}"><b>${esc(s.t)}</b><br><span class="sm muted">${esc(s.s)}${S.best[s.id]!=null?' · ən yaxşı nəticə: '+S.best[s.id]:''}</span></a></li>`).join('')}</ol></section>
+<p class="sm muted" style="text-align:center">Mənbə: G. Mauger, «Cours de langue et de civilisation françaises I» · Tərtib: Əziz Əliyev</p>`};
+
+V.lessons=()=>`<div class="sec-t" style="margin-top:4px"><h2>Başlanğıc</h2></div>
+<div class="grid2">${STEPS.slice(0,4).map(s=>`<a class="tile" href="#${s.id}" style="text-decoration:none;color:inherit"><b>${esc(s.t)}</b><small>${esc(s.s)}</small>${isDone(s.id)?'<span class="badge ok" style="align-self:flex-start">keçildi</span>':''}</a>`).join('')}</div>
+<div class="sec-t"><h2>Kitabın 14 bölməsi</h2><span class="sm muted">65 dərs</span></div>
+${UNITS.map(u=>{const b=S.best['unit-'+u.n];return `<section class="card"><a class="unit" href="#unit-${u.n}"><span class="n ${isDone('unit-'+u.n)?'done':''}">${u.n}</span><span style="flex:1"><b>${esc(u.title)}</b><br><span class="sm muted">${esc(u.src)}</span></span>${b!=null?`<span class="badge ${b>=10?'ok':''}">${b}/12</span>`:''}</a></section>`}).join('')}
+<div class="sec-t"><h2>Əlavə materiallar</h2></div><section class="card"><a class="unit" href="#library"><span class="n" style="background:var(--ok)">+</span><span style="flex:1"><b>Mənim materiallarım</b><br><span class="sm muted">PDF kitablar, xəbərlər, məqalələr, dialoqlar</span></span></a></section>
+<section class="card"><a class="unit" href="#final"><span class="n" style="background:#d62839">★</span><span style="flex:1"><b>Yekun test</b><br><span class="sm muted">28 sual · bütün kitab üzrə</span></span>${S.best.final!=null?`<span class="badge">${S.best.final}/28</span>`:''}</a></section>`;
+
+V.alphabet=()=>`<section class="card"><h2>Əlifba</h2><p class="muted sm">Hərfə toxunun: adını və nümunə sözü eşidəcəksiniz. Mötərizədə hərfin fransızca adının oxunuşu verilib.</p>
+<div class="letters">${ALPHA.map(a=>`<button class="letter" data-seq="${esc(a[0])}||${esc(a[2])}"><b>${a[0]}${a[0].toLowerCase()}</b><span>[${esc(a[1])}]</span><br><small class="muted">${esc(a[2])}</small></button>`).join('')}</div></section>
+<section class="card"><h2>Vurğu və xüsusi işarələr</h2>${ACC.map(a=>`<button class="ex" data-say="${esc(a[3])}"><span class="spk">${SPK}</span><span><span class="fr">${esc(a[0])}</span> <span class="az">· ${esc(a[1])}</span><br><span class="az">${esc(a[2])}</span><br><span class="tr">${esc(a[3])}</span> <span class="az">= ${esc(a[4])}</span></span></button>`).join('')}</section>
+<section class="card"><h3>Oxunuş işarələri bu tətbiqdə</h3><p class="sm">Transkripsiya Azərbaycan hərfləri ilə verilir. <b>ö</b> qısa, zəif saitdir (le = lö). <b>ü</b> dodaqları irəli verib deyilən [i] səsidir. <b>aⁿ, eⁿ, oⁿ, öⁿ</b> burun saitləridir: n səslənmir, sait burundan deyilir. <b>j</b> Azərbaycan dilindəki "jurnal" sözündəki kimi, <b>q</b> "qələm"dəki kimi oxunur. Fransız <b>r</b> səsi boğazdan çıxır, qarqara səsinə yaxındır.</p></section>
+${doneBtn('alphabet')}`;
+
+V.sounds=()=>SOUNDS.map(g=>`<section class="card"><h2>${g[0]}</h2>${g[1].map(s=>`<button class="ex" data-say="${esc(s[2])}"><span class="spk">${SPK}</span><span><span class="fr">${esc(s[0])}</span> <span class="tr">→ [${esc(s[1])}]</span><br><span class="fr" style="font-size:15px;font-weight:500">${esc(s[2])}</span><br><span class="az">${esc(s[3])}</span></span></button>`).join('')}</section>`).join('')+
+`<section class="card"><h2>Oxunuşun qızıl qaydaları</h2>${SRULES.map(r=>`<div class="rule" style="margin-bottom:12px"><h3>${esc(r[0])}</h3><p style="margin:6px 0">${esc(r[1])}</p>${exRow(r[2],'nümunələr')}</div>`).join('')}</section>${doneBtn('sounds')}`;
+
+V.numbers=()=>{const keys=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,30,40,50,60,70,71,80,81,90,99,100];
+return `<section class="card"><h2>İstənilən rəqəm</h2><p class="sm muted">0-dan 100-ə qədər rəqəm yazın.</p><input type="number" id="numin" min="0" max="100" value="${(Math.random()*100)|0}" inputmode="numeric"><div id="numout" style="margin-top:12px"></div></section>
+<section class="card"><h2>Əsas rəqəmlər</h2><div class="grid3">${keys.map(k=>{const[w,t]=num(k);return `<button class="letter" data-say="${esc(w)}"><b style="font-size:24px">${k}</b><small style="display:block">${esc(w)}</small><span>[${esc(t)}]</span></button>`}).join('')}</div>
+<div class="teach" style="margin-top:14px"><span class="av">M</span><p>70 = 60 + 10 (soixante-dix), 80 = 4 × 20 (quatre-vingts), 90 = 4 × 20 + 10 (quatre-vingt-dix). 21, 31, 41, 51, 61 və 71-də "et" işlənir: vingt et un. Belçika və İsveçrədə 70 = septante, 90 = nonante deyilir.</p></div></section>${doneBtn('numbers')}`};
+
+V.phrases=()=>PCATS.map(c=>`<section class="card"><h2>${esc(c)}</h2>${PHR.filter(p=>p.cat===c).map(p=>exRow(p.fr,p.az,p.tr)).join('')}</section>`).join('')+doneBtn('phrases');
+
+function doneBtn(id){return `<button class="btn w ${isDone(id)?'ghost':''}" data-done="${id}">${isDone(id)?'Keçildi ✓  Növbəti addım':'Öyrəndim, növbəti addım'}</button>`}
+
+let unitTab={};
+V.unit=n=>{const u=UNITS[n-1];if(!u)return V.lessons();const tab=unitTab[n]||'rules';
+const tabs=[['rules','Qaydalar'],['text','Mətn'],['words','Sözlər'],['test','Test']];
+let body='';
+if(tab==='rules')body=u.rules.map((r,ri)=>`<section class="card rule"><h3>${ri+1}. ${esc(r.h)}</h3><div class="formula">${esc(r.f)}</div><div class="teach"><span class="av">M</span><p>${esc(r.t)}</p></div>${r.ex.map(e=>exRow(e[0],e[1])).join('')}</section>`).join('');
+if(tab==='text')body=`<section class="card"><h3>Oxu və dinlə</h3><p class="sm muted">Əvvəl tərcüməyə baxmadan dinləyin, sonra hər cümləni ucadan təkrar edin.</p>${u.text.map(p=>exRow(p[0],p[1])).join('')}</section>`;
+if(tab==='words')body=`<section class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3>Açar sözlər</h3><a class="btn ghost" href="#cards-u${n}">Kartlarla öyrən</a></div>${u.words.map(wordRow).join('')}</section>`;
+if(tab==='test')body=`<div id="quiz"></div>`;
+return `<section class="card hero"><span class="badge" style="background:rgba(255,255,255,.18);color:#fff">Bölmə ${u.n} · ${esc(u.src)}</span><h1 style="margin-top:10px;font-size:clamp(24px,6vw,34px)">${esc(u.title)}</h1><p>${esc(u.intro)}</p>
+<button class="btn" data-play="unit">${SPK} Səsli dərs: hamısını dinlə</button></section>
+<div class="tabs">${tabs.map(t=>`<button class="${t[0]===tab?'on':''}" data-utab="${t[0]}" data-u="${n}">${t[1]}</button>`).join('')}</div>${body}
+${tab!=='test'?`<button class="btn w red" data-utab="test" data-u="${n}">Testə keç (12 sual)</button>`:''}`};
+
+V.dict=()=>`<input type="search" id="dq" placeholder="Fransızca və ya azərbaycanca axtarın…" value="${esc(dictQ)}" autocomplete="off">
+<div class="tabs" style="margin-top:10px"><button class="chip ${dictC==='*'?'on':''}" data-dc="*">Hamısı</button><button class="chip ${dictC==='★'?'on':''}" data-dc="★">★ Seçilmişlər</button><button class="chip ${dictC==='Mənim sözlərim'?'on':''}" data-dc="Mənim sözlərim">Mənim sözlərim</button>${CATS.map(c=>`<button class="chip ${dictC===c?'on':''}" data-dc="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+<section class="card" id="dlist"></section>`;
+let dictQ='',dictC='*';
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ə/g,'e');
+function dictPool(){const ex=new Set(DICT.map(d=>d.fr));return (S.my||[]).filter(w=>!ex.has(w.fr)&&ex.add(w.fr)).concat(DICT).concat(UNITS.flatMap(u=>u.words).filter(w=>!ex.has(w.fr)&&ex.add(w.fr)))}
+function renderDict(){const q=norm(dictQ.trim());let L=dictPool();
+if(dictC==='★')L=L.filter(w=>S.fav[w.fr]);else if(dictC!=='*')L=L.filter(w=>w.cat===dictC);
+if(q)L=L.filter(w=>norm(w.fr).includes(q)||norm(w.az).includes(q));
+const el=$('#dlist');if(!el)return;el.innerHTML=L.length?`<p class="sm muted" style="margin:0 0 4px">${L.length} söz</p>`+L.slice(0,400).map(wordRow).join(''):`<p class="muted">${dictC==='★'?'Hələ seçilmiş söz yoxdur. Sözün yanındakı ★ işarəsinə toxunun.':'Heç nə tapılmadı.'}</p>`}
+
+let curVerb=0;
+V.verbs=()=>{const Vb=VERBS[curVerb];const c=conj(Vb);
+return `<div class="tabs">${VERBS.map((v,i)=>`<button class="chip ${i===curVerb?'on':''}" data-verb="${i}">${esc(v.v)}</button>`).join('')}</div>
+<section class="card hero" style="padding:18px"><div class="row" style="flex-wrap:nowrap"><button class="spk" data-say="${esc(Vb.v)}" style="background:#fff;color:#0f3a8a">${SPK}</button><div><h1 style="font-size:32px">${esc(Vb.v)}</h1><p style="margin:2px 0 0">${esc(Vb.az)} · [${esc(transcribe(Vb.v))}]</p></div></div>
+<p style="margin:10px 0 0" class="sm">Participe passé: <b>${esc(Vb.pp)}</b> · köməkçi fel: <b>${Vb.ex?'être':'avoir'}</b> · participe présent: <b>${esc(ppres(Vb))}</b></p></section>
+<p class="sm muted">Sətrə toxunun, forma səslənəcək. Oxunuş təxminidir, dəqiq tələffüz üçün dinləyin.</p>
+${Object.entries(c).map(([k,f])=>`<section class="card"><div class="row" style="justify-content:space-between"><h3>${esc(k)}</h3><button class="spk" data-seq="${esc(f.map(x=>x.replace('il/elle','il').replace('ils/elles','ils').replace(/\(e\)|\(s\)/g,'')).join('||'))}" aria-label="Hamısını dinlə">${SPK}</button></div>
+<table class="cj"><tbody>${f.map((x,i)=>{const s=x.replace(/\(e\)|\(s\)/g,'');return `<tr data-say="${esc(s)}"><td>${P[i]}</td><td><span class="f">${esc(x)}</span><span class="tr">[${esc(transcribe(s))}]</span></td></tr>`}).join('')}</tbody></table></section>`).join('')}
+${Vb.ip?`<section class="card"><h3>Impératif · əmr</h3><table class="cj"><tbody>${Vb.ip.split(' ').map((x,i)=>`<tr data-say="${esc(x)}"><td>${['tu','nous','vous'][i]}</td><td><span class="f">${esc(x)} !</span><span class="tr">[${esc(transcribe(x))}]</span></td></tr>`).join('')}</tbody></table></section>`:''}`};
+
+/* practice hub */
+V.practice=()=>{const src=[['all','Bütün sözlər'],['fav','★ Seçilmişlər'],['my','Mənim sözlərim']].concat(UNITS.map(u=>['u'+u.n,'Bölmə '+u.n])).concat(CATS.map(c=>['c:'+c,c]));
+return `<section class="card"><h2>Qrammatika testləri</h2><p class="sm muted">Kitabdakı 196 sual, hər birinin izahı ilə.</p>
+<div class="grid2"><a class="btn" href="#mix">Qarışıq test (15 sual)</a><a class="btn red" href="#final">Yekun test (28)</a></div>
+<div class="grid3" style="margin-top:10px">${UNITS.map(u=>`<a class="chip" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center" href="#test-${u.n}">Bölmə ${u.n}${S.best['unit-'+u.n]!=null?' · '+S.best['unit-'+u.n]:''}</a>`).join('')}</div></section>
+<section class="card"><h2>Söz məşqləri</h2><label class="sm muted" for="psrc">Mənbə</label><select id="psrc">${src.map(s=>`<option value="${esc(s[0])}" ${s[0]===pSrc?'selected':''}>${esc(s[1])}</option>`).join('')}</select>
+<div class="grid2" style="margin-top:12px">
+<button class="tile" data-mode="fa"><b>Fransızca → Azərbaycanca</b><small>Sözü oxuyub mənasını seçin</small></button>
+<button class="tile" data-mode="af"><b>Azərbaycanca → Fransızca</b><small>Mənanı görüb fransız sözünü seçin</small></button>
+<button class="tile" data-mode="lis"><b>Dinlə və seç</b><small>Yalnız səsə görə tanıyın</small></button>
+<button class="tile" data-mode="dic"><b>Diktant</b><small>Eşitdiyinizi yazın</small></button>
+<button class="tile" data-mode="cards"><b>Kartlar</b><small>Çevirin, bildim / bilmədim</small></button>
+<button class="tile" data-mode="sp"><b>Danış və müqayisə et</b><small>Dinləyin, ucadan təkrar edin</small></button></div></section>`};
+let pSrc='all';
+function srcWords(s){const P=dictPool();if(s==='my')return S.my||[];if(s==='fav')return P.filter(w=>S.fav[w.fr]);if(s[0]==='u')return UNITS[+s.slice(1)-1].words;if(s.startsWith('c:'))return P.filter(w=>w.cat===s.slice(2));return P}
+
+/* quiz engine */
+let QZ=null;
+function startQuiz(items,id,title,host){QZ={items,i:0,ok:0,id,title,ans:null,host:host||'#main'};drawQuiz()}
+function drawQuiz(){const z=QZ,el=$(z.host);if(!el)return;
+if(z.i>=z.items.length){const n=z.items.length,p=Math.round(z.ok/n*100);
+if(z.id){if(S.best[z.id]==null||z.ok>S.best[z.id])S.best[z.id]=z.ok;const pass=z.id==='final'?z.ok>=24:z.id.startsWith('unit')?z.ok>=10:z.ok/n>=.7;if(pass&&z.id.startsWith('m:')){const[,mid,mk]=z.id.split(':');DB.get(mid).then(m=>{if(m){m.done[mk]=1;DB.put(m)}})}if(pass)S.done[z.id]=1;save()}
+const msg=z.id&&z.id.startsWith('unit')?(z.ok>=10?'Əla! Bölmə keçildi.':z.ok>=7?'Pis deyil. Qaydaları bir də oxuyun, bir həftə sonra testi təkrarlayın.':'Bu bölmənin dərslərini yenidən oxuyun.'):z.id==='final'?(z.ok>=24?'Əla! Kitabı mənimsəmisiniz.':z.ok>=18?'Yaxşı. Zəif bölmələri təkrarlayın.':'Zəif bölmələri yenidən keçin.'):(p>=80?'Əla nəticə!':p>=50?'Yaxşı, davam edin.':'Bir az da məşq edək.');
+el.innerHTML=`<section class="card" style="text-align:center"><p class="muted">${esc(z.title)}</p><div class="score">${z.ok} / ${n}</div><p style="font-size:18px">${msg}</p>
+<div class="grid2"><button class="btn" data-again="1">Yenidən</button><a class="btn ghost" href="#home">Yola qayıt</a></div></section>`;return}
+const it=z.items[z.i];const a=z.ans;
+el.innerHTML=`<section class="card"><div class="row" style="justify-content:space-between"><span class="badge">${esc(z.title)}</span><span class="sm muted">${z.i+1} / ${z.items.length} · düz: ${z.ok}</span></div>
+<div class="bar" style="margin-top:10px"><i style="width:${z.i/z.items.length*100}%"></i></div>
+${it.listen?`<div style="text-align:center;margin:18px 0"><button class="spk" data-say="${esc(it.listen)}" style="width:76px;height:76px">${SPK}</button><br><button class="btn ghost" style="margin-top:8px" data-slow="${esc(it.listen)}">${SLOW} Yavaş</button></div>`:`<div class="q">${esc(it.q)}${it.qsay?` <button class="spk" data-say="${esc(it.qsay)}" style="vertical-align:middle;display:inline-grid">${SPK}</button>`:''}</div>`}
+${it.hint?`<p class="sm muted" style="margin-top:-8px">${esc(it.hint)}</p>`:''}
+${it.type==='write'?`<input type="text" id="wans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Fransızca yazın…" ${a?'disabled':''} value="${a?esc(a.v):''}">
+<div class="kbd">${'é è ê à â ç ù û î ô œ ë'.split(' ').map(c=>`<button data-k="${c}" ${a?'disabled':''}>${c}</button>`).join('')}</div>${a?'':'<button class="btn w" data-check="1">Yoxla</button>'}`:
+it.o.map((o,k)=>`<button class="opt ${a?(k===it.a?'ok':k===a.k?'bad':''):''}" data-opt="${k}" ${a?'disabled':''}>${'ABCD'[k]}) ${esc(o)}</button>`).join('')}
+${a?`<div class="fb ${a.ok?'ok':'bad'}"><b>${a.ok?(a.note||'Düzdür!'):'Səhvdir. Düzgün cavab: '+esc(it.o?it.o[it.a]:it.ansT)}</b>${it.e?esc(it.e):''}${it.say?`<div class="row" style="margin-top:8px;flex-wrap:nowrap"><button class="spk" data-say="${esc(it.say)}">${SPK}</button><span style="color:var(--ink)">${esc(it.say)}<br><span class="tr" style="color:var(--red);font-size:14px">[${esc(transcribe(speakable(it.say)))}]</span></span></div>`:''}</div>
+<button class="btn w" data-next="1">${z.i+1<z.items.length?'Növbəti':'Nəticəni gör'}</button>`:''}</section>`;
+if(it.listen&&!a)setTimeout(()=>speak(it.listen),250);
+if(it.type==='write'&&!a){const inp=$('#wans');if(inp){inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')checkWrite()}}}}
+function answer(k){const it=QZ.items[QZ.i];if(QZ.ans)return;const ok=k===it.a;QZ.ans={k,ok};if(ok){QZ.ok++;addXP(1)}drawQuiz();if(it.say)setTimeout(()=>speak(it.say),150)}
+function checkWrite(){const it=QZ.items[QZ.i];const v=($('#wans')||{}).value||'';const clean=s=>s.toLowerCase().replace(/[’]/g,"'").replace(/[.!?,;:«»]/g,'').replace(/\s+/g,' ').trim();
+const ok1=clean(v)===clean(it.ansT),ok2=norm(clean(v))===norm(clean(it.ansT));const ok=ok1||ok2;
+QZ.ans={v,ok,note:ok1?'Düzdür!':ok2?'Düzdür, amma vurğu işarələrinə diqqət: '+it.ansT:''};if(ok){QZ.ok++;addXP(ok1?2:1)}drawQuiz();speak(it.ansT)}
+const isAz=s=>/[əğıİ]|qrup|rəqəm|sıra|zərf|İnkar|Sual|Mübtəda|tamamlıq|participe|imparfait|conditionnel|→/i.test(s);
+function bookItems(qs){return qs.map(q=>{const ans=q.o[q.a];let say='';
+if(/___/.test(q.q)&&!isAz(q.q.replace(/\(.*?\)/g,''))){const parts=ans.split(' … ');let k=0;say=q.q.replace(/\s*\([^)]*\)/g,'').replace(/___/g,()=>parts[k++]||parts[0]).replace(/\s—\s/g,'. ').replace(/\s+'/g,"'").replace(/'\s+/g,"'").replace(/\b(j|l|d|n|qu|s)'\s*/gi,"$1'")}
+else if(!isAz(ans)||/^[A-ZÀ-Ü]/.test(ans)&&/[.?!]$/.test(ans))say=ans.replace(/^[A-D]\)\s*/,'');
+if(/rəqəmi|qrupdandır/.test(q.q))say='';
+return{q:q.q.replace(/___/g,'_____'),o:q.o,a:q.a,e:q.e,say}})}
+function wordItems(words,mode,n){const pool=dictPool();const W=shuffle(words).slice(0,n||10);
+return W.map(w=>{const same=pool.filter(x=>x.cat===w.cat&&x.fr!==w.fr&&x.az!==w.az);const other=pool.filter(x=>x.fr!==w.fr&&x.az!==w.az);const ds=shuffle(same.length>=3?same:other).slice(0,3);const opts=shuffle([w].concat(ds));const a=opts.indexOf(w);
+if(mode==='fa')return{q:w.fr,qsay:w.fr,hint:'['+w.tr+']',o:opts.map(x=>x.az),a,say:w.fr};
+if(mode==='af')return{q:w.az,o:opts.map(x=>x.fr),a,say:w.fr};
+if(mode==='lis')return{listen:w.fr,o:opts.map(x=>x.fr+'  ·  '+x.az),a,say:w.fr};
+const ansT=w.fr.split(/\s*[\/≠]\s*/)[0].replace(/\s*\([^)]*\)/g,'').trim();
+return{type:'write',listen:ansT,hint:'Məna: '+w.az+(/^(le|la|les|l'|un|une|des|se|s')\b/.test(ansT)?' · artikli ilə birlikdə yazın':''),ansT,say:ansT}})}
+
+/* flashcards */
+let FC=null;
+function startCards(words,title){const L=words.slice().sort((x,y)=>((S.box[x.fr]||0)-(S.box[y.fr]||0))||Math.random()-.5).slice(0,20);FC={L,i:0,flip:false,title,know:0};drawCards()}
+function drawCards(){const el=$('#main');const f=FC;if(!f.L.length){el.innerHTML='<section class="card"><p>Bu mənbədə söz yoxdur.</p></section>';return}
+if(f.i>=f.L.length){el.innerHTML=`<section class="card" style="text-align:center"><p class="muted">${esc(f.title)}</p><div class="score">${f.know} / ${f.L.length}</div><p>kartı bildiniz. Bilmədikləriniz növbəti dəfə əvvəldə gələcək.</p><div class="grid2"><button class="btn" data-cagain="1">Yenidən</button><a class="btn ghost" href="#practice">Məşqlər</a></div></section>`;return}
+const w=f.L[f.i];const bx=S.box[w.fr]||0;
+el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="badge">${esc(f.title)}</span><span class="sm muted">${f.i+1} / ${f.L.length} · qutu ${bx}/5</span></div>
+<div class="flash ${f.flip?'flip':''}" id="fl" role="button" tabindex="0" aria-label="Kartı çevir"><div class="in"><div class="f"><b>${esc(w.fr)}</b><div class="tr">[${esc(w.tr)}]</div><p class="sm muted">Toxunun və çevirin</p></div><div class="b"><b>${esc(w.az)}</b><div class="tr">${esc(w.fr)}</div></div></div></div>
+<div class="row" style="justify-content:center;margin-bottom:12px"><button class="spk" data-say="${esc(w.fr)}" style="width:56px;height:56px">${SPK}</button><button class="btn ghost" data-slow="${esc(w.fr)}">${SLOW} Yavaş</button></div>
+<div class="grid2"><button class="btn red" data-know="0">Bilmədim</button><button class="btn" data-know="1">Bildim</button></div>`;
+setTimeout(()=>speak(w.fr),200)}
+
+/* speak & compare */
+let SP=null;
+function startSpeak(words){SP={L:shuffle(words).slice(0,15),i:0};drawSpeak()}
+function drawSpeak(){const el=$('#main');if(SP.i>=SP.L.length){el.innerHTML='<section class="card" style="text-align:center"><h2>Afərin!</h2><p>Hər gün 10 dəqiqə ucadan təkrar tələffüzü ən sürətlə düzəldən üsuldur.</p><a class="btn" href="#practice">Məşqlər</a></section>';return}
+const w=SP.L[SP.i];el.innerHTML=`<section class="card" style="text-align:center"><span class="badge">${SP.i+1} / ${SP.L.length}</span><div class="big" style="margin:16px 0 6px">${esc(w.fr)}</div><div style="color:var(--red);font-size:20px">[${esc(w.tr)}]</div><p class="muted">${esc(w.az)}</p>
+<div class="teach" style="text-align:left"><span class="av">M</span><p>1) Dinləyin. 2) Yavaş variantı dinləyin. 3) Ucadan 3 dəfə təkrar edin, son hecanı vurğulayın. Özünüzü telefonun diktofonuna yazıb müqayisə edə bilərsiniz.</p></div>
+<div class="row" style="justify-content:center"><button class="spk" data-say="${esc(w.fr)}" style="width:64px;height:64px">${SPK}</button><button class="btn ghost" data-slow="${esc(w.fr)}">${SLOW} Yavaş</button></div>
+<button class="btn w" style="margin-top:14px" data-spnext="1">Növbəti söz</button></section>`;setTimeout(()=>speak(w.fr),200)}
+
+V.tool=()=>`<section class="card"><h2>Tələffüz aləti</h2><p class="sm muted">İstənilən fransız mətnini yazın və ya yapışdırın. Tətbiq onu fransız səsi ilə oxuyacaq və Azərbaycan hərfləri ilə oxunuşunu göstərəcək.</p>
+<textarea id="tin" placeholder="Bonjour, je m'appelle Salam. J'habite à Bakou.">${esc(toolText)}</textarea>
+<div class="kbd">${'é è ê à â ç ù û î ô œ « »'.split(' ').map(c=>`<button data-tk="${c}">${c}</button>`).join('')}</div>
+<div class="grid2"><button class="btn" data-tool="n">${SPK} Dinlə</button><button class="btn ghost" data-tool="s">${SLOW} Yavaş dinlə</button></div>
+<div id="tout"></div><p class="sm muted">Oxunuş qaydalara əsasən avtomatik qurulur və təxminidir. Dəqiq tələffüz üçün səsə qulaq asın. Hər sözə ayrıca toxunub dinləyə bilərsiniz.</p></section>`;
+let toolText='';
+function renderTool(){const el=$('#tout');if(!el)return;const t=($('#tin')||{}).value||'';toolText=t;
+if(!t.trim()){el.innerHTML='';return}
+el.innerHTML=`<div class="tr-out">${t.split(/\s+/).filter(Boolean).map(w=>{const c=w.replace(/[.,!?;:«»"]/g,'');return c?`<button data-say="${esc(c)}">${esc(c)}<small>${esc(transcribe(c))}</small></button>`:''}).join('')}</div><div class="formula">[${esc(transcribe(t))}]</div>`}
+
+V.settings=()=>`<section class="card"><h2>Səs</h2>
+${!hasTTS?'<div class="warn">Bu brauzer səsli oxunuşu dəstəkləmir. Chrome (Android) və ya Safari (iPhone) ilə açın.</div>':!frList.length?`<div class="warn"><b>Fransız səsi tapılmadı.</b><br>Android: Ayarlar → Sistem → Dil və daxiletmə → Mətndən nitqə (Text-to-speech) → Google nitq xidməti → dillər → Fransızca (Fransa) yükləyin.<br>iPhone: Ayarlar → Əlçatımlılıq → Danışılan məzmun → Səslər → Fransızca → Amélie və ya Thomas yükləyin. Sonra tətbiqi yenidən açın.</div>`:''}
+${frList.length?`<label class="sm muted" for="vsel">Fransız səsi</label><select id="vsel">${frList.map(v=>`<option value="${esc(v.voiceURI)}" ${frV&&v.voiceURI===frV.voiceURI?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>`:''}
+<label class="sm muted" for="rate" style="display:block;margin-top:14px">Sürət: <b id="rv">${S.rate.toFixed(2)}</b></label><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${S.rate}">
+<button class="btn w" style="margin-top:12px" data-say="Bonjour ! Je suis votre professeur de français. Écoutez et répétez.">${SPK} Səsi yoxla</button></section>
+<section class="card"><h2>İrəliləyiş</h2><p>${S.xp} xal · ${Object.keys(S.done).length} addım keçilib · ${Object.keys(S.fav).length} seçilmiş söz</p><p class="sm muted">İrəliləyiş yalnız bu telefonda, bu brauzerdə saxlanılır.</p><button class="btn ghost w" data-reset="1">İrəliləyişi sıfırla</button><div id="rconf"></div></section>
+<section class="card"><a class="btn w" href="#install">Telefona yükləmə və paylaşma</a></section>`;
+
+V.install=()=>`<section class="card"><h2>Telefona tətbiq kimi qurun</h2>
+<button class="btn red w" data-install="1" hidden>Tətbiq kimi quraşdır</button>
+<h3 style="margin-top:14px">Android (Chrome)</h3><ol><li>Tətbiqin linkini Chrome-da açın.</li><li>Ekranın altında "Quraşdır" təklifi çıxsa, qəbul edin. Çıxmasa: sağ yuxarıdakı ⋮ menyusu → "Tətbiqi quraşdır" və ya "Ana ekrana əlavə et".</li><li>İkon ana ekranda görünür, tətbiq ayrıca pəncərədə açılır və internetsiz də işləyir.</li></ol>
+<h3>iPhone (Safari)</h3><ol><li>Linki Safari-də açın.</li><li>Aşağıdakı "Paylaş" düyməsi → "Ana ekrana əlavə et".</li></ol>
+<div class="teach"><span class="av">M</span><p>Səs üçün telefonda fransız nitq paketi qurulmalıdır (Ayarlar bölməsinə baxın). Tərcüməçi və PDF tanıma internet tələb edir, qalan hər şey internetsiz işləyir.</p></div></section>
+<section class="card"><h2>Başqaları ilə bölüşün</h2><p>Linki WhatsApp, Telegram və ya e-poçtla göndərin. Hər kəs öz telefonunda quraşdırır, irəliləyişi və materialları öz telefonunda saxlanılır. Öz materialınızı paylaşmaq üçün materialın səhifəsində "Paylaş (fayl)" düyməsini basın, alan şəxs onu "Material faylı (.json)" ilə əlavə edir.</p></section>`;
+
+/* ---------- storage for materials (IndexedDB) ---------- */
+const DB={db:null,mem:{},tried:false,
+async open(){if(this.tried)return this.db;this.tried=true;try{this.db=await new Promise((res,rej)=>{const r=indexedDB.open('fr-mauger',1);r.onupgradeneeded=()=>{r.result.createObjectStore('mats',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}catch(e){this.db=null}return this.db},
+async all(){const d=await this.open();if(!d)return Object.values(this.mem);return new Promise(res=>{try{const q=d.transaction('mats').objectStore('mats').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])}catch(e){res([])}})},
+async get(id){const d=await this.open();if(!d)return this.mem[id];return new Promise(res=>{try{const q=d.transaction('mats').objectStore('mats').get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}})},
+async put(o){const d=await this.open();if(!d){this.mem[o.id]=o;return}return new Promise(res=>{try{const t=d.transaction('mats','readwrite');t.objectStore('mats').put(o);t.oncomplete=res;t.onerror=res}catch(e){this.mem[o.id]=o;res()}})},
+async del(id){const d=await this.open();if(!d){delete this.mem[id];return}return new Promise(res=>{try{const t=d.transaction('mats','readwrite');t.objectStore('mats').delete(id);t.oncomplete=res;t.onerror=res}catch(e){res()}})}};
+
+/* ---------- translation (free public services, no account) ---------- */
+const TC={};try{Object.assign(TC,JSON.parse(localStorage.getItem('fr-tc')||'{}'))}catch(e){}
+function tcSave(){try{const k=Object.keys(TC);if(k.length>1500)k.slice(0,600).forEach(x=>delete TC[x]);localStorage.setItem('fr-tc',JSON.stringify(TC))}catch(e){}}
+function chunkText(t,max){const out=[];let cur='';for(const p of t.split(/(?<=[.!?\n])\s*/)){if((cur+' '+p).length>max&&cur){out.push(cur);cur=p}else cur=cur?cur+' '+p:p}if(cur)out.push(cur);return out.flatMap(c=>c.length>max?c.match(new RegExp('.{1,'+max+'}','gs')):[c])}
+function localLookup(text,sl){const q=norm(text.trim().replace(/[.!?]$/,''));const hit=dictPool().concat(PHR).find(w=>sl==='az'?norm(w.az).split(/[,/]\s*/).includes(q)||norm(w.az)===q:norm(w.fr.replace(/\s*\([^)]*\)/g,''))===q);return hit?(sl==='az'?hit.fr:hit.az):''}
+async function gtx(text,sl,tl){const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+sl+'&tl='+tl+'&dt=t&q='+encodeURIComponent(text));if(!r.ok)throw new Error('gtx');const j=await r.json();return j[0].map(x=>x[0]).join('')}
+async function mym(text,sl,tl){const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+sl+'|'+tl);const j=await r.json();if(j.responseStatus!==200&&j.responseStatus!=='200')throw new Error('mm');return j.responseData.translatedText}
+async function translate(text,sl,tl){text=String(text).trim();if(!text)return'';const key=sl+'>'+tl+':'+text;if(TC[key])return TC[key];let out='';
+try{const parts=chunkText(text,1500);const res=[];for(const p of parts)res.push(await gtx(p,sl,tl));out=res.join(' ')}catch(e){
+try{const parts=chunkText(text,450);const res=[];for(const p of parts)res.push(await mym(p,sl,tl));out=res.join(' ')}catch(e2){out=''}}
+if(!out){const l=localLookup(text,sl);if(l)return l;throw new Error('offline')}
+TC[key]=out;tcSave();return out}
+async function translateLines(lines,sl,tl){const need=lines.filter(l=>!TC[sl+'>'+tl+':'+l.trim()]);
+if(need.length){try{const joined=need.join('\n');if(joined.length<4500){const r=await gtx(joined,sl,tl);const sp=r.split('\n');if(sp.length===need.length)need.forEach((l,i)=>{TC[sl+'>'+tl+':'+l.trim()]=sp[i].trim()});tcSave()}}catch(e){}}
+const out=[];for(const l of lines){try{out.push(await translate(l,sl,tl))}catch(e){out.push('')}}return out}
+
+/* ---------- translator view ---------- */
+let trDir='az',trLast=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+V.translate=()=>`<section class="card"><h2>Tərcüməçi</h2><p class="sm muted">Söz, cümlə və ya mətn yazın. Fransızca nəticə səslənəcək və oxunuşu göstəriləcək.</p>
+<div class="tabs"><button class="chip ${trDir==='az'?'on':''}" data-trdir="az">Azərbaycanca → Fransızca</button><button class="chip ${trDir==='fr'?'on':''}" data-trdir="fr">Fransızca → Azərbaycanca</button></div>
+<textarea id="trin" placeholder="${trDir==='az'?'Məsələn: Sabah kitabxanaya gedəcəyəm.':'Exemple : Je voudrais un café, s’il vous plaît.'}"></textarea>
+${trDir==='fr'?`<div class="kbd">${'é è ê à â ç ù û î ô œ'.split(' ').map(c=>`<button data-trk="${c}">${c}</button>`).join('')}</div>`:''}
+<div class="grid2" style="margin-top:8px"><button class="btn" data-trgo="1">Tərcümə et</button>${SR?`<button class="btn ghost" data-mic="1">${MIC} Danışın</button>`:`<button class="btn ghost" data-trclear="1">Təmizlə</button>`}</div>
+<div id="trout"></div></section>
+${(S.hist||[]).length?`<section class="card"><div class="row" style="justify-content:space-between"><h3>Son tərcümələr</h3><button class="btn ghost" data-histclr="1">Sil</button></div>${S.hist.slice(0,30).map(h=>`<div class="word"><button class="spk" data-say="${esc(h.fr)}">${SPK}</button><div class="t"><div class="fr">${esc(h.fr)}</div><div class="tr">[${esc(transcribe(h.fr))}]</div><div class="az">${esc(h.az)}</div></div><button class="star ${myHas(h.fr)?'on':''}" data-myadd="${esc(h.fr)}" data-myaz="${esc(h.az)}" aria-label="Sözlərimə əlavə et">+</button></div>`).join('')}</section>`:''}`;
+const myHas=fr=>(S.my||[]).some(w=>w.fr===fr);
+async function doTranslate(){const inp=$('#trin');const out=$('#trout');if(!inp||!out)return;const t=inp.value.trim();if(!t){toast('Əvvəl mətn yazın');return}
+out.innerHTML='<p class="muted">Tərcümə edilir…</p>';const sl=trDir,tl=trDir==='az'?'fr':'az';
+try{const r=await translate(t,sl,tl);const fr=sl==='az'?r:t,az=sl==='az'?t:r;trLast={fr,az};
+S.hist=[{fr,az}].concat((S.hist||[]).filter(h=>h.fr!==fr)).slice(0,60);save();
+out.innerHTML=`<div class="card" style="background:var(--tint);border:0;margin-top:14px"><p class="sm muted" style="margin:0">Fransızca</p><div style="font-size:22px;font-weight:700;line-height:1.3">${esc(fr)}</div><div style="color:var(--red);margin:4px 0">[${esc(transcribe(fr))}]</div><p class="sm muted" style="margin:10px 0 0">Azərbaycanca</p><div style="font-size:18px">${esc(az)}</div>
+<div class="grid3" style="margin-top:12px"><button class="btn" data-say="${esc(fr)}">${SPK} Dinlə</button><button class="btn ghost" data-slow="${esc(fr)}">${SLOW} Yavaş</button><button class="btn ghost" data-myadd="${esc(fr)}" data-myaz="${esc(az)}">+ Sözlərim</button></div>
+<button class="btn ghost w" style="margin-top:8px" data-copy="${esc(fr)}">Kopyala</button></div>`;speak(fr)}
+catch(e){out.innerHTML=`<div class="warn">Tərcümə üçün internet lazımdır. Bağlantını yoxlayın. Tək sözlər lüğətdə internetsiz də axtarılır: <a href="#dict">Lüğət</a>.</div>`}}
+function startMic(){if(!SR)return;try{const r=new SR();r.lang=trDir==='az'?'az-AZ':'fr-FR';r.interimResults=false;r.onresult=e=>{const t=e.results[0][0].transcript;const i=$('#trin');if(i){i.value=t;doTranslate()}};r.onerror=()=>toast('Mikrofon işləmədi. Brauzerə mikrofon icazəsi verin.');r.start();toast('Danışın…')}catch(e){toast('Mikrofon bu rejimdə işləmir')}}
+function addMy(fr,az){S.my=S.my||[];if(myHas(fr)){S.my=S.my.filter(w=>w.fr!==fr);save();toast('Sözlərimdən çıxarıldı');return false}S.my.unshift({fr,az,tr:transcribe(fr),cat:'Mənim sözlərim'});save();toast('Sözlərimə əlavə olundu');return true}
+
+/* ---------- my materials ---------- */
+const MCATS=['Kitablar (PDF)','Xəbərlər və media','Məqalələr və mətnlər','Dialoqlar və danışıq','Dərs vəsaitləri'];
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',PDFW='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+const loaded={};function loadScript(u){if(loaded[u])return loaded[u];return loaded[u]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=()=>{delete loaded[u];rej(new Error('load'))};document.head.appendChild(s)})}
+function splitSent(text){text=text.replace(/\r/g,'').replace(/(\w)-\n(\w)/g,'$1$2').replace(/[ \t]+/g,' ').replace(/\n{2,}/g,'\n\n');
+const paras=text.split(/\n\s*\n/).map(p=>p.replace(/\n/g,' ').trim()).filter(Boolean);const out=[];
+for(const p of paras){const ss=p.split(/(?<=[.!?…»])\s+(?=[«"“A-ZÀ-ÖØ-Þ0-9—–-])/);for(let s of ss){s=s.trim();if(s.length<3||!/[a-zà-ÿ]/i.test(s))continue;if(s.length>320){chunkText(s,280).forEach(c=>out.push(c.trim()))}else out.push(s)}}
+return out}
+const STOP=new Set('le la les un une des de du et à au aux en dans sur sous pour par avec sans ce cet cette ces il elle ils elles je tu nous vous on qui que quoi dont où ne pas plus est sont a ont été être avoir se sa son ses leur leurs mon ma mes ton ta tes notre nos votre vos y lui eux mais ou donc ni car comme si tout tous toute toutes très aussi bien fait faire cela ça ceci celui celle ceux même entre vers chez après avant depuis pendant encore déjà alors ainsi quand moi toi soi peu sa étaient était avait avaient sera seront aura ont une selon lors dont leurs cet the and quelque quelques autre autres deux trois peut doit'.split(' '));
+function lessonWords(sents){const f={};for(const s of sents){for(let w of s.toLowerCase().match(/[a-zàâçéèêëîïôûùüÿœæ'’-]+/g)||[]){w=w.replace(/^(l|d|j|qu|n|s|c|m|t|jusqu|lorsqu)['’]/,'').replace(/^-+|-+$/g,'');if(w.length<3||STOP.has(w))continue;f[w]=(f[w]||0)+1}}
+return Object.entries(f).sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length).slice(0,14).map(x=>x[0])}
+const GRAM=[
+{n:'Passé composé (keçmiş zaman)',u:5,re:/\b(ai|as|a|avons|avez|ont)\s+(\w+é(e?s?)|fini|pris|vu|fait|eu|été|lu|écrit|dit|mis|bu|pu|voulu|su|reçu|connu|ouvert|offert)\b/i,t:'avoir və ya être + participe passé: bitmiş hərəkət.'},
+{n:'Passé composé être ilə',u:5,re:/\b(suis|es|est|sommes|êtes|sont)\s+(allé|venu|arrivé|parti|sorti|entré|resté|tombé|né|mort|devenu|revenu|monté|descendu|rentré|retourné)e?s?\b/i,t:'Hərəkət felləri être ilə, participe mübtəda ilə uzlaşır.'},
+{n:'Futur simple (gələcək)',u:6,re:/\b\w{3,}(erai|eras|era|erons|erez|eront|irai|iras|ira|irons|irez|iront|ra|rons|ront)\b/i,t:'Məsdər + -ai, -as, -a, -ons, -ez, -ont.',not:/\b(vers|terra|extra|ultra|opéra|caméra|cinéma|aura|sera)\b/i},
+{n:'Futur proche (aller + məsdər)',u:6,re:/\b(vais|vas|va|allons|allez|vont)\s+(\w+er|\w+ir|\w+re)\b/i,t:'aller + məsdər: yaxın gələcək.'},
+{n:'Passé récent (venir de)',u:6,re:/\b(viens|vient|venons|venez|viennent)\s+d(e\s|['’])\w+/i,t:'venir de + məsdər: indicə baş verən hərəkət.'},
+{n:'Qayıdış felləri',u:6,re:/\b(me|te|se|s['’]|m['’]|t['’])\s?(\w+e|\w+es|\w+ent|\w+ait|\w+é|est|sont)\b/i,t:'se laver tipli fellər, əvəzlik feldən əvvəl gəlir.'},
+{n:'Imparfait (keçmişdə davam)',u:11,re:/\b\w{3,}(ais|ait|ions|iez|aient)\b/i,not:/^(mais|jamais|français|anglais|fait|lait|frais|palais|parfait|désormais|souhait|portrait|attrait|mauvais|relais|rabais|biais|marais|niais|vrais|épais|avions|questions|nations|régions|millions|opinions|positions|relations|élections|actions|missions|conditions|décisions|négociations|informations|sanctions|discussions|tensions|millions|attentions|émissions|fonctions|situations|populations|organisations|réunions|unions|stations|traditions|ambitions|solutions|raisons|saisons)$/i,t:'Keçmişdə fon, vəziyyət və vərdiş: -ais, -ait, -aient.'},
+{n:'Conditionnel (şərt forması)',u:14,re:/\b\w{3,}(rais|rait|rions|riez|raient)\b/i,t:'Futur kökü + imparfait sonluğu: "edərdi", nəzakətli xahiş.'},
+{n:'si + imparfait → conditionnel',u:14,re:/\bsi\s+\w+\s+\w*(ais|ait|ions|iez|aient)\b/i,t:'Real olmayan şərt cümləsi.'},
+{n:'Plus-que-parfait',u:13,re:/\b(avais|avait|avions|aviez|avaient|étais|était|étions|étiez|étaient)\s+(\w+é|fini|pris|vu|fait|eu|été|lu|écrit|dit|mis|parti|venu|allé|arrivé)e?s?\b/i,t:'Keçmişdə başqa hərəkətdən əvvəl bitmiş hərəkət.'},
+{n:'İnkar (ne … pas / rien / jamais)',u:1,re:/\b(ne|n['’])\s?\w+.*?\b(pas|rien|personne|jamais|plus|aucun|aucune)\b/i,t:'ne … pas felin iki tərəfində durur. rien, personne, jamais inkarın mənasını dəqiqləşdirir.'},
+{n:'Partitiv artikl (du, de la)',u:5,re:/\b(du|de la|de l['’])\s+\w+/i,t:'Miqdarı bilinməyən şeylər: du pain, de l\'eau. Yiyəlik mənasında da işlənir (de + le = du).'},
+{n:'Nisbi əvəzliklər (qui, que, dont, où)',u:11,re:/\w\s+(qui|que|qu['’]|dont|où)\s+\w/i,t:'İki cümləni birləşdirir: qui mübtəda, que tamamlıq, dont "de", où yer və zaman.'},
+{n:'Gérondif (en + -ant)',u:14,re:/\ben\s+\w+ant\b/i,t:'"edərək" mənası: eyni vaxtda baş verən hərəkət.'},
+{n:'Müqayisə (plus / moins / aussi … que)',u:7,re:/\b(plus|moins|aussi)\s+\w+\s+(que|qu['’])/i,t:'Daha, az, eyni dərəcədə müqayisə.'},
+{n:'Üstünlük dərəcəsi (le plus …)',u:7,re:/\b(le|la|les)\s+(plus|moins|meilleur|meilleure|meilleurs)\b/i,t:'"ən" mənası.'},
+{n:'il y a (var)',u:2,re:/\bil y a\b/i,t:'"var" və ya zamanla "… əvvəl": il y a deux ans = iki il əvvəl.'},
+{n:'Vurğulama (c\'est … qui/que)',u:14,re:/\bc['’]est\s+[\w\s]{1,25}\s(qui|que|qu['’])\b/i,t:'Cümlənin bir hissəsini önə çəkmək.'},
+{n:'Passiv (être + participe)',u:12,re:/\b(est|sont|a été|ont été|sera|seront|était|étaient)\s+(\w+é|\w+ée|\w+és|\w+ées)\s+(par|à|dans|en)\b/i,t:'Hərəkət icraçısı par ilə verilir. Xəbər dilində çox işlənir.'}];
+function detectGram(sents){const out=[];for(const g of GRAM){const ex=[];for(const s of sents){const m=s.match(g.re);if(m&&!(g.not&&g.not.test(m[0].split(/\s+/).pop())))ex.push(s);if(ex.length>=2)break}if(ex.length)out.push({g,ex})}return out}
+const TYPENOTE={'Xəbərlər və media':'Xəbər dilində passiv quruluşlar, uzun nisbi cümlələr və rəsmi sözlər çoxdur. Başlığı və ilk cümləni diqqətlə oxuyun: əsas fikir orada olur. Tarixlərə, rəqəmlərə və ölkə adlarına fikir verin.','Kitablar (PDF)':'Kitabı hissə-hissə oxuyun. Hər gün bir dərs kifayətdir. Əvvəl dinləyin, sonra tərcüməyə baxın, sonra ucadan oxuyun.','Dialoqlar və danışıq':'Dialoqu rollara bölüb ucadan oxuyun. Danışıq dilində sual çox vaxt intonasiya ilə verilir.'};
+const LSIZE=8;
+function newId(){return 'm'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+
+V.library=()=>`<section class="card hero"><h1>Mənim materiallarım</h1><p>PDF kitab, xəbər, məqalə və ya istənilən fransız mətnini əlavə edin. Tətbiq onu dərslərə bölür və müəllim kimi öyrədir.</p><a class="btn" href="#add">+ Material əlavə et</a></section><div id="libl"><p class="muted">Yüklənir…</p></div>`;
+async function renderLib(){const el=$('#libl');if(!el)return;const all=(await DB.all()).sort((a,b)=>b.created-a.created);
+if(!all.length){el.innerHTML=`<section class="card"><h3>Hələ material yoxdur</h3><p class="muted">Bunları əlavə edə bilərsiniz:</p><ul><li>fransızca PDF kitab və ya dərslik (mətnli və ya skan)</li><li>Le Monde, France 24, RFI kimi saytlardan xəbər mətni (mətni kopyalayıb yapışdırın)</li><li>məqalə, dialoq, məktub</li><li>müəllimin göndərdiyi material faylı (.json)</li></ul></section>`;return}
+const cats=[...new Set(all.map(m=>m.cat))];
+el.innerHTML=cats.map(c=>`<div class="sec-t"><h2>${esc(c)}</h2><span class="sm muted">${all.filter(m=>m.cat===c).length}</span></div>${all.filter(m=>m.cat===c).map(m=>{const L=Math.ceil(m.sents.length/LSIZE);const d=Object.keys(m.done||{}).length;return `<section class="card"><a class="unit" href="#mat-${m.id}"><span class="n" style="background:${c.startsWith('Xəbər')?'#d62839':'#0f3a8a'}">${esc((m.title||'?').trim()[0].toUpperCase())}</span><span style="flex:1"><b>${esc(m.title)}</b><br><span class="sm muted">${L} dərs · ${m.sents.length} cümlə · ${d} dərs keçildi</span></span></a><div class="bar" style="margin-top:10px"><i style="width:${L?d/L*100:0}%"></i></div></section>`}).join('')}`).join('')}
+
+let addSrc='pdf',pendingPdf=null;
+V.add=()=>`<section class="card"><h2>Yeni material</h2>
+<label class="sm muted" for="mtitle">Ad</label><input type="text" id="mtitle" placeholder="Məsələn: Le Monde, 28 noyabr" autocomplete="off">
+<label class="sm muted" for="mcat" style="display:block;margin-top:10px">Kateqoriya</label><select id="mcat">${MCATS.concat(customCats()).map(c=>`<option>${esc(c)}</option>`).join('')}<option value="__new">+ Yeni kateqoriya…</option></select>
+<input type="text" id="mcatnew" placeholder="Yeni kateqoriyanın adı" style="margin-top:8px;display:none">
+<div class="tabs" style="margin-top:14px">${[['pdf','PDF faylı'],['txt','Mətn yapışdır'],['file','.txt faylı'],['json','Material faylı (.json)']].map(t=>`<button class="${addSrc===t[0]?'on':''}" data-asrc="${t[0]}">${t[1]}</button>`).join('')}</div>
+${addSrc==='pdf'?`<input type="file" id="mfile" accept="application/pdf,.pdf"><p class="sm muted">Mətnli PDF dərhal oxunur. Skan PDF-də mətn tapılmasa, səhifələri şəkildən tanıma (OCR) təklif olunacaq.</p>`:
+addSrc==='txt'?`<textarea id="mtext" placeholder="Fransız mətnini buraya yapışdırın (xəbər, məqalə, dialoq…)" style="min-height:200px"></textarea>`:
+addSrc==='file'?`<input type="file" id="mfile" accept=".txt,text/plain">`:`<input type="file" id="mfile" accept=".json,application/json"><p class="sm muted">Başqasının "Paylaş" ilə göndərdiyi material faylı.</p>`}
+<button class="btn w" style="margin-top:12px" data-mgo="1">Əlavə et və dərslərə böl</button><div id="mprog"></div></section>`;
+function customCats(){return (S.mcats||[]).filter(c=>!MCATS.includes(c))}
+async function saveMat(text,title,cat){const sents=splitSent(text);if(sents.length<1){$('#mprog').innerHTML='<div class="warn">Mətndə fransız cümləsi tapılmadı.</div>';return}
+const m={id:newId(),title:title||sents[0].slice(0,40),cat,created:Date.now(),sents,tr:{},wtr:{},done:{}};await DB.put(m);
+if(!MCATS.includes(cat)){S.mcats=[...new Set((S.mcats||[]).concat(cat))];save()}addXP(3);location.hash='#mat-'+m.id}
+async function doAdd(){const pr=$('#mprog');let title=($('#mtitle')||{}).value||'';let cat=$('#mcat').value;if(cat==='__new')cat=($('#mcatnew').value||'').trim()||'Digər';
+try{if(addSrc==='txt'){const t=$('#mtext').value;if(!t.trim()){toast('Mətn yapışdırın');return}await saveMat(t,title.trim(),cat);return}
+const f=($('#mfile')||{}).files&&$('#mfile').files[0];if(!f){toast('Fayl seçin');return}if(!title.trim())title=f.name.replace(/\.[^.]+$/,'');
+if(addSrc==='file'){await saveMat(await f.text(),title,cat);return}
+if(addSrc==='json'){const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.sents))throw new Error('json');o.id=newId();o.done={};o.created=Date.now();o.tr=o.tr||{};o.wtr=o.wtr||{};await DB.put(o);location.hash='#mat-'+o.id;return}
+pr.innerHTML='<p class="muted">PDF oxunur…</p>';await loadScript(PDFJS);const L=window.pdfjsLib;L.GlobalWorkerOptions.workerSrc=PDFW;
+const pdf=await L.getDocument({data:await f.arrayBuffer()}).promise;const pages=[];
+for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const c=await pg.getTextContent();pages.push(c.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join(''));if(i%5===0||i===pdf.numPages)pr.innerHTML=`<p class="muted">Səhifə ${i} / ${pdf.numPages}</p><div class="bar"><i style="width:${i/pdf.numPages*100}%"></i></div>`}
+const text=pages.join('\n\n');const letters=(text.match(/[a-zà-ÿ]/gi)||[]).length;
+if(letters>pdf.numPages*80){await saveMat(text,title,cat);return}
+pendingPdf={pdf,title,cat,text};const n=pdf.numPages;
+pr.innerHTML=`<div class="warn"><b>Bu PDF skan şəklindədir, mətni yoxdur.</b> Səhifələri şəkildən tanıya bilərəm (OCR). Bu, hər səhifə üçün 5–15 saniyə çəkir və internet tələb edir. Bir dəfədə 30-a qədər səhifə seçin.</div>
+<div class="grid2"><label class="sm">Səhifədən<input type="number" id="ocrA" min="1" max="${n}" value="1"></label><label class="sm">Səhifəyə<input type="number" id="ocrB" min="1" max="${n}" value="${Math.min(n,10)}"></label></div><button class="btn w red" style="margin-top:10px" data-ocr="1">Səhifələri tanı (OCR)</button>`}
+catch(e){pr.innerHTML=`<div class="warn">Fayl oxunmadı. ${addSrc==='pdf'?'PDF oxuyucu yüklənmədi (internet lazımdır) və ya fayl zədəlidir.':'Faylın formatını yoxlayın.'}</div>`}}
+async function doOCR(){const pr=$('#mprog');const P=pendingPdf;if(!P)return;let a=Math.max(1,+$('#ocrA').value||1),b=Math.min(P.pdf.numPages,+$('#ocrB').value||a);if(b<a)[a,b]=[b,a];if(b-a>29)b=a+29;
+try{pr.innerHTML='<p class="muted">Tanıma modulu yüklənir…</p>';await loadScript(TESS);const w=await Tesseract.createWorker('fra');const out=[];
+for(let i=a;i<=b;i++){pr.innerHTML=`<p class="muted">Səhifə ${i} tanınır (${i-a+1} / ${b-a+1})…</p><div class="bar"><i style="width:${(i-a)/(b-a+1)*100}%"></i></div>`;
+const pg=await P.pdf.getPage(i);const vp=pg.getViewport({scale:2});const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;const r=await w.recognize(cv);out.push(r.data.text)}
+await w.terminate();await saveMat(out.join('\n\n'),P.title+(a===1&&b===P.pdf.numPages?'':` (səh. ${a}–${b})`),P.cat)}
+catch(e){pr.innerHTML='<div class="warn">Tanıma alınmadı. İnternet bağlantısını yoxlayın və ya daha az səhifə seçin.</div>'}}
+
+async function renderMat(id){const el=$('#main');const m=await DB.get(id);if(!m){el.innerHTML='<section class="card"><p>Material tapılmadı.</p><a class="btn" href="#library">Materiallarım</a></section>';return}
+$('#ttl').textContent=m.title;const L=Math.ceil(m.sents.length/LSIZE);const d=Object.keys(m.done||{}).length;const nxt=[...Array(L).keys()].find(k=>!m.done[k]);const g=detectGram(m.sents.slice(0,400));
+el.innerHTML=`<section class="card hero"><span class="badge" style="background:rgba(255,255,255,.18);color:#fff">${esc(m.cat)}</span><h1 style="margin-top:10px;font-size:clamp(24px,6vw,34px)">${esc(m.title)}</h1><p>${L} dərs · ${m.sents.length} cümlə · ${d} dərs keçildi</p><a class="btn" href="#les-${m.id}-${nxt==null?0:nxt}">${nxt==null?'Təkrar et':d?'Davam et: dərs '+(nxt+1):'Başla: dərs 1'}</a></section>
+<div class="teach"><span class="av">M</span><p>${esc(TYPENOTE[m.cat]||'Hər dərsdə 8 cümlə var. Əvvəl dinləyin, sonra tərcüməyə baxın, sözləri öyrənin, ucadan oxuyun və testi yazın. Testdən 70% və yuxarı yığanda dərs keçilmiş sayılır.')}</p></div>
+${g.length?`<section class="card"><h3>Bu materialda rast gələcəyiniz qrammatika</h3>${g.map(x=>`<a class="word" style="text-decoration:none;color:inherit" href="#unit-${x.g.u}"><span class="badge">B${x.g.u}</span><span class="t"><b>${esc(x.g.n)}</b><br><span class="sm muted">${esc(x.g.t)}</span></span></a>`).join('')}</section>`:''}
+<section class="card"><h3>Dərslər</h3><ol class="path">${[...Array(L).keys()].map(k=>`<li><span class="dot ${m.done[k]?'ok':k===nxt?'now':''}">${m.done[k]?'✓':k+1}</span><a href="#les-${m.id}-${k}"><b>Dərs ${k+1}</b><br><span class="sm muted">${esc(m.sents[k*LSIZE].slice(0,70))}${m.sents[k*LSIZE].length>70?'…':''}</span></a></li>`).join('')}</ol></section>
+<div class="grid2"><button class="btn ghost" data-mexport="${m.id}">Paylaş (fayl)</button><button class="btn ghost" data-mdel="${m.id}">Sil</button></div><div id="mdelc"></div>`}
+
+let lesTab='text';
+async function renderLes(id,k){const el=$('#main');const m=await DB.get(id);if(!m){el.innerHTML='<section class="card"><p>Material tapılmadı.</p></section>';return}
+const L=Math.ceil(m.sents.length/LSIZE);k=Math.max(0,Math.min(L-1,k));const ss=m.sents.slice(k*LSIZE,(k+1)*LSIZE);$('#ttl').textContent='Dərs '+(k+1)+' / '+L;
+const words=lessonWords(ss);const tabs=[['text','Mətn'],['words','Sözlər'],['teach','Müəllim'],['test','Test']];
+let body='';
+if(lesTab==='text')body=`<section class="card"><div class="row" style="justify-content:space-between"><h3>Oxu və dinlə</h3><button class="btn ghost" data-trall="1">Hamısını tərcümə et</button></div>
+${ss.map((s,i)=>{const gi=k*LSIZE+i;const t=m.tr[gi];return `<div class="ex" data-say="${esc(s)}" style="cursor:pointer"><span class="spk">${SPK}</span><span style="flex:1"><span class="fr">${esc(s)}</span><br><span class="tr">[${esc(transcribe(s))}]</span><br>${t?`<span class="az">${esc(t)}</span>`:`<button class="chip" data-trs="${gi}" style="margin-top:4px;min-height:34px">Tərcümə</button>`}</span></div>`}).join('')}</section>`;
+if(lesTab==='words')body=`<section class="card"><div class="row" style="justify-content:space-between"><h3>Dərsin sözləri</h3><button class="btn ghost" data-wtr="1">Mənalarını göstər</button></div>${words.map(w=>`<div class="word"><button class="spk" data-say="${esc(w)}">${SPK}</button><div class="t"><div class="fr">${esc(w)}</div><div class="tr">[${esc(transcribe(w))}]</div><div class="az">${esc(m.wtr[w]||'')}</div></div>${m.wtr[w]?`<button class="star ${myHas(w)?'on':''}" data-myadd="${esc(w)}" data-myaz="${esc(m.wtr[w])}" aria-label="Sözlərimə əlavə et">+</button>`:''}</div>`).join('')}
+${words.filter(w=>m.wtr[w]).length>=4?`<button class="btn w" style="margin-top:12px" data-lcards="1">Bu sözləri kartlarla öyrən</button>`:''}</section>`;
+if(lesTab==='teach'){const g=detectGram(ss);body=`<section class="card"><div class="teach"><span class="av">M</span><p>Bu dərsdə ${ss.length} cümlə və ${words.length} əsas söz var. Belə işləyin: 1) "Səsli dərs" ilə hər cümləni iki dəfə dinləyin. 2) Tərcüməyə baxın. 3) Sözləri öyrənin. 4) Hər cümləni ucadan oxuyun, son hecanı vurğulayın. 5) Testi yazın.</p></div>
+${g.length?g.map(x=>`<div class="rule" style="margin-top:14px"><h3>${esc(x.g.n)}</h3><p style="margin:6px 0" class="sm">${esc(x.g.t)} Ətraflı qayda: <a href="#unit-${x.g.u}">Bölmə ${x.g.u}</a>.</p>${x.ex.map(s=>exRow(s,'nümunə bu mətndən')).join('')}</div>`).join(''):'<p class="muted">Bu dərsdə xüsusi qrammatik quruluş aşkarlanmadı. Diqqəti sözlərə və tələffüzə verin.</p>'}</section>`}
+if(lesTab==='test')body='<div id="quiz"></div>';
+el.innerHTML=`<section class="card hero" style="padding:16px"><span class="badge" style="background:rgba(255,255,255,.18);color:#fff">${esc(m.title)}</span><h2 style="margin:8px 0 12px">Dərs ${k+1}${m.done[k]?' ✓':''}</h2><button class="btn" data-play="les">${SPK} Səsli dərs</button></section>
+<div class="tabs">${tabs.map(t=>`<button class="${t[0]===lesTab?'on':''}" data-ltab="${t[0]}">${t[1]}</button>`).join('')}</div>${body}
+<div class="grid2" style="margin-top:6px">${k>0?`<a class="btn ghost" href="#les-${m.id}-${k-1}">← Əvvəlki</a>`:'<span></span>'}${k<L-1?`<a class="btn ghost" href="#les-${m.id}-${k+1}">Növbəti →</a>`:`<a class="btn ghost" href="#mat-${m.id}">Materiala qayıt</a>`}</div>`;
+CUR={m,k,ss,words};
+if(lesTab==='test')startQuiz(matItems(m,ss,words),'m:'+m.id+':'+k,'Dərs '+(k+1)+' testi','#quiz')}
+let CUR=null;
+function matItems(m,ss,words){const items=[];const cand=shuffle(ss.filter(s=>s.split(' ').length>=4));
+for(const s of cand.slice(0,5)){const ws=(s.match(/[A-Za-zÀ-ÿœ'’-]+/g)||[]).filter(w=>words.includes(w.toLowerCase())||(w.length>4&&!STOP.has(w.toLowerCase())));if(!ws.length)continue;const target=ws[Math.random()*ws.length|0];
+const others=shuffle(words.filter(w=>w!==target.toLowerCase())).slice(0,3);if(others.length<3)continue;const opts=shuffle([target].concat(others));
+items.push({q:s.replace(target,'_____'),o:opts,a:opts.indexOf(target),e:'Mətndə: '+s,say:s})}
+const long=shuffle(ss.filter(s=>s.length>15));if(long.length>=4){for(const s of long.slice(0,2)){const ds=shuffle(long.filter(x=>x!==s)).slice(0,3);const opts=shuffle([s].concat(ds));items.push({listen:s,o:opts.map(x=>x.length>110?x.slice(0,108)+'…':x),a:opts.indexOf(s),say:s})}}
+const tw=words.filter(w=>m.wtr[w]);if(tw.length>=4){for(const w of shuffle(tw).slice(0,3)){const ds=shuffle(tw.filter(x=>x!==w)).slice(0,3);const opts=shuffle([w].concat(ds));items.push({q:w,qsay:w,hint:'['+transcribe(w)+']',o:opts.map(x=>m.wtr[x]),a:opts.indexOf(w),say:w})}}
+const short=ss.filter(s=>s.split(' ').length<=7&&s.split(' ').length>=2);if(short.length){const s=short[0].replace(/[.!?…]+$/,'');items.push({type:'write',listen:s,hint:'Eşitdiyiniz cümləni yazın',ansT:s,say:s})}
+return items.length?items:[{q:'Bu dərs test üçün çox qısadır. Mətni dinləyin və növbəti dərsə keçin.',o:['Oldu'],a:0}]}
+async function lesTranslateAll(){const {m,k,ss}=CUR;toast('Tərcümə edilir…');const res=await translateLines(ss,'fr','az');let ok=0;res.forEach((r,i)=>{if(r){m.tr[k*LSIZE+i]=r;ok++}});await DB.put(m);if(!ok)toast('Tərcümə üçün internet lazımdır');renderLes(m.id,k)}
+async function lesTranslateOne(gi){const {m,k}=CUR;try{m.tr[gi]=await translate(m.sents[gi],'fr','az');await DB.put(m);renderLes(m.id,k)}catch(e){toast('Tərcümə üçün internet lazımdır')}}
+async function lesWordsTr(){const {m,k,words}=CUR;toast('Mənalar gətirilir…');const need=words.filter(w=>!m.wtr[w]);const res=await translateLines(need,'fr','az');need.forEach((w,i)=>{if(res[i])m.wtr[w]=res[i]});await DB.put(m);if(need.length&&!res.some(Boolean))toast('İnternet lazımdır');renderLes(m.id,k)}
+async function exportMat(id){const m=await DB.get(id);if(!m)return;const data=JSON.stringify({title:m.title,cat:m.cat,sents:m.sents,tr:m.tr,wtr:m.wtr});const name=(m.title||'material').replace(/[^\wəğıöüşçƏĞİÖÜŞÇ-]+/g,'_').slice(0,40)+'.json';
+const file=new File([data],name,{type:'application/json'});
+try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:m.title});return}}catch(e){}
+try{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Fayl yükləndi: '+name)}catch(e){toast('Bu rejimdə fayl yükləmək olmur')}}
+
+/* ---------- install (PWA) ---------- */
+let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.querySelectorAll('[data-install]').forEach(b=>b.hidden=false)});
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+
+/* ---------- router ---------- */
+const TITLES={home:'Fransız dili müəllimi',lessons:'Dərslər',dict:'Lüğət',verbs:'Fellər',practice:'Məşq',alphabet:'Əlifba',sounds:'Tələffüz',numbers:'Rəqəmlər',phrases:'İfadələr',tool:'Tələffüz aləti',settings:'Ayarlar',install:'Telefona yüklə',translate:'Tərcüməçi',library:'Materiallarım',add:'Yeni material',final:'Yekun test',mix:'Qarışıq test',cards:'Kartlar'};
+function route(){stopAll();const h=(location.hash||'#home').slice(1)||'home';const main=$('#main');let nav=h,title=TITLES[h]||'';let m;
+if((m=h.match(/^unit-(\d+)$/))){main.innerHTML=V.unit(+m[1]);title='Bölmə '+m[1];nav='lessons';if((unitTab[+m[1]]||'rules')==='test')startQuiz(bookItems(UNITS[+m[1]-1].qs),'unit-'+m[1],'Bölmə '+m[1]+' testi','#quiz')}
+else if((m=h.match(/^test-(\d+)$/))){const u=UNITS[+m[1]-1];main.innerHTML='';startQuiz(bookItems(u.qs),'unit-'+u.n,'Bölmə '+u.n+' testi');title='Bölmə '+u.n+' testi';nav='practice'}
+else if(h==='final'){startQuiz(bookItems(FINAL),'final','Yekun test');nav='practice'}
+else if(h==='mix'){startQuiz(shuffle(bookItems(UNITS.flatMap(u=>u.qs))).slice(0,15),null,'Qarışıq test');nav='practice'}
+else if(h==='cards'||(m=h.match(/^cards-u(\d+)$/))){if(m){startCards(UNITS[+m[1]-1].words,'Bölmə '+m[1]+' sözləri');title='Kartlar'}else startCards(srcWords(pSrc),'Kartlar');nav='practice'}
+else if((m=h.match(/^mat-(m[a-z0-9]+)$/))){main.innerHTML='<p class="muted">Yüklənir…</p>';renderMat(m[1]);nav='lessons';title='Material'}
+else if((m=h.match(/^les-(m[a-z0-9]+)-(\d+)$/))){main.innerHTML='<p class="muted">Yüklənir…</p>';renderLes(m[1],+m[2]);nav='lessons';title='Dərs'}
+else if(V[h]&&!['unit'].includes(h)){main.innerHTML=V[h]();if(['alphabet','sounds','numbers','phrases','tool','settings','install','translate','library','add'].includes(h))nav=['tool','settings','install','translate'].includes(h)?'home':'lessons'}
+else{main.innerHTML=V.home();nav='home';title=TITLES.home}
+$('#ttl').textContent=title;$('#back').style.visibility=h==='home'||!location.hash?'hidden':'visible';
+document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===nav));
+if(h==='dict')renderDict();if(h==='library')renderLib();if(deferredPrompt)document.querySelectorAll('[data-install]').forEach(b=>b.hidden=false);if(h==='tool')renderTool();if(h==='numbers')showNum();
+if(!/^(test|final|mix|cards|les)/.test(h)&&!(m&&/^unit/.test(h)&&unitTab[+m[1]]==='test'))window.scrollTo(0,0)}
+function showNum(){const i=$('#numin'),o=$('#numout');if(!i||!o)return;let n=Math.max(0,Math.min(100,parseInt(i.value)||0));const[w,t]=num(n);o.innerHTML=`<div class="row" style="flex-wrap:nowrap"><button class="spk" data-say="${esc(w)}" style="width:56px;height:56px">${SPK}</button><div><div class="big">${n}</div><div style="font-size:20px;font-weight:600">${esc(w)}</div><div style="color:var(--red)">[${esc(t)}]</div></div></div>`}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-say],tr,a');if(!t)return;const d=t.dataset;
+if(d.install){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;document.querySelectorAll('[data-install]').forEach(b=>b.hidden=true)})}return}
+if(d.trdir){trDir=d.trdir;route();return}
+if(d.trgo){doTranslate();return}
+if(d.trk){const i=$('#trin');if(i){i.value+=d.trk;i.focus()}return}
+if(d.mic){startMic();return}
+if(d.trclear){$('#trin').value='';$('#trout').innerHTML='';return}
+if(d.histclr){S.hist=[];save();route();return}
+if(d.myadd!==undefined){const on=addMy(d.myadd,d.myaz||'');if(t.classList.contains('star'))t.classList.toggle('on',on);return}
+if(d.copy!==undefined){try{navigator.clipboard.writeText(d.copy).then(()=>toast('Kopyalandı'),()=>toast('Kopyalamaq olmadı'))}catch(e){toast('Kopyalamaq olmadı')}return}
+if(d.asrc){addSrc=d.asrc;const keep=[($('#mtitle')||{}).value,($('#mcat')||{}).value];route();if($('#mtitle'))$('#mtitle').value=keep[0]||'';return}
+if(d.mgo){doAdd();return}
+if(d.ocr){doOCR();return}
+if(d.mexport){exportMat(d.mexport);return}
+if(d.mdel){$('#mdelc').innerHTML=`<p>Material silinsin?</p><div class="grid2"><button class="btn red" data-mdel2="${d.mdel}">Bəli, sil</button><button class="btn ghost" data-reset3x="1">Xeyr</button></div>`;return}
+if(d.mdel2){DB.del(d.mdel2).then(()=>{location.hash='#library'});return}
+if(d.reset3x){$('#mdelc').innerHTML='';return}
+if(d.ltab){lesTab=d.ltab;renderLes(CUR.m.id,CUR.k);return}
+if(d.trall){lesTranslateAll();return}
+if(d.trs!==undefined){lesTranslateOne(+d.trs);return}
+if(d.wtr){lesWordsTr();return}
+if(d.lcards){const w=CUR.words.filter(x=>CUR.m.wtr[x]).map(x=>({fr:x,az:CUR.m.wtr[x],tr:transcribe(x),cat:CUR.m.title}));startCards(w,'Dərs '+(CUR.k+1)+' sözləri');window.scrollTo(0,0);return}
+if(d.fav!==undefined){S.fav[d.fav]?delete S.fav[d.fav]:S.fav[d.fav]=1;save();t.classList.toggle('on');return}
+if(d.say!==undefined){speak(d.say);return}
+if(d.slow!==undefined){speak(d.slow,Math.max(.4,S.rate*.6));return}
+if(d.seq!==undefined){const parts=d.seq.split('||');playList(parts.map(p=>({t:p})),true);return}
+if(d.play==='les'){if(lesTab!=='text'){lesTab='text';renderLes(CUR.m.id,CUR.k).then(()=>document.querySelector('[data-play]').click());return}playList([...document.querySelectorAll('#main .ex')].map(el=>({t:el.dataset.say,el})));return}
+if(d.play==='unit'){const items=[...document.querySelectorAll('#main .ex')].map(el=>({t:el.dataset.say,el}));if(!items.length){unitTab[+location.hash.slice(6)]='rules';route();setTimeout(()=>document.querySelector('[data-play]').click(),50);return}playList(items);return}
+if(d.utab){unitTab[+d.u]=d.utab;route();if(d.utab==='test'){const q=$('#quiz');q&&q.scrollIntoView({block:'start'})}return}
+if(d.opt!==undefined){answer(+d.opt);return}
+if(d.check){checkWrite();return}
+if(d.k){const i=$('#wans');if(i){i.value+=d.k;i.focus()}return}
+if(d.next){QZ.i++;QZ.ans=null;drawQuiz();const h=$(QZ.host);if(QZ.host!=='#main'&&h)h.scrollIntoView({block:'start'});else window.scrollTo(0,0);return}
+if(d.again){if(!QZ.id)QZ.items=shuffle(QZ.items);QZ.i=0;QZ.ok=0;QZ.ans=null;drawQuiz();return}
+if(d.done){S.done[d.done]=1;addXP(5);const i=STEPS.findIndex(s=>s.id===d.done);location.hash='#'+(STEPS[i+1]||STEPS[0]).id;return}
+if(d.dc!==undefined){dictC=d.dc;document.querySelectorAll('[data-dc]').forEach(b=>b.classList.toggle('on',b.dataset.dc===dictC));renderDict();return}
+if(d.verb!==undefined){curVerb=+d.verb;route();return}
+if(d.mode){const w=srcWords(pSrc);if(w.length<4){toast('Bu mənbədə azı 4 söz olmalıdır');return}
+if(d.mode==='cards'){location.hash='#cards';return}
+if(d.mode==='sp'){startSpeak(w);return}
+const names={fa:'Fransızca → Azərbaycanca',af:'Azərbaycanca → Fransızca',lis:'Dinlə və seç',dic:'Diktant'};startQuiz(wordItems(w,d.mode,10),null,names[d.mode]);window.scrollTo(0,0);return}
+if(d.know!==undefined){const w=FC.L[FC.i];S.box[w.fr]=d.know==='1'?Math.min(5,(S.box[w.fr]||0)+1):0;if(d.know==='1'){FC.know++;addXP(1)}save();FC.i++;FC.flip=false;drawCards();return}
+if(d.cagain){FC.i=0;FC.know=0;FC.flip=false;drawCards();return}
+if(d.spnext){SP.i++;drawSpeak();return}
+if(d.tool){const t=($('#tin')||{}).value||'';if(!t.trim()){toast('Əvvəl mətn yazın');return}speak(t,d.tool==='s'?Math.max(.4,S.rate*.6):S.rate);return}
+if(d.tk){const i=$('#tin');if(i){i.value+=d.tk;i.focus();renderTool()}return}
+if(d.reset){$('#rconf').innerHTML='<p>Bütün nəticələr silinsin?</p><div class="grid2"><button class="btn red" data-reset2="1">Bəli, sil</button><button class="btn ghost" data-reset3="1">Xeyr</button></div>';return}
+if(d.reset2){S={done:{},best:{},box:{},fav:{},rate:S.rate,voice:S.voice,xp:0,day:'',streak:0};save();toast('Sıfırlandı');route();return}
+if(d.reset3){$('#rconf').innerHTML='';return}
+});
+document.addEventListener('click',e=>{if(e.target.closest('#fl')){FC.flip=!FC.flip;$('#fl').classList.toggle('flip',FC.flip)}});
+document.addEventListener('input',e=>{const t=e.target;
+if(t.id==='dq'){dictQ=t.value;renderDict()}
+if(t.id==='tin')renderTool();
+if(t.id==='numin')showNum();
+if(t.id==='rate'){S.rate=+t.value;$('#rv').textContent=S.rate.toFixed(2);save()}});
+document.addEventListener('change',e=>{const t=e.target;
+if(t.id==='vsel'){S.voice=t.value;save();loadVoices();speak('Bonjour, je suis votre professeur.')}
+if(t.id==='psrc'){pSrc=t.value}
+if(t.id==='mcat'){$('#mcatnew').style.display=t.value==='__new'?'block':'none'}});
+$('#back').onclick=()=>{if(history.length>1)history.back();else location.hash='#home'};
+$('#stopb').onclick=stopAll;
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
