@@ -1,0 +1,39 @@
+name: GeoPulse avtomatik yeniləmə
+on:
+  schedule:
+    - cron: '43 2 * * *'   # 06:43 Bakı
+    - cron: '30 12 * * *'  # 16:30 Bakı
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/geopulse_update.py', '.github/workflows/geopulse.yml']
+permissions:
+  contents: write
+concurrency:
+  group: geopulse
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Xəbərləri yığ və tərcümə et
+        run: python scripts/geopulse_update.py
+      - name: Dəyişiklikləri yaz
+        run: |
+          git config user.name "GeoPulse bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add geopulse/data
+          if git diff --cached --quiet; then echo "Dəyişiklik yoxdur"; exit 0; fi
+          git commit -m "GeoPulse: $(TZ=Asia/Baku date '+%d.%m.%Y %H:%M') buraxılışı"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
+      - name: Telefona bildiriş (ntfy)
+        if: always()
+        continue-on-error: true
+        run: |
+          MSG=$( [ -f notify.txt ] && cat notify.txt || echo "GeoPulse yeniləməsi alınmadı, köhnə buraxılış qalır" )
+          curl -s -H "Title: GeoPulse Daily" -H "Click: https://azizalibeyli-design.github.io/Frans-z-dili-m-lliml-ri-/geopulse/" -d "$MSG" https://ntfy.sh/geopulse-aziz-fdf20b6a
