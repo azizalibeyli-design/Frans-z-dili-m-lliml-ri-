@@ -1,5 +1,5 @@
-const V='geopulse-v2';
-const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','lib/d3.min.js','lib/topojson-client.min.js','lib/countries-110m.json','data/latest.json','data/archive/index.json'];
+const V='geopulse-v3';
+const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png','lib/d3.min.js','lib/topojson-client.min.js','lib/countries-110m.json','lib/pdf.min.js','lib/pdf.worker.min.js','data/latest.json','data/archive/index.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('geopulse-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

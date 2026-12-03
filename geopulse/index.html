@@ -46,6 +46,7 @@ main{padding:12px 16px 40px;max-width:900px;margin:0 auto}
 .ic:focus-visible,.btn:focus-visible,nav button:focus-visible{outline:2px solid var(--acc)}
 .empty{color:var(--mute);text-align:center;padding:30px 10px}
 .sec{font:600 13px system-ui;color:var(--mute);margin:18px 0 8px}
+.w{cursor:pointer;border-radius:3px}.w:hover{background:var(--line)}[hidden]{display:none!important}
 .gl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .gl .card b{font-size:16px}
 footer{font-size:12px;color:var(--mute);padding:0 16px 30px;max-width:900px;margin:0 auto}
@@ -66,12 +67,37 @@ footer{font-size:12px;color:var(--mute);padding:0 16px 30px;max-width:900px;marg
   <button class="btn" id="speak">Səsləndir</button>
 </div>
 <main id="list"></main>
+<section id="lessons" hidden style="padding:0 16px 40px;max-width:900px;margin:0 auto">
+  <div class="card">
+    <h3>Dərslərim</h3>
+    <p class="sum">PDF dərslik, məqalə və ya kitab əlavə edin. Fayl yalnız telefonunuzda saxlanır, internetsiz oxunur və səsləndirilir. Sözə toxunanda tərcüməsi çıxır (tərcümə üçün internet lazımdır).</p>
+    <div class="row"><label class="btn" style="cursor:pointer">PDF əlavə et<input id="pdfIn" type="file" accept="application/pdf" multiple hidden></label>
+    <select id="lang" class="btn" aria-label="Kitabın dili"><option value="en">İngiliscə</option><option value="fr">Fransızca</option><option value="ru">Rusca</option><option value="tr">Türkcə</option><option value="az">Azərbaycanca</option></select>
+    <span id="pdfMsg"></span></div>
+  </div>
+  <div id="books"></div>
+  <div id="reader" hidden class="card">
+    <div class="row" style="margin:0 0 8px"><button class="btn" id="back">← Siyahı</button><b id="bkTitle" style="flex:1"></b></div>
+    <div class="row"><button class="btn" id="prev">‹</button><span id="pg"></span><button class="btn" id="next">›</button><span style="flex:1"></span><button class="btn" id="readPg">🔊 Oxu</button><button class="btn" id="stopPg">■</button></div>
+    <div class="row"><span>Sürət</span><input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9" style="flex:1;max-width:180px"></div>
+    <div id="pgText" style="font-size:18px;line-height:1.75;margin-top:12px;white-space:pre-wrap"></div>
+    <div id="tr" class="card" hidden style="position:sticky;bottom:10px;margin-top:10px;box-shadow:0 6px 24px #0003"></div>
+    <details style="margin-top:12px"><summary class="btn" style="display:inline-block">Gemini müəllim (pulsuz)</summary>
+      <p class="sum">Bu səhifəni izah edir, lüğət və suallar hazırlayır. Google AI Studio açarınızı bir dəfə yazın, yalnız bu telefonda saxlanır.</p>
+      <div class="row"><input id="gkey" type="password" placeholder="Gemini API açarı" style="flex:1;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)"><button class="btn" id="gsave">Saxla</button></div>
+      <div class="row"><button class="btn" data-g="explain">Azərbaycanca izah et</button><button class="btn" data-g="vocab">Lüğət çıxar</button><button class="btn" data-g="quiz">5 sual ver</button></div>
+      <div id="gout" style="white-space:pre-wrap;margin-top:8px"></div>
+    </details>
+  </div>
+  <div id="vocab"></div>
+</section>
 <footer id="foot"></footer>
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
+<script src="lib/pdf.min.js"></script>
 <script>
 {
-const TABS=[["briefs","Təhlil"],["world","Dünya"],["neighbours","Azərbaycan və qonşular"],["domestic","Daxili gündəm"],["thinktanks","Think tank"],["polls","Sorğular"],["posts","X paylaşımları"],["glossary","Lüğət"],["favs","Seçilmişlər"]];
+const TABS=[["briefs","Təhlil"],["world","Dünya"],["neighbours","Azərbaycan və qonşular"],["domestic","Daxili gündəm"],["thinktanks","Think tank"],["polls","Sorğular"],["posts","X paylaşımları"],["glossary","Lüğət"],["favs","Seçilmişlər"],["lessons","Dərslərim (PDF)"]];
 let D=null,tab="world",focus=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -153,6 +179,8 @@ function analysis(a){return`<article class="card"><h3>${esc(a.title)}</h3><p cla
 function render(){
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
   const q=$("q").value.trim();
+  const isL=tab==="lessons";$("lessons").hidden=!isL;$("list").hidden=isL;document.querySelector(".tools").hidden=isL;
+  if(isL){showBooks();return}
   if(!D){return}
   if(tab==="briefs"){
     const B=(D.briefs||[]).filter(b=>match({title:b.headline,title_az:b.headline_az,summary:b.situation,summary_az:b.situation_az,place:b.place},q)).filter(b=>!focus||b.place===focus);
@@ -226,6 +254,81 @@ function redraw(){proj.rotate(rot);svg.selectAll(".land,.grat").attr("d",path);d
 svg.call(d3.drag().on("drag",e=>{const k=75/proj.scale();rot=[rot[0]+e.dx*k*1.4,Math.max(-80,Math.min(80,rot[1]-e.dy*k*1.4)),0];redraw()}));
 const ro=new ResizeObserver(drawGlobe);ro.observe($("globeWrap"));
 fetch("lib/countries-110m.json").then(r=>r.json()).then(t=>{world=topojson.feature(t,t.objects.countries);drawGlobe()}).catch(()=>drawGlobe());
+
+
+// ---- Dərslərim: PDF-lər telefonda (IndexedDB), oflayn ----
+const DB=new Promise((ok,no)=>{try{const r=indexedDB.open("gp_lessons",1);r.onupgradeneeded=()=>r.result.createObjectStore("books",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});
+async function tx(mode,fn){const db=await DB;return new Promise((ok,no)=>{const t=db.transaction("books",mode);const st=t.objectStore("books");const r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})}
+const allBooks=()=>tx("readonly",s=>s.getAll());
+const putBook=b=>tx("readwrite",s=>s.put(b));
+const delBook=id=>tx("readwrite",s=>s.delete(id));
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="lib/pdf.worker.min.js";
+$("pdfIn").addEventListener("change",async e=>{
+  for(const f of e.target.files){
+    try{
+      $("pdfMsg").textContent=f.name+" oxunur…";
+      const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;const pages=[];
+      for(let n=1;n<=pdf.numPages;n++){const c=await(await pdf.getPage(n)).getTextContent();let t="",y=null;for(const it of c.items){if(y!==null&&Math.abs(it.transform[5]-y)>2)t+="\n";t+=it.str;y=it.transform[5]}pages.push(t.replace(/\n{3,}/g,"\n\n").trim());$("pdfMsg").textContent=`${f.name}: ${n}/${pdf.numPages} səhifə`}
+      const empty=pages.every(p=>!p);
+      await putBook({id:Date.now()+"-"+f.name,name:f.name.replace(/\.pdf$/i,""),lang:$("lang").value,pages,page:0,added:new Date().toISOString()});
+      $("pdfMsg").textContent=empty?"Diqqət: bu PDF şəkil kimi skan olunub, mətn tapılmadı.":"Əlavə olundu.";
+    }catch(err){$("pdfMsg").textContent="PDF açılmadı: "+err.message}
+  }
+  e.target.value="";showBooks();
+});
+let cur=null;
+async function showBooks(){
+  let B=[];try{B=await allBooks()}catch(e){}
+  $("reader").hidden=!!cur?false:true;$("books").hidden=!!cur;
+  $("books").innerHTML=B.length?B.map(b=>`<div class="card"><h3>${esc(b.name)}</h3><div class="row"><span class="tag">${esc(b.lang)}</span><span>${b.pages.length} səhifə · ${Math.round(100*(b.page+1)/b.pages.length)}% oxunub</span><span style="flex:1"></span><button class="btn" data-open="${esc(b.id)}">Oxu</button><button class="ic" data-del="${esc(b.id)}" aria-label="Sil">🗑</button></div></div>`).join(""):`<p class="empty">Hələ PDF yoxdur.</p>`;
+  const V=store.get("gp_vocab",[]);
+  $("vocab").innerHTML=V.length?`<p class="sec">Lüğətim (${V.length})</p>`+V.slice().reverse().map((v,k)=>`<div class="card"><b>${esc(v.w)}</b> · <span class="az">${esc(v.t)}</span><div class="row"><span>${esc(v.book||"")}</span><span style="flex:1"></span><button class="ic" data-vsay="${esc(v.w)}" data-vl="${esc(v.l)}">🔊</button><button class="ic" data-vdel="${V.length-1-k}">🗑</button></div></div>`).join(""):"";
+  if(cur)showPage();
+}
+function showPage(){
+  $("bkTitle").textContent=cur.name;$("pg").textContent=`${cur.page+1} / ${cur.pages.length}`;
+  const t=cur.pages[cur.page]||"(Bu səhifədə mətn yoxdur)";
+  $("pgText").innerHTML=esc(t).replace(/([\p{L}'’-]{2,})/gu,'<span class="w">$1</span>');
+  $("tr").hidden=true;$("gout").textContent="";
+}
+$("books").addEventListener("click",async e=>{
+  const o=e.target.closest("[data-open]");if(o){cur=(await allBooks()).find(b=>b.id===o.dataset.open);showBooks();return}
+  const d=e.target.closest("[data-del]");if(d){const ok=d.dataset.c==="1";if(!ok){d.dataset.c="1";d.textContent="Silinsin?";return}await delBook(d.dataset.del);showBooks()}
+});
+$("vocab").addEventListener("click",e=>{
+  const s=e.target.closest("[data-vsay]");if(s){speak(s.dataset.vsay,s.dataset.vl);return}
+  const d=e.target.closest("[data-vdel]");if(d){const V=store.get("gp_vocab",[]);V.splice(+d.dataset.vdel,1);store.set("gp_vocab",V);showBooks()}
+});
+$("back").onclick=()=>{speechSynthesis.cancel();cur=null;showBooks()};
+const go=d=>{if(!cur)return;cur.page=Math.max(0,Math.min(cur.pages.length-1,cur.page+d));putBook(cur);showPage();scrollTo({top:$("reader").offsetTop-60})};
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+function vFor(l){const vs=speechSynthesis.getVoices();const m={en:["en-GB","en-US","en"],fr:["fr"],ru:["ru"],tr:["tr"],az:["az","tr"]}[l]||["en"];for(const p of m){const v=vs.find(v=>v.lang.toLowerCase().startsWith(p.toLowerCase()));if(v)return v}return null}
+function speak(t,l,rate){const u=new SpeechSynthesisUtterance(t);const v=vFor(l);if(v){u.voice=v;u.lang=v.lang}u.rate=rate||+$("rate").value;speechSynthesis.speak(u)}
+$("readPg").onclick=()=>{speechSynthesis.cancel();(cur.pages[cur.page]||"").split(/(?<=[.!?…])\s+/).forEach(x=>x.trim()&&speak(x,cur.lang))};
+$("stopPg").onclick=()=>speechSynthesis.cancel();
+$("pgText").addEventListener("click",async e=>{
+  const w=e.target.closest(".w");if(!w||!cur)return;const word=w.textContent;
+  const sent=((cur.pages[cur.page]||"").split(/(?<=[.!?…])\s+/).find(x=>x.includes(word))||"").slice(0,300);
+  speak(word,cur.lang,0.8);
+  $("tr").hidden=false;$("tr").innerHTML=`<b>${esc(word)}</b> <span class="az" id="trW">…</span><p class="sum" id="trS"></p><div class="row"><button class="btn" id="addV">+ Lüğətimə</button><button class="btn" id="closeTr">Bağla</button></div>`;
+  $("closeTr").onclick=()=>$("tr").hidden=true;
+  let tw="";
+  try{tw=await gt(word,cur.lang);$("trW").textContent=tw;if(sent)$("trS").textContent=await gt(sent,cur.lang)}catch(err){$("trW").textContent="tərcümə üçün internet lazımdır"}
+  $("addV").onclick=()=>{const V=store.get("gp_vocab",[]);if(!V.some(v=>v.w===word))V.push({w:word,t:tw,l:cur.lang,book:cur.name});store.set("gp_vocab",V);$("addV").textContent="Əlavə olundu";showBooksVocabOnly()};
+});
+function showBooksVocabOnly(){const keep=cur;showBooks().then(()=>{cur=keep})}
+async function gt(t,sl){const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl="+sl+"&tl=az&q="+encodeURIComponent(t));const j=await r.json();return j[0].map(x=>x[0]).join("")}
+$("gkey").value=store.get("gp_gkey","");
+$("gsave").onclick=()=>{store.set("gp_gkey",$("gkey").value.trim());$("gsave").textContent="Saxlanıldı"};
+document.querySelectorAll("[data-g]").forEach(b=>b.onclick=async()=>{
+  const key=store.get("gp_gkey","");if(!key){$("gout").textContent="Əvvəlcə açarı yazıb saxlayın.";return}
+  const page=(cur.pages[cur.page]||"").slice(0,12000);
+  const ask={explain:"Bu dərs səhifəsini azərbaycanca sadə və aydın izah et, əsas fikirləri və çətin cümlələri aç.",vocab:"Bu səhifədən 15 vacib söz və ifadə çıxar: söz, azərbaycanca qarşılığı, mətndən qısa nümunə. Sadə siyahı.",quiz:"Bu səhifə üzrə 5 test sualı yaz (4 variant), sonda düzgün cavabları ver. Suallar azərbaycanca olsun."}[b.dataset.g];
+  $("gout").textContent="Gemini düşünür…";
+  try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:ask+" Em dash, 'həm... həm də', 'eyni zamanda', 'yanaşı' işlətmə.\n\nMƏTN:\n"+page}]}]})});
+    const j=await r.json();$("gout").textContent=j.candidates?j.candidates[0].content.parts.map(p=>p.text||"").join(""):("Xəta: "+(j.error&&j.error.message||"cavab gəlmədi"))}
+  catch(err){$("gout").textContent="İnternet lazımdır."}
+});
 
 load();loadArchive();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
