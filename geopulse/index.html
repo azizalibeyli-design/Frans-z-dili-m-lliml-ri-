@@ -71,13 +71,13 @@ footer{font-size:12px;color:var(--mute);padding:0 16px 30px;max-width:900px;marg
 <script src="lib/topojson-client.min.js"></script>
 <script>
 {
-const TABS=[["world","Dünya"],["neighbours","Azərbaycan və qonşular"],["domestic","Daxili gündəm"],["thinktanks","Think tank"],["polls","Sorğular"],["glossary","Lüğət"],["favs","Seçilmişlər"]];
+const TABS=[["briefs","Təhlil"],["world","Dünya"],["neighbours","Azərbaycan və qonşular"],["domestic","Daxili gündəm"],["thinktanks","Think tank"],["polls","Sorğular"],["posts","X paylaşımları"],["glossary","Lüğət"],["favs","Seçilmişlər"]];
 let D=null,tab="world",focus=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=store.get("gp_favs",{});
-tab=store.get("gp_tab","world");
+tab=store.get("gp_tab","briefs");
 
 function fmt(iso){if(!iso)return"";const d=new Date(iso);if(isNaN(d))return"";return d.toLocaleString("az-AZ",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Baku"})}
 function ago(iso){const h=(Date.now()-new Date(iso))/36e5;if(h<1)return Math.max(1,Math.round(h*60))+" dəq əvvəl";if(h<48)return Math.round(h)+" saat əvvəl";return Math.round(h/24)+" gün əvvəl"}
@@ -103,7 +103,7 @@ async function load(file){
   $("stamp").textContent=`${D.edition} · ${D.generated_baku} (Bakı) · ${age}`+(navigator.onLine?"":" · yadda saxlanmış nüsxə");
   render();drawPoints();
   const ok=(D.feeds||[]).filter(f=>f.ok).length;
-  $("foot").textContent=`Mənbə lentləri: ${ok}/${(D.feeds||[]).length} işlədi. Azərbaycanca başlıqlar maşın tərcüməsidir. Yeniləmə GitHub-da avtomatik gedir, Claude limitinə toxunmur.`;
+  $("foot").textContent=`Mənbə lentləri: ${ok}/${(D.feeds||[]).length} işlədi. Azərbaycanca başlıqlar maşın tərcüməsidir. Yeniləmə GitHub-da avtomatik gedir, Claude limitinə toxunmur.`+(D.ai?" Dərin təhlil: pulsuz Gemini.":"");
 }
 async function loadArchive(){
   try{const idx=await getJSON("data/archive/index.json");store.set("gp_idx",idx);fillArch(idx)}catch(e){fillArch(store.get("gp_idx",[]))}
@@ -114,8 +114,12 @@ $("arch").addEventListener("change",e=>load(e.target.value));
 function items(){
   if(!D)return[];
   if(tab==="favs")return Object.values(favs);
+  const deep={domestic:"domestic_deep",thinktanks:"thinktanks_deep",polls:"polls_deep"}[tab];
+  if(deep&&D[deep]&&D[deep].length)return D[deep].map(norm);
+  if(tab==="posts")return(D.posts||[]).map(norm);
   return D[tab]||[];
 }
+function norm(i,n){return{...i,id:i.id||(i.url||i.title||"")+"",title:i.title||i.headline||i.summary||i.author,source:i.source||i.org||i.author||"",summary:i.summary||i.finding||i.why||"",summary_az:i.summary_az||i.finding_az||"",title_az:i.title_az||"",place:i.place||i.country||"",url:i.url||(i.sources&&i.sources[0]&&i.sources[0].url)||""}}
 function match(i,q){if(!q)return true;q=q.toLowerCase();return[i.title,i.title_az,i.title_en,i.summary,i.summary_az,i.source,i.place,i.cat,i.term,i.az,i.def].some(x=>x&&String(x).toLowerCase().includes(q))}
 
 function card(i){
@@ -124,18 +128,40 @@ function card(i){
   const en=i.title_en?`<p class="az">EN: ${esc(i.title_en)}</p>`:"";
   const sum=i.summary?`<p class="sum">${esc(i.summary)}</p>`:"";
   const sumaz=i.summary_az?`<p class="sum az">${esc(i.summary_az)}</p>`:"";
-  return `<article class="card" data-id="${esc(i.id)}"><h3>${esc(i.title)}</h3>${az}${en}${sum}${sumaz}
+  const extra=(i.status?`<p class="sum"><b>Status:</b> ${esc(i.status)}</p>`:"")+(i.angle?`<p class="sum"><b>Necə işləmək olar:</b> ${esc(i.angle)}</p>`:"")+(i.chart?bars(i.chart):"");
+  return `<article class="card" data-id="${esc(i.id)}"><h3>${esc(i.title)}</h3>${az}${en}${sum}${sumaz}${extra}
   <div class="row">${i.cat?`<span class="tag">${esc(i.cat)}</span>`:""}${i.place?`<span class="tag">${esc(i.place)}</span>`:""}
   <span>${esc(i.source||"")}</span><span>${fmt(i.date)}</span>
   <a href="${esc(i.url)}" target="_blank" rel="noopener">Mənbə</a>
   <span style="flex:1"></span><button class="ic" data-say="${esc(i.id)}" aria-label="Səsləndir">🔊</button><button class="ic ${f}" data-fav="${esc(i.id)}" aria-label="Seçilmişlərə əlavə et">★</button></div></article>`;
 }
+function bars(c){if(!c||!c.labels||!c.values||!c.values.length)return"";const m=Math.max(...c.values.map(Number))||1;return`<div style="margin:6px 0"><p class="sum"><b>${esc(c.title_az||c.title||"")}</b></p>${c.labels.map((l,k)=>`<div style="display:flex;gap:8px;align-items:center;font-size:13px"><span style="flex:0 0 38%">${esc(l)}</span><span style="flex:1;background:var(--line);border-radius:4px"><span style="display:block;height:12px;width:${Math.max(2,100*Number(c.values[k])/m)}%;background:var(--acc);border-radius:4px"></span></span><span style="flex:0 0 3.5em;text-align:right">${esc(c.values[k])}${esc(c.unit||"")}</span></div>`).join("")}</div>`}
+function L2(a,b){return`<p>${esc(a)}</p>${b?`<p class="az">${esc(b)}</p>`:""}`}
+function brief(b){const f=favs["b:"+b.headline]?"fav":"";return`<article class="card"><details><summary style="cursor:pointer;list-style:none"><h3>${esc(b.headline)}</h3><p class="az">${esc(b.headline_az||"")}</p><div class="row"><span class="tag">${esc(b.place||b.region||"")}</span>${b.azNeighbours?'<span class="tag">Azərbaycan və qonşular</span>':""}<span>${esc(b.date||"")}</span><span style="flex:1"></span><span>Aç ▾</span></div></summary>
+<p class="sec">Vəziyyət</p>${L2(b.situation,b.situation_az)}
+<p class="sec">Tərəflər</p><p>${(b.actors||[]).map((a,k)=>esc(a)+(b.actors_az&&b.actors_az[k]?` <span class="az">(${esc(b.actors_az[k])})</span>`:"")).join(" · ")}</p>
+<p class="sec">Maraqlar</p>${L2(b.interests,b.interests_az)}<p class="sec">Təsir</p>${L2(b.impact,b.impact_az)}
+<p class="sec">Ssenarilər</p>${(b.scenarios||[]).map(x=>`<p><b>${esc(x.label)}</b>: ${esc(x.text)}</p><p class="az"><b>${esc(x.label_az||"")}</b> ${esc(x.text_az||"")}</p>`).join("")}
+<p class="sec">Tarixi fon</p>${L2(b.history,b.history_az)}
+${(b.timeline||[]).length?`<p class="sec">Xronologiya</p>${b.timeline.map(t=>`<p><b>${esc(t.year)}</b> ${esc(t.event)} <span class="az">${esc(t.event_az||"")}</span></p>`).join("")}`:""}
+${(b.expertViews||[]).length?`<p class="sec">Ekspert rəyləri</p>${b.expertViews.map(e=>`<p><b>${esc(e.name)}</b>, ${esc(e.affiliation||"")}: ${esc(e.view)}</p><p class="az">${esc(e.view_az||"")}</p>${/^https:/.test(e.url||"")?`<div class="row"><a href="${esc(e.url)}" target="_blank" rel="noopener">Mənbə</a></div>`:""}`).join("")}`:""}
+${(b.latestNews||[]).length?`<p class="sec">Son xəbərlər</p>${b.latestNews.map(n=>`<div class="row"><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a><span>${esc(n.source||"")} ${esc(n.date||"")}</span></div>`).join("")}`:""}
+${(b.officialSources||[]).length?`<p class="sec">Rəsmi mənbələr</p><div class="row">${b.officialSources.map(o=>`<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a>`).join(" ")}</div>`:""}
+${(b.glossary||[]).length?`<p class="sec">Lüğət</p>${b.glossary.map(g=>`<p><b>${esc(g.term)}</b> · <span class="az">${esc(g.az)}</span>: ${esc(g.def)}</p>`).join("")}`:""}
+<div class="row"><button class="ic" data-bsay="${esc(b.id)}" aria-label="Səsləndir">🔊 İngiliscə</button><button class="ic" data-bsayaz="${esc(b.id)}" aria-label="Azərbaycanca səsləndir">🔊 Azərbaycanca</button></div></details></article>`}
+function analysis(a){return`<article class="card"><h3>${esc(a.title)}</h3><p class="az">${esc(a.title_az||"")}</p>${L2(a.summary,a.summary_az)}<ul>${(a.keyPoints||[]).map((k,n)=>`<li>${esc(k)}<br><span class="az">${esc((a.keyPoints_az||[])[n]||"")}</span></li>`).join("")}</ul><div class="row">${(a.sources||[]).map(o=>`<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a>`).join(" ")}</div></article>`}
 function render(){
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
   const q=$("q").value.trim();
   if(!D){return}
+  if(tab==="briefs"){
+    const B=(D.briefs||[]).filter(b=>match({title:b.headline,title_az:b.headline_az,summary:b.situation,summary_az:b.situation_az,place:b.place},q)).filter(b=>!focus||b.place===focus);
+    const A=(D.analyses||[]).filter(a=>match(a,q));
+    $("list").innerHTML=B.length||A.length?B.map(brief).join("")+(A.length?`<p class="sec">Analitik hesabatlar</p>`+A.map(analysis).join(""):""):`<p class="empty">Dərin təhlil bu buraxılışda yoxdur. Pulsuz Gemini açarı əlavə olunanda hər buraxılışda 8 geniş təhlil, ssenarilər və ekspert rəyləri gələcək. Hələlik "Dünya" bölməsinə baxın.</p>`;
+    return;
+  }
   if(tab==="glossary"){
-    const g=(D.glossary||[]).filter(x=>match(x,q));
+    const g=[...(D.glossary||[]),...(D.briefs||[]).flatMap(b=>b.glossary||[])].filter((x,k,a)=>a.findIndex(y=>y.term.toLowerCase()===x.term.toLowerCase())===k).filter(x=>match(x,q));
     $("list").innerHTML=g.length?`<div class="gl">${g.map(x=>`<div class="card"><b>${esc(x.term)}</b> <span class="az">· ${esc(x.az)}</span><p class="sum">${esc(x.def)}</p>${x.example?`<p class="sum"><i>${esc(x.example)}</i></p>`:""}<div class="row"><button class="ic" data-word="${esc(x.term)}" aria-label="Səsləndir">🔊</button></div></div>`).join("")}</div>`:`<p class="empty">Bu buraxılışda lüğət sözü tapılmadı.</p>`;
     return;
   }
@@ -155,6 +181,8 @@ $("list").addEventListener("click",e=>{
   if(fb){const id=fb.dataset.fav;if(favs[id])delete favs[id];else{const i=findItem(id);if(i)favs[id]=i}store.set("gp_favs",favs);render();return}
   const sb=e.target.closest("[data-say]");
   if(sb){const i=findItem(sb.dataset.say);if(i)say([[i.title,"en"],[i.summary,"en"],[i.title_az||i.title,"az"],[i.summary_az,"az"]]);return}
+  const bs=e.target.closest("[data-bsay],[data-bsayaz]");
+  if(bs){const id=bs.dataset.bsay||bs.dataset.bsayaz;const b=(D.briefs||[]).find(x=>x.id===id);if(b){if(bs.dataset.bsay)say([[b.headline,"en"],[b.situation,"en"],[b.impact,"en"]]);else say([[b.headline_az,"az"],[b.situation_az,"az"],[b.impact_az,"az"]])}return}
   const wb=e.target.closest("[data-word]");if(wb)say([[wb.dataset.word,"en"]]);
 });
 
@@ -185,13 +213,13 @@ function drawGlobe(){
 }
 function drawPoints(){
   if(!proj||!D)return;const g=svg.select("#pts");g.selectAll("*").remove();
-  const all=[...(D.world||[]),...(D.neighbours||[])].filter(i=>i.lat!=null);
+  const all=[...(D.briefs||[]).map(b=>({place:b.place,lat:b.lat,lng:b.lng})),...(D.world||[]),...(D.neighbours||[])].filter(i=>i.lat!=null&&i.place);
   const by=d3.rollups(all,v=>v.length,i=>i.place+"|"+i.lat+"|"+i.lng);
   const c=proj.rotate();
   for(const[k,n]of by){const[place,lat,lng]=k.split("|");const ll=[+lng,+lat];
     if(d3.geoDistance(ll,[-c[0],-c[1]])>1.5)continue;const[x,y]=proj(ll);
     g.append("circle").attr("cx",x).attr("cy",y).attr("r",5+Math.min(n,6)*1.6).attr("fill",place===focus?"#fff":"#d9822b").attr("stroke","#1b1208").attr("stroke-width",1).attr("opacity",.92).style("cursor","pointer")
-     .on("click",()=>{focus=place;$("place").textContent=place+": "+n+" xəbər";if(!["world","neighbours"].includes(tab))tab="world";render();drawPoints();document.getElementById("tabs").scrollIntoView({behavior:"smooth"})});
+     .on("click",()=>{focus=place;$("place").textContent=place+": "+n+" xəbər";if(!["briefs","world","neighbours"].includes(tab))tab="world";render();drawPoints();document.getElementById("tabs").scrollIntoView({behavior:"smooth"})});
   }
 }
 function redraw(){proj.rotate(rot);svg.selectAll(".land,.grat").attr("d",path);drawPoints()}

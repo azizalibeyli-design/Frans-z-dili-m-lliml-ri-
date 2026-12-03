@@ -335,6 +335,65 @@ def glossary_for(texts, limit=24):
             found.append({"term": term, "def": d, "az": az, "example": ex})
     return found[:limit]
 
+
+# ---------- Dərin təhlil: pulsuz Gemini API (Claude yox) ----------
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+
+def gemini(prompt, grounded=True):
+    if not GEMINI_KEY: return None
+    body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.3, "maxOutputTokens": 60000}}
+    if grounded: body["tools"] = [{"google_search": {}}]
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_KEY}"
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=240) as r:
+                out = json.loads(r.read())
+            text = "".join(p.get("text", "") for p in out["candidates"][0]["content"]["parts"])
+            text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M)
+            a, b = text.find("{"), text.rfind("}")
+            return json.loads(text[a:b + 1])
+        except Exception as e:
+            print("Gemini xətası:", str(e)[:200], file=sys.stderr)
+            time.sleep(20)
+    return None
+
+STYLE = ("Azerbaijani: natural literary Latin script, translate meaning; never use 'həm... həm də', 'eyni zamanda', 'yanaşı', "
+         "'X deyil, Y' contrasts or em dashes. English: clean editorial B2-C1. Use only facts you can verify with Google Search today; "
+         "never invent URLs, quotes or numbers; give only real https URLs you found. Return ONLY one JSON object, no prose.")
+
+def deep_analysis(world, neigh, dom, think, polls):
+    today = BAKU.strftime("%d %B %Y")
+    heads = "\n".join(f"- {i['title']} ({i['source']})" for i in (world[:25] + neigh[:15]))
+    res = {}
+    r1 = gemini(f"""Today is {today} (Baku time {BAKU.strftime('%H:%M')}). You are the editor of GeoPulse Daily, a bilingual geopolitical brief for an Azerbaijani political scientist learning English.
+Today's headlines:\n{heads}\n
+Pick 8 hotspots: 5-6 biggest world developments of the last 24h and 2-3 'Azerbaijan and neighbours' stories (Azerbaijan, Armenia, Georgia, Russia, Iran, Türkiye, Caspian, Middle Corridor). Research each with Google Search.
+JSON: {{"briefs":[{{"id":"b1","region":"Middle East|South Caucasus|Europe|Indo-Pacific|Africa|Americas|Global","azNeighbours":bool,"date":"YYYY-MM-DD","place":"","lat":0,"lng":0,
+"headline":"","headline_az":"","situation":"3-4 sentences","situation_az":"","actors":["..."],"actors_az":["same count"],"interests":"","interests_az":"","impact":"","impact_az":"",
+"scenarios":[{{"label":"","text":"","label_az":"","text_az":""}} x3],"history":"","history_az":"","timeline":[{{"year":"","event":"","event_az":""}} x4-6],
+"latestNews":[{{"date":"","title":"","source":"","url":""}} x3-5],"officialSources":[{{"name":"","url":""}}],"expertViews":[{{"name":"","affiliation":"","date":"","view":"paraphrase","view_az":"","url":""}} x1-3],
+"glossary":[{{"term":"","def":"","az":"","example":""}} x6]}}],
+"analyses":[{{"id":"a1","title":"","title_az":"","summary":"","summary_az":"","keyPoints":["3-5"],"keyPoints_az":["same count"],"sources":[{{"name":"","url":""}}]}} x3],
+"posts":[{{"author":"","role":"","date":"","summary":"","summary_az":"","url":"news article or x.com link you found"}} x6-10 significant recent X posts by leaders/ministers/analysts]}}
+{STYLE}""")
+    if r1: res.update(r1)
+    dheads = "\n".join(f"- [{i.get('cat','')}] {i['title']} ({i['source']})" for i in dom[:30])
+    r2 = gemini(f"""Bu gün {today}. Azərbaycanın daxili siyasi gündəmi üzrə son 24-48 saatın xəbərləri:\n{dheads}\n
+Google Search ilə yoxla və bir jurnalist-analitik üçün bu gün işlənəcək 15-20 daxili siyasi mövzu seç (prezident sərəncamları, hökumət qərarları, Milli Məclis, təyinatlar, sosial siyasət, qiymət və tarif, təhsil, səhiyyə, məhkəmə, Qarabağ və Böyük Qayıdış, Bakı şəhərsalma, media siyasəti, partiyalar). Xarici siyasət yox.
+JSON: {{"domestic":[{{"id":"d1","cat":"qısa kateqoriya","title":"","date":"YYYY-MM-DD","status":"təsdiqlənib | rəsmi qərar yoxdur | iddia, təsdiqlənməyib","why":"1-2 cümlə niyə indi vacibdir","angle":"1-2 cümlə necə işləmək olar: kimdən soruşmaq, hansı rəqəmlər, hansı format","sources":[{{"name":"","url":""}}]}}]}}
+Hamısı azərbaycanca. {STYLE}""")
+    if r2: res.update(r2)
+    tl = "\n".join(f"- {i['title']} ({i['source']}) {i['url']}" for i in think[:15])
+    pl = "\n".join(f"- {i['title']} ({i['source']}) {i['url']}" for i in polls[:12])
+    r3 = gemini(f"""Today is {today}. Think-tank pieces:\n{tl}\nPoll news:\n{pl}\n
+JSON: {{"thinktanks":[{{"org":"","title":"","title_az":"","author":"","date":"","summary":"1-2 sentence paraphrase","summary_az":"","url":""}} x8-12 newest],
+"polls":[{{"title":"","title_az":"","org":"","country":"","date":"","finding":"","finding_az":"","url":"","chart":{{"type":"bar","title":"","title_az":"","unit":"%","labels":[],"values":[]}} or null}} x6-10, chart only with numbers stated in the source]}}
+{STYLE}""")
+    if r3: res.update(r3)
+    return res
+
 def main():
     os.makedirs(ARCH, exist_ok=True)
     status = []
@@ -390,6 +449,7 @@ def main():
     finalize(world_sel); finalize(neigh_sel); finalize(think_sel); finalize(polls_sel)
     finalize(dom, translate=True, sl="az", tl="en")
 
+    deep = deep_analysis(world_sel, neigh_sel, dom, think_sel, polls_sel) if GEMINI_KEY else {}
     all_titles = [i["title"] for i in world_sel + neigh_sel + think_sel]
     edition = "am" if BAKU.hour < 14 else "pm"
     data = {
@@ -400,6 +460,9 @@ def main():
         "thinktanks": think_sel, "polls": polls_sel,
         "glossary": glossary_for(all_titles + [i["summary"] for i in world_sel]),
         "feeds": status,
+        "briefs": deep.get("briefs", []), "analyses": deep.get("analyses", []), "posts": deep.get("posts", []),
+        "domestic_deep": deep.get("domestic", []), "thinktanks_deep": deep.get("thinktanks", []), "polls_deep": deep.get("polls", []),
+        "ai": "Gemini" if deep else "",
     }
     total = len(world_sel) + len(neigh_sel) + len(dom)
     if total < 8:
