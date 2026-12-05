@@ -7,7 +7,7 @@ xəbərləri yığır, ingiliscə başlıqları Azərbaycan dilinə maşın tər
 çevirir və geopulse/data/latest.json faylını yazır. Heç bir API açarı və Claude
 limiti tələb etmir. Yalnız Python standart kitabxanasından istifadə edir.
 """
-import json, os, re, sys, time, html, hashlib, urllib.request, urllib.parse
+import json, os, re, sys, time, html, hashlib, urllib.request, urllib.parse, urllib.error
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
@@ -338,25 +338,64 @@ def glossary_for(texts, limit=24):
 
 # ---------- Dərin təhlil: pulsuz Gemini API (Claude yox) ----------
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "").strip()
+_API = "https://generativelanguage.googleapis.com/v1beta"
+_models = []
+
+def pick_models():
+    """Açarın görə bildiyi modelləri soruşur: köhnəlmiş ad səbəbindən 404 olmasın."""
+    global _models
+    if _models: return _models
+    found = []
+    try:
+        with urllib.request.urlopen(f"{_API}/models?pageSize=200&key={GEMINI_KEY}", timeout=60) as r:
+            for m in json.loads(r.read()).get("models", []):
+                if "generateContent" in m.get("supportedGenerationMethods", []):
+                    found.append(m["name"].split("/")[-1])
+    except Exception as e:
+        print("Model siyahısı alınmadı:", str(e)[:150], file=sys.stderr)
+    def score(n):
+        l = n.lower()
+        if any(x in l for x in ("tts", "image", "embed", "live", "audio", "robotics", "computer", "thinking-exp", "learnlm", "gemma", "preview-0", "-exp")): return None
+        v = re.search(r"gemini-(\d+(?:\.\d+)?)", l)
+        ver = float(v.group(1)) if v else 0
+        tier = 3 if "flash" in l and "lite" not in l else 2 if "flash-lite" in l else 1 if "pro" in l else 0
+        # pulsuz limit üçün flash üstündür, daha yeni versiya daha yaxşıdır
+        return (tier == 3, ver, tier, "latest" in l)
+    ranked = sorted([(score(n), n) for n in found if score(n)], reverse=True)
+    _models = ([GEMINI_MODEL] if GEMINI_MODEL else []) + [n for _, n in ranked][:4]
+    if not _models: _models = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"]
+    print("Gemini modelləri:", _models, file=sys.stderr)
+    return _models
 
 def gemini(prompt, grounded=True):
     if not GEMINI_KEY: return None
-    body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.3, "maxOutputTokens": 60000}}
-    if grounded: body["tools"] = [{"google_search": {}}]
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_KEY}"
-    for attempt in range(3):
-        try:
-            req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=240) as r:
-                out = json.loads(r.read())
-            text = "".join(p.get("text", "") for p in out["candidates"][0]["content"]["parts"])
-            text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M)
-            a, b = text.find("{"), text.rfind("}")
-            return json.loads(text[a:b + 1])
-        except Exception as e:
-            print("Gemini xətası:", str(e)[:200], file=sys.stderr)
-            time.sleep(20)
+    for model in pick_models():
+        use_ground = grounded
+        for attempt in range(3):
+            body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.3, "maxOutputTokens": 60000}}
+            if use_ground: body["tools"] = [{"google_search": {}}]
+            url = f"{_API}/models/{model}:generateContent?key={GEMINI_KEY}"
+            try:
+                req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=240) as r:
+                    out = json.loads(r.read())
+                text = "".join(p.get("text", "") for p in out["candidates"][0]["content"]["parts"])
+                text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M)
+                a, b = text.find("{"), text.rfind("}")
+                return json.loads(text[a:b + 1])
+            except urllib.error.HTTPError as e:
+                detail = ""
+                try: detail = e.read().decode()[:200]
+                except Exception: pass
+                print(f"Gemini xətası ({model}): HTTP {e.code} {detail}", file=sys.stderr)
+                if e.code == 404: break                      # model yoxdur, növbətisinə keç
+                if e.code == 400 and use_ground:             # axtarış aləti bu modeldə yoxdur
+                    use_ground = False; continue
+                time.sleep(25 if e.code == 429 else 10)
+            except Exception as e:
+                print(f"Gemini xətası ({model}):", str(e)[:200], file=sys.stderr)
+                time.sleep(10)
     return None
 
 STYLE = ("Azerbaijani: natural literary Latin script, translate meaning; never use 'həm... həm də', 'eyni zamanda', 'yanaşı', "
