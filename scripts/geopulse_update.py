@@ -363,17 +363,29 @@ def pick_models():
         # pulsuz limit üçün flash üstündür, daha yeni versiya daha yaxşıdır
         return (tier == 3, ver, tier, "latest" in l)
     ranked = sorted([(score(n), n) for n in found if score(n)], reverse=True)
-    _models = ([GEMINI_MODEL] if GEMINI_MODEL else []) + [n for _, n in ranked][:4]
+    names = [n for _, n in ranked]
+    # pulsuz limiti olan köhnə və yüngül modellər də ehtiyat kimi siyahıya düşsün
+    for extra in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-flash-latest", "gemini-flash-lite-latest"):
+        if extra in found and extra not in names: names.append(extra)
+    _models = ([GEMINI_MODEL] if GEMINI_MODEL else []) + names[:10]
     if not _models: _models = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"]
     print("Gemini modelləri:", _models, file=sys.stderr)
     return _models
 
+_good = {}
+
 def gemini(prompt, grounded=True):
     if not GEMINI_KEY: return None
-    for model in pick_models():
-        use_ground = grounded
-        for attempt in range(3):
-            body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.3, "maxOutputTokens": 60000}}
+    combos = []
+    for m in pick_models():
+        if grounded: combos.append((m, True))
+        combos.append((m, False))
+    if _good.get(grounded) in combos:                      # əvvəl işləyən kombinasiyadan başla
+        combos.remove(_good[grounded]); combos.insert(0, _good[grounded])
+    note = "" if grounded else "\n(Web search is unavailable: rely on the headlines above and well-established background; use an empty string for any URL you cannot be sure of.)"
+    for model, use_ground in combos:
+        for attempt in range(2):
+            body = {"contents": [{"parts": [{"text": prompt + (note if not use_ground else "")}]}], "generationConfig": {"temperature": 0.3, "maxOutputTokens": 60000}}
             if use_ground: body["tools"] = [{"google_search": {}}]
             url = f"{_API}/models/{model}:generateContent?key={GEMINI_KEY}"
             try:
@@ -383,16 +395,17 @@ def gemini(prompt, grounded=True):
                 text = "".join(p.get("text", "") for p in out["candidates"][0]["content"]["parts"])
                 text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M)
                 a, b = text.find("{"), text.rfind("}")
-                return json.loads(text[a:b + 1])
+                res = json.loads(text[a:b + 1])
+                _good[grounded] = (model, use_ground)
+                print(f"Gemini işlədi: {model}, axtarışlı={use_ground}", file=sys.stderr)
+                return res
             except urllib.error.HTTPError as e:
                 detail = ""
-                try: detail = e.read().decode()[:200]
+                try: detail = e.read().decode().replace("\n", " ")[:160]
                 except Exception: pass
-                print(f"Gemini xətası ({model}): HTTP {e.code} {detail}", file=sys.stderr)
-                if e.code == 404: break                      # model yoxdur, növbətisinə keç
-                if e.code == 400 and use_ground:             # axtarış aləti bu modeldə yoxdur
-                    use_ground = False; continue
-                time.sleep(25 if e.code == 429 else 10)
+                print(f"Gemini xətası ({model}, axtarışlı={use_ground}): HTTP {e.code} {detail}", file=sys.stderr)
+                if e.code in (400, 403, 404, 429): time.sleep(3 if e.code == 429 else 0); break   # növbəti kombinasiya
+                time.sleep(15)
             except Exception as e:
                 print(f"Gemini xətası ({model}):", str(e)[:200], file=sys.stderr)
                 time.sleep(10)
